@@ -82,6 +82,32 @@ The same executable works in every client. Use the **absolute path** to `Ispsoft
 
 `ISPSOFT_TOOLKIT_ROOT` is only needed if you move `content/toolkit` away from the exe. Work and output folders default to `%LOCALAPPDATA%\ispsoft-fb-mcp`; you do not need to set them.
 
+Start every client from this baseline. All keys are optional, but the examples below use the full set so you can see and verify each parameter:
+
+```json
+{
+  "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+  "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+  "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+  "ISPSOFT_MODE": "readonly",
+  "ISPSOFT_TARGET_CPU": "DVP-ES2",
+  "ISPSOFT_APPROVAL_MODE": "client",
+  "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
+}
+```
+
+| Parameter | Example | Why it matters |
+|---|---|---|
+| `ISPSOFT_TOOLKIT_ROOT` | `C:\Tools\ispsoft-mcp\content\toolkit` | Catalog, calibration and docs location |
+| `ISPSOFT_WORK_ROOT` | `C:\Tools\ispsoft-mcp\work` | Definitions, plans, staging and locks |
+| `ISPSOFT_OUTPUT_DIR` | `C:\Tools\ispsoft-mcp\output` | Final delivery folder |
+| `ISPSOFT_MODE` | `readonly` | Enables mutating build/deliver tools when set to `write` |
+| `ISPSOFT_TARGET_CPU` | `DVP-ES2` | Fixes the CPU instead of `auto` resolution |
+| `ISPSOFT_APPROVAL_MODE` | `client` | Chooses client, token or no approval for delivery |
+| `ISPSOFT_REQUEST_TIMEOUT_MS` | `240000` | Per-call build/tool timeout |
+
+See [parameter reference](#parameter-reference) for the full list and defaults.
+
 <details>
 <summary><strong>Kilo Code</strong> — <code>kilo.jsonc</code></summary>
 
@@ -94,7 +120,13 @@ Use **Settings → Agent Behaviour → MCP Servers** or edit the Kilo config fil
       "type": "local",
       "command": ["C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe"],
       "environment": {
-        "ISPSOFT_MODE": "readonly"
+        "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+        "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+        "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+        "ISPSOFT_MODE": "readonly",
+        "ISPSOFT_TARGET_CPU": "DVP-ES2",
+        "ISPSOFT_APPROVAL_MODE": "client",
+        "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
       },
       "enabled": true,
       "timeout": 240000
@@ -120,7 +152,13 @@ The current Copilot harness uses the portable `mcpServers` format in the workspa
       "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
       "args": [],
       "env": {
-        "ISPSOFT_MODE": "readonly"
+        "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+        "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+        "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+        "ISPSOFT_MODE": "readonly",
+        "ISPSOFT_TARGET_CPU": "DVP-ES2",
+        "ISPSOFT_APPROVAL_MODE": "client",
+        "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
       },
       "tools": ["*"]
     }
@@ -144,7 +182,13 @@ On Windows the file is `%APPDATA%\Claude\claude_desktop_config.json`.
       "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
       "args": [],
       "env": {
-        "ISPSOFT_MODE": "readonly"
+        "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+        "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+        "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+        "ISPSOFT_MODE": "readonly",
+        "ISPSOFT_TARGET_CPU": "DVP-ES2",
+        "ISPSOFT_APPROVAL_MODE": "client",
+        "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
       }
     }
   }
@@ -161,7 +205,7 @@ Restart Claude Desktop after saving. The `ispsoft` server appears in the MCP/too
 Add it from the CLI:
 
 ```bat
-claude mcp add --transport stdio --env ISPSOFT_MODE=readonly ispsoft -- "C:\Tools\ispsoft-mcp\Ispsoft.Mcp.exe"
+claude mcp add --transport stdio ispsoft --env ISPSOFT_TOOLKIT_ROOT=C:\Tools\ispsoft-mcp\content\toolkit --env ISPSOFT_WORK_ROOT=C:\Tools\ispsoft-mcp\work --env ISPSOFT_OUTPUT_DIR=C:\Tools\ispsoft-mcp\output --env ISPSOFT_MODE=readonly --env ISPSOFT_TARGET_CPU=DVP-ES2 --env ISPSOFT_APPROVAL_MODE=client --env ISPSOFT_REQUEST_TIMEOUT_MS=240000 -- "C:\Tools\ispsoft-mcp\Ispsoft.Mcp.exe"
 ```
 
 Or share it with a project using `.mcp.json`:
@@ -174,7 +218,13 @@ Or share it with a project using `.mcp.json`:
       "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
       "args": [],
       "env": {
-        "ISPSOFT_MODE": "readonly"
+        "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+        "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+        "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+        "ISPSOFT_MODE": "readonly",
+        "ISPSOFT_TARGET_CPU": "DVP-ES2",
+        "ISPSOFT_APPROVAL_MODE": "client",
+        "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
       }
     }
   }
@@ -194,7 +244,15 @@ Use Codex CLI when you want a first-party local stdio host for OpenAI models. Ad
 [mcp_servers.ispsoft]
 command = 'C:\Tools\ispsoft-mcp\Ispsoft.Mcp.exe'
 args = []
-env = { ISPSOFT_MODE = 'readonly' }
+
+[mcp_servers.ispsoft.env]
+ISPSOFT_TOOLKIT_ROOT = 'C:\Tools\ispsoft-mcp\content\toolkit'
+ISPSOFT_WORK_ROOT = 'C:\Tools\ispsoft-mcp\work'
+ISPSOFT_OUTPUT_DIR = 'C:\Tools\ispsoft-mcp\output'
+ISPSOFT_MODE = 'readonly'
+ISPSOFT_TARGET_CPU = 'DVP-ES2'
+ISPSOFT_APPROVAL_MODE = 'client'
+ISPSOFT_REQUEST_TIMEOUT_MS = '240000'
 ```
 
 TOML single quotes keep Windows backslashes literal. Restart Codex CLI and check its MCP/tool status.
@@ -215,7 +273,13 @@ DeepSeek is a model choice, not a separate MCP runtime. Use an MCP-capable clien
       "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
       "args": [],
       "env": {
-        "ISPSOFT_MODE": "readonly"
+        "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+        "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+        "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+        "ISPSOFT_MODE": "readonly",
+        "ISPSOFT_TARGET_CPU": "DVP-ES2",
+        "ISPSOFT_APPROVAL_MODE": "client",
+        "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
       }
     }
   }
@@ -233,7 +297,13 @@ Read-only tools work in `readonly` mode. To build packages, set:
 
 ```text
 "env": {
-  "ISPSOFT_MODE": "write"
+  "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+  "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+  "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+  "ISPSOFT_MODE": "write",
+  "ISPSOFT_TARGET_CPU": "DVP-ES2",
+  "ISPSOFT_APPROVAL_MODE": "client",
+  "ISPSOFT_REQUEST_TIMEOUT_MS": "600000"
 }
 ```
 
@@ -340,21 +410,76 @@ The full format is documented in [the definition format](docs/04-definition-form
 
 ## Configuration
 
-The most useful environment variables:
+Configuration is environment-first. A JSON config file passed with `ISPSOFT_CONFIG` or `--config` supplies defaults; environment variables override it. Relative paths in the file resolve against the file's folder.
 
-| Variable | Meaning | Default |
-|---|---|---|
-| `ISPSOFT_TOOLKIT_ROOT` | Toolkit snapshot | `<package>/content/toolkit` |
-| `ISPSOFT_MODE` | `readonly` or `write` | `readonly` |
-| `ISPSOFT_TARGET_CPU` | Target CPU, group, or `auto` | `auto` |
-| `ISPSOFT_APPROVAL_MODE` | `client`, `token`, or `none` | `client` |
-| `ISPSOFT_WORK_ROOT` | Work store | `%LOCALAPPDATA%\ispsoft-fb-mcp\work` |
-| `ISPSOFT_OUTPUT_DIR` | Delivery folder | `%LOCALAPPDATA%\ispsoft-fb-mcp\output` |
-| `ISPSOFT_REQUEST_TIMEOUT_MS` | Build/tool timeout | `240000` |
-| `ISPSOFT_ALLOW_OUTSIDE_READS` | Allow reads outside roots | `0` |
-| `ISPSOFT_CONFIG` | JSON config file | none |
+```json
+{
+  "version": 1,
+  "toolkitRoot": "C:/Tools/ispsoft-mcp/content/toolkit",
+  "workRoot": "C:/Tools/ispsoft-mcp/work",
+  "outputDir": "C:/Tools/ispsoft-mcp/output",
+  "decodedDir": "C:/Tools/ispsoft-mcp/decoded",
+  "mode": "readonly",
+  "approvalMode": "client",
+  "targetCpu": "DVP-ES2",
+  "requestTimeoutMs": 240000,
+  "allowOutsideReads": false
+}
+```
 
-See [configuration](docs/03-config.md) for every variable, the config file schema, path confinement and CLI flags.
+The parameters used throughout the client examples:
+
+| Variable | Accepted | Default | Purpose |
+|---|---|---|---|
+| `ISPSOFT_TOOLKIT_ROOT` | path | `<package>/content/toolkit` | Catalog, calibration and documentation snapshot |
+| `ISPSOFT_WORK_ROOT` | path | `%LOCALAPPDATA%\ispsoft-fb-mcp\work` | Definitions, plans, staging, locks |
+| `ISPSOFT_OUTPUT_DIR` | path | `%LOCALAPPDATA%\ispsoft-fb-mcp\output` | Final delivery folder |
+| `ISPSOFT_MODE` | `readonly`, `write` | `readonly` | Enables `prepare_plan`, `build_plan`, `deliver_plan`, `discard_plan` only in `write` |
+| `ISPSOFT_TARGET_CPU` | model/group/`auto` | `auto` | Fixes the target instead of resolving per call |
+| `ISPSOFT_APPROVAL_MODE` | `client`, `token`, `none` | `client` | Delivery approval mechanism |
+| `ISPSOFT_REQUEST_TIMEOUT_MS` | milliseconds | `240000` | Per-call build/tool timeout |
+
+### Parameter reference
+
+Use this table to check a value before adding it to a client. The authoritative source is [docs/03-config.md](docs/03-config.md); defaults below match that document.
+
+| Variable | Accepted | Default | Purpose |
+|---|---|---|---|
+| `ISPSOFT_CONFIG` | path | none | JSON config file (`--config` also works) |
+| `ISPSOFT_DATA_ROOT` | path | `%LOCALAPPDATA%\ispsoft-fb-mcp` | Per-user writable data root |
+| `ISPSOFT_TOOLKIT_ROOT` | path | `<package>/content/toolkit` | Toolkit snapshot |
+| `ISPSOFT_WORK_ROOT` | path | `<data>/work` | Work store (`fbs`, `prgs`, plans, staging) |
+| `ISPSOFT_OUTPUT_DIR` | path | `<data>/output` | Final delivery folder |
+| `ISPSOFT_DECODED_DIR` | path | `<data>/decoded` | Decoded package output |
+| `ISPSOFT_STAGING_DIR` | path | `<work>/mcp-staging` | Staging root for builds |
+| `ISPSOFT_PLANS_DIR` | path | `<work>/mcp-plans` | Plan records |
+| `ISPSOFT_APPROVALS_DIR` | path | `<work>/mcp-approvals` | Token approval files |
+| `ISPSOFT_CALIBRATION_ROOT` | path | none | Optional catalog overlay |
+| `ISPSOFT_MODE` | `readonly`, `write` | `readonly` | Mutating tool switch |
+| `ISPSOFT_APPROVAL_MODE` | `client`, `token`, `none` | `client` | Delivery approval mode |
+| `ISPSOFT_TARGET_CPU` | model/group/`auto` | `auto` | Default target CPU |
+| `ISPSOFT_TARGET_FIRMWARE` | string | empty | Default firmware version |
+| `ISPSOFT_DEFAULT_TEMPLATE` | path | `calibration/SampleFbGuide.FBU` | Default FB template |
+| `ISPSOFT_PROGRAM_TEMPLATE` | path | `calibration/SampleProgram.MPU` | Default Program template |
+| `ISPSOFT_REQUEST_TIMEOUT_MS` | milliseconds | `240000` | Build/tool timeout |
+| `ISPSOFT_MAX_ATTACHMENT_KB` | KB | `2000` | Maximum attachment size |
+| `ISPSOFT_MAX_DEFINITION_BYTES` | bytes | `524288` | Maximum definition size |
+| `ISPSOFT_PLAN_TTL_MS` | milliseconds | `1800000` | Plan lifetime |
+| `ISPSOFT_APPROVAL_TTL_MS` | milliseconds | `1800000` | Approval lifetime |
+| `ISPSOFT_LOCK_TIMEOUT_MS` | milliseconds | `15000` | Cross-process lock wait |
+| `ISPSOFT_ALLOW_OUTSIDE_READS` | `0`/`1` | `0` | Allow reads outside workspace roots |
+| `ISPSOFT_MCP_NAME` | string | `ispsoft-mcp` | Server name |
+| `ISPSOFT_MCP_VERSION` | string | build version | Reported server version |
+
+CLI checks:
+
+```bat
+Ispsoft.Mcp.exe --version
+Ispsoft.Mcp.exe --doctor
+Ispsoft.Mcp.exe --print-config
+```
+
+`--doctor` is the fastest way to verify the toolkit, catalog, work root and output directory. `--print-config` prints the resolved values without secrets.
 
 ## Build from source
 
@@ -441,7 +566,15 @@ ISPSoft is a product of Delta Electronics. This project is an independent integr
     "ispsoft": {
       "type": "local",
       "command": ["C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe"],
-      "environment": { "ISPSOFT_MODE": "readonly" },
+      "environment": {
+        "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+        "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+        "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+        "ISPSOFT_MODE": "readonly",
+        "ISPSOFT_TARGET_CPU": "DVP-ES2",
+        "ISPSOFT_APPROVAL_MODE": "client",
+        "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
+      },
       "enabled": true,
       "timeout": 240000
     }
@@ -457,7 +590,15 @@ ISPSoft is a product of Delta Electronics. This project is an independent integr
     "ispsoft": {
       "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
       "args": [],
-      "env": { "ISPSOFT_MODE": "readonly" }
+      "env": {
+        "ISPSOFT_TOOLKIT_ROOT": "C:\\Tools\\ispsoft-mcp\\content\\toolkit",
+        "ISPSOFT_WORK_ROOT": "C:\\Tools\\ispsoft-mcp\\work",
+        "ISPSOFT_OUTPUT_DIR": "C:\\Tools\\ispsoft-mcp\\output",
+        "ISPSOFT_MODE": "readonly",
+        "ISPSOFT_TARGET_CPU": "DVP-ES2",
+        "ISPSOFT_APPROVAL_MODE": "client",
+        "ISPSOFT_REQUEST_TIMEOUT_MS": "240000"
+      }
     }
   }
 }
@@ -481,5 +622,7 @@ validate_definition → prepare_plan → build_plan → deliver_plan(approve=tru
 - `not-found`: سند/تعریف/رجیستر خاص پیدا نشد؛ برای `M1270` فقط محدودهٔ `M1000~M1999` موجود است.
 - `toolkit-missing`: دادهٔ کاتالوگ ناقص است؛ بسته را دوباره از ریلیز دانلود کنید.
 - اگر `--doctor` سالم نیست، نصب بودن .NET Framework 4.8 و وجود `content/toolkit` را بررسی کنید.
+
+رفرنس کامل پارامترها: [Parameter reference](#parameter-reference) · [docs/03-config.md](docs/03-config.md)
 
 راهنمای کامل: [docs/06-mcp-guide.fa.md](docs/06-mcp-guide.fa.md)
