@@ -1,30 +1,34 @@
 # ISPSoft MCP Server for .NET
 
-A native C# MCP server for working with ISPSoft PLC projects on Windows. It runs
-as a local **stdio** server, validates ladder definitions, encodes and decodes
-ISPSoft packages (`.FBU` / `.MPU`), and exposes the catalog and plan lifecycle
-through a small, stable tool contract.
+A native C# MCP server for ISPSoft PLC projects on Windows. It runs over **stdio**, validates data-only JSON POU definitions, encodes and decodes ISPSoft packages (`.FBU` / `.MPU`), reads `.isp` projects, and exposes the instruction catalog and a safe build lifecycle to any MCP-capable client.
 
-> **Persian summary:** یک سرور MCP بومی C# برای کار با پروژه‌های PLC آی‌اس‌پی‌سافت
-> روی ویندوز. سرور روی stdio اجرا می‌شود، تعریف‌های نردبانی را اعتبارسنجی
-> می‌کند، بسته‌های `.FBU`/`.MPU` را می‌سازد و می‌خواند و کاتالوگ و چرخهٔ پلن را
-> از طریق مجموعه‌ای پایدار از ابزارها در اختیار کلاینت MCP می‌گذارد.
+The server is **model-agnostic**: Claude, GPT, DeepSeek and local models all work through the same MCP tools. The model is chosen in your client; the server only provides tools and data.
+
+> **خلاصهٔ فارسی:** یک سرور MCP بومی C# برای پروژه‌های PLC آی‌اس‌پی‌سافت روی ویندوز. روی stdio اجرا می‌شود، تعریف‌های JSON را اعتبارسنجی می‌کند، بسته‌های `.FBU`/`.MPU` را می‌سازد و می‌خواند و کاتالوگ و چرخهٔ امن ساخت را در اختیار هر کلاینت MCP قرار می‌دهد. مدل (Claude، GPT، DeepSeek و…) در کلاینت انتخاب می‌شود، نه در سرور.
 >
-> **راهنمای کامل:** [فارسی](docs/06-mcp-guide.fa.md) · [English](docs/06-mcp-guide.md)
+> [راهنمای کامل فارسی](docs/06-mcp-guide.fa.md) · [English guide](docs/06-mcp-guide.md)
 
 ## Why this server
 
-- **Native and self-contained.** A single .NET Framework 4.8 host with a
-  `netstandard2.0` core library. No external script runtime, no shell process,
-  no network client.
-- **Data-only definitions.** POUs are declared as JSON documents and validated
-  against a strict schema. The server never executes user-supplied code.
-- **Safe delivery.** Builds happen in staging and leave it only through an
-  approved, one-time plan.
-- **Byte-level compatibility.** The encoder, packer and decoder preserve the
-  exact `.src.txt`, `.FBU` and `.MPU` formats used by ISPSoft.
-- **Catalog-driven validation.** Instructions, operand constraints, device
-  ranges and special registers are checked against the bundled catalog snapshot.
+- **Native and self-contained.** .NET Framework 4.8 host with a `netstandard2.0` core. No script runtime, no shell process, no network client, no telemetry.
+- **Data-only definitions.** POUs are strict JSON documents. The server validates them and never executes user-supplied code.
+- **Byte-level compatibility.** Encoder, packer and decoder preserve the `.src.txt`, `.FBU` and `.MPU` formats used by ISPSoft.
+- **Catalog-driven validation.** Instructions, operand constraints, device ranges and special registers are checked against the bundled snapshot.
+- **Safe delivery.** Builds happen in staging and leave it only through an approved, one-time plan.
+- **Works from a fresh clone or the prebuilt package.** The `content/toolkit/` data snapshot is included.
+
+## What you can ask it to do
+
+| Task | Tool |
+|---|---|
+| Check that the server, toolkit and catalog are healthy | `health` |
+| Look up an instruction, its API number and operands | `catalog`, `help` |
+| Check device ranges and special registers | `device_range`, `special_register` |
+| Read format and authoring documentation | `read_doc` |
+| Decode an `.FBU` / `.MPU` package or inspect an `.isp` project | `decode_package`, `decode_isp` |
+| Validate a JSON definition or a `.src.txt` source | `validate_definition`, `validate_source` |
+| Prepare, build, inspect and deliver a plan | `prepare_plan`, `build_plan`, `plan_status`, `deliver_plan` |
+| Run the in-process regression suite | `run_regression` |
 
 ## Requirements
 
@@ -32,53 +36,64 @@ through a small, stable tool contract.
 |---|---|
 | OS | Windows 7 SP1 – Windows 11 |
 | Runtime | .NET Framework 4.8 (in-box on Windows 10 1903+ and Windows 11) |
-| Build | .NET SDK 6+ and the .NET Framework 4.8 Developer Pack |
-| Content | Included ISPSoft toolkit snapshot under `content/toolkit` |
+| Build from source | .NET SDK 6+ and the .NET Framework 4.8 Developer Pack |
+| Content | Included in the package at `content/toolkit` |
 
-Windows 7 SP1 and Windows 8.1 need a one-time .NET Framework 4.8 install; see
-[deployment](docs/05-deployment.md) for prerequisites.
+Windows 7 SP1 and Windows 8.1 need a one-time .NET Framework 4.8 install. See [deployment](docs/05-deployment.md) for prerequisites.
 
-## Quick start
+## Install the prebuilt package
 
-```bat
-dotnet restore
-dotnet build -c Release
-dotnet test
-dotnet run --project src/Ispsoft.Mcp -- --health
-dotnet run --project src/Ispsoft.Mcp -- --version
-```
+Download the latest package from the [releases page](https://github.com/fences/ispsoft-mcp-dotnet/releases/latest):
 
-The client starts `Ispsoft.Mcp.exe` over stdio; the process prints protocol
-messages to stdout and diagnostics to stderr. It is not meant to be launched
-manually for normal use.
+| Package | Target |
+|---|---|
+| `ispsoft-mcp-<version>-net48-anycpu.zip` | AnyCPU: 64-bit on 64-bit Windows, 32-bit on 32-bit Windows |
+| `ispsoft-mcp-<version>-net48-x86.zip` | Explicit 32-bit build for older x86 Windows |
+| `SHA256SUMS.txt` | SHA-256 checksums |
 
-### Toolkit content
-
-The catalog, calibration templates and help documents are data, not code. A
-snapshot is included at `content/toolkit/` and is copied to the build output, so
-the server works from a fresh clone. To use a different snapshot, override it:
+Unzip the package anywhere, for example `C:\Tools\ispsoft-mcp`, and verify it:
 
 ```bat
-set ISPSOFT_TOOLKIT_ROOT=C:\tools\ispsoft-mcp\content\toolkit
+Get-FileHash .\ispsoft-mcp-*-net48-anycpu.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+.\Ispsoft.Mcp.exe --version
+.\Ispsoft.Mcp.exe --doctor
 ```
 
-`--doctor` reports whether the catalog, calibration folder and docs are present.
-The published snapshot contains catalog, calibration and documentation data;
-reference scripts are not included, and the server never executes anything from
-the snapshot.
+`--doctor` should report `"ok": true` for the OS, framework, toolkit, catalog, work root and output directory.
 
-## MCP client configuration
+> Use **v1.0.1 or newer**. v1.0.0 had a missing `content/toolkit/AGENTS.md` and generic `tool-failed` diagnostics.
+
+The server is not a GUI application. Do not double-click the exe for normal use; it waits on stdin/stdout for an MCP client.
+
+## Configure your MCP client
+
+The same executable works in every client. Use the **absolute path** to `Ispsoft.Mcp.exe`, keep `ISPSOFT_MODE=readonly` until you need builds, and restart the client after editing its config.
+
+| Client / harness | Config location | Top-level key |
+|---|---|---|
+| Kilo Code | `kilo.jsonc`, `.kilo/kilo.jsonc`, or `~/.config/kilo/kilo.jsonc` | `mcp` |
+| VS Code + Copilot | workspace `.mcp.json` or `$COPILOT_HOME/mcp-config.json` | `mcpServers` |
+| Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json` | `mcpServers` |
+| Claude Code | project `.mcp.json`, `~/.claude.json`, or `claude mcp add` | `mcpServers` |
+| OpenAI Codex CLI | `~/.codex/config.toml` | `[mcp_servers.ispsoft]` |
+| Cursor, Windsurf, Cline | the client's `mcp.json` / `mcp_config.json` | `mcpServers` |
+| DeepSeek / GPT / local models | any MCP-capable client above | client-dependent |
+
+`ISPSOFT_TOOLKIT_ROOT` is only needed if you move `content/toolkit` away from the exe. Work and output folders default to `%LOCALAPPDATA%\ispsoft-fb-mcp`; you do not need to set them.
+
+<details>
+<summary><strong>Kilo Code</strong> — <code>kilo.jsonc</code></summary>
+
+Use **Settings → Agent Behaviour → MCP Servers** or edit the Kilo config file directly. Project-level config wins over global config.
 
 ```json
 {
   "mcp": {
     "ispsoft": {
       "type": "local",
-      "command": ["C:\\tools\\ispsoft-mcp\\Ispsoft.Mcp.exe"],
+      "command": ["C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe"],
       "environment": {
-        "ISPSOFT_TOOLKIT_ROOT": "C:\\tools\\ispsoft-mcp\\content\\toolkit",
-        "ISPSOFT_WORK_ROOT": "%LOCALAPPDATA%\\ispsoft-mcp\\work",
-        "ISPSOFT_OUTPUT_DIR": "%USERPROFILE%\\ispsoft-build",
         "ISPSOFT_MODE": "readonly"
       },
       "enabled": true,
@@ -88,51 +103,290 @@ the snapshot.
 }
 ```
 
-The server starts in `readonly` mode. Set `ISPSOFT_MODE=write` only when the
-client must build and deliver packages.
+Kilo Code exposes the tools as `ispsoft_*` and asks for approval according to its permission rules. Add an allow rule only if you trust the read-only tools.
+
+</details>
+
+<details>
+<summary><strong>VS Code + GitHub Copilot</strong> — <code>.mcp.json</code></summary>
+
+The current Copilot harness uses the portable `mcpServers` format in the workspace `.mcp.json` or in `$COPILOT_HOME/mcp-config.json` (`~/.copilot/mcp-config.json` when unset). Older Local-harness setups use `.vscode/mcp.json` with a `servers` key instead.
+
+```json
+{
+  "mcpServers": {
+    "ispsoft": {
+      "type": "stdio",
+      "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
+      "args": [],
+      "env": {
+        "ISPSOFT_MODE": "readonly"
+      },
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+Run **MCP: List Servers** or open **Chat: Open Customizations → MCP Servers** to confirm the server is connected. Approve the tools you intend to use.
+
+</details>
+
+<details>
+<summary><strong>Claude Desktop</strong> — <code>claude_desktop_config.json</code></summary>
+
+On Windows the file is `%APPDATA%\Claude\claude_desktop_config.json`.
+
+```json
+{
+  "mcpServers": {
+    "ispsoft": {
+      "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
+      "args": [],
+      "env": {
+        "ISPSOFT_MODE": "readonly"
+      }
+    }
+  }
+}
+```
+
+Restart Claude Desktop after saving. The `ispsoft` server appears in the MCP/tool list.
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong> — CLI or project <code>.mcp.json</code></summary>
+
+Add it from the CLI:
+
+```bat
+claude mcp add --transport stdio --env ISPSOFT_MODE=readonly ispsoft -- "C:\Tools\ispsoft-mcp\Ispsoft.Mcp.exe"
+```
+
+Or share it with a project using `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "ispsoft": {
+      "type": "stdio",
+      "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
+      "args": [],
+      "env": {
+        "ISPSOFT_MODE": "readonly"
+      }
+    }
+  }
+}
+```
+
+Project-scoped servers require approval the first time you open the workspace. Check with `claude mcp list` or `/mcp`.
+
+</details>
+
+<details>
+<summary><strong>OpenAI Codex CLI / GPT models</strong> — <code>config.toml</code></summary>
+
+Use Codex CLI when you want a first-party local stdio host for OpenAI models. Add this to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.ispsoft]
+command = 'C:\Tools\ispsoft-mcp\Ispsoft.Mcp.exe'
+args = []
+env = { ISPSOFT_MODE = 'readonly' }
+```
+
+TOML single quotes keep Windows backslashes literal. Restart Codex CLI and check its MCP/tool status.
+
+ChatGPT web and the ChatGPT desktop app are not local stdio hosts; use Codex CLI or another MCP-capable client for this server.
+
+</details>
+
+<details>
+<summary><strong>DeepSeek, Cline, Cursor, Windsurf and other clients</strong></summary>
+
+DeepSeek is a model choice, not a separate MCP runtime. Use an MCP-capable client such as **Kilo Code**, **Cline**, **Cursor** or **Windsurf**, select the DeepSeek model there, and configure the same server:
+
+```json
+{
+  "mcpServers": {
+    "ispsoft": {
+      "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
+      "args": [],
+      "env": {
+        "ISPSOFT_MODE": "readonly"
+      }
+    }
+  }
+}
+```
+
+For Cline the file is usually `cline_mcp_settings.json`; for Cursor it is `.cursor/mcp.json`; for Windsurf it is `mcp_config.json`. Use the client's UI if it has one.
+
+</details>
+
+<details>
+<summary><strong>Enable build and delivery (write mode)</strong></summary>
+
+Read-only tools work in `readonly` mode. To build packages, set:
+
+```text
+"env": {
+  "ISPSOFT_MODE": "write"
+}
+```
+
+Delivery still requires `prepare_plan` → `build_plan` → `deliver_plan` with `approve=true`. Keep write mode enabled only for the session where you need it.
+
+</details>
+
+## First conversation
+
+After connecting, try these prompts:
+
+```text
+Call ispsoft_health and summarize the toolkit, target CPU and current mode.
+
+Look up MOV for DVP-ES2 and show its API number and operand constraints.
+
+Validate this JSON definition and list every issue with its code.
+
+Prepare a plan for FB_MOTOR, build it, and stop before delivery.
+
+Decode C:\Projects\plc\SampleFbGuide.FBU and summarize the networks.
+
+Run the in-process regression suite and report failures only.
+```
+
+A typical build conversation follows the lifecycle:
+
+```text
+1. validate_definition          → catch schema/gate problems early
+2. prepare_plan                 → planId + planHash + target CPU
+3. build_plan                   → encode, pack, round-trip, gate check
+4. review the staged output
+5. deliver_plan approve=true    → exactly <NAME>.src.txt + <NAME>.FBU/.MPU
+```
+
+The server never writes the final output path on its own; delivery is limited to the configured `outputDir`.
 
 ## Tools
 
 19 tools are exposed: 15 read-only and 4 mutating.
 
-| Tool | Purpose |
-|---|---|
-| `health` | Server, toolkit, runtime, catalog and plan-store status |
-| `catalog` | Instruction catalog lookup |
-| `help` | Instruction help and examples |
-| `device_range` | Device and operand range lookup |
-| `special_register` | Special-register lookup |
-| `read_doc` | Read bundled documentation |
-| `decode_package` | Decode `.FBU` / `.MPU` packages |
-| `decode_isp` | Read `.isp` project metadata and POU inventory |
-| `list_definitions` | List JSON definitions in the work store |
-| `read_definition` | Read one JSON definition |
-| `read_build_output` | Read a staged or delivered build output |
-| `validate_definition` | Validate a JSON definition |
-| `validate_source` | Run the catalog gate on `.src.txt` text |
-| `run_regression` | Run the in-process regression suite |
-| `prepare_plan` | Create a one-time build plan |
-| `build_plan` | Build an approved plan in staging |
-| `deliver_plan` | Deliver an approved build (requires `approve=true`) |
-| `plan_status` | Inspect a plan |
-| `discard_plan` | Discard a plan and its staging output |
+| Tool | Mutating | Purpose |
+|---|---|---|
+| `health` | no | Server, toolkit, runtime, catalog and plan-store status |
+| `catalog` | no | Instruction catalog lookup |
+| `help` | no | Instruction help and examples |
+| `device_range` | no | Device and operand range lookup |
+| `special_register` | no | Special-register lookup |
+| `read_doc` | no | Read bundled documentation |
+| `decode_package` | no | Decode `.FBU` / `.MPU` packages |
+| `decode_isp` | no | Read `.isp` project metadata and POU inventory |
+| `list_definitions` | no | List JSON definitions in the work store |
+| `read_definition` | no | Read one JSON definition |
+| `read_build_output` | no | Read a staged or delivered build output |
+| `validate_definition` | no | Validate a JSON definition |
+| `validate_source` | no | Run the catalog gate on `.src.txt` text |
+| `run_regression` | no | Run the in-process regression suite |
+| `plan_status` | no | Inspect a plan |
+| `prepare_plan` | **yes** | Create a one-time build plan |
+| `build_plan` | **yes** | Build an approved plan in staging |
+| `deliver_plan` | **yes** | Deliver an approved build (`approve=true`) |
+| `discard_plan` | **yes** | Discard a plan and its staging output |
 
-See the [tool contract](docs/02-tool-contract.md) for arguments and result
-shapes.
+See the [tool contract](docs/02-tool-contract.md) for arguments, result shapes and error codes (`invalid-args`, `not-found`, `toolkit-missing`, and so on).
+
+## Example definition
+
+A minimal Program definition:
+
+```json
+{
+  "name": "ASC_DEMO",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "ASC 209",
+      "root": [
+        { "kind": "no", "device": "M1000" }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ASC",
+          "api": 209,
+          "inputs": ["\"ABCDEFGH\""],
+          "outputs": ["D100"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+The full format is documented in [the definition format](docs/04-definition-format.md) and the [JSON schema](schema/pou-definition.schema.json).
 
 ## Safety model
 
-- **Path confinement:** every path is resolved and checked against the
-  configured roots; `--` path escapes are rejected.
-- **Plan lifecycle:** `prepare_plan` → `build_plan` → `deliver_plan`, with a
-  one-time `planId`, a `planHash` binding, and explicit `approve=true` for
-  delivery.
-- **Staging only:** builds write to a staging directory; delivery copies exactly
-  the two expected files to the output folder.
-- **No dynamic code:** no `Add-Type`, `Assembly.Load`, script host, shell spawn,
-  network call or telemetry.
-- **stdout is reserved for JSON-RPC.** Logs and diagnostics are written to
-  stderr, and stdout never starts with a BOM.
+- **Path confinement:** every path is resolved and checked against the configured roots; `--` path escapes are rejected.
+- **Plan lifecycle:** one-time `planId`, `planHash` binding and explicit `approve=true` for delivery.
+- **Staging only:** builds write to staging; delivery copies exactly the two expected files.
+- **No dynamic code:** no `Add-Type`, `Assembly.Load`, script host, shell spawn, network call or telemetry.
+- **stdout is reserved for JSON-RPC.** Logs go to stderr; stdout never starts with a BOM.
+- **Toolkit is data.** The server reads `content/toolkit` but never executes anything from it.
+
+## Configuration
+
+The most useful environment variables:
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `ISPSOFT_TOOLKIT_ROOT` | Toolkit snapshot | `<package>/content/toolkit` |
+| `ISPSOFT_MODE` | `readonly` or `write` | `readonly` |
+| `ISPSOFT_TARGET_CPU` | Target CPU, group, or `auto` | `auto` |
+| `ISPSOFT_APPROVAL_MODE` | `client`, `token`, or `none` | `client` |
+| `ISPSOFT_WORK_ROOT` | Work store | `%LOCALAPPDATA%\ispsoft-fb-mcp\work` |
+| `ISPSOFT_OUTPUT_DIR` | Delivery folder | `%LOCALAPPDATA%\ispsoft-fb-mcp\output` |
+| `ISPSOFT_REQUEST_TIMEOUT_MS` | Build/tool timeout | `240000` |
+| `ISPSOFT_ALLOW_OUTSIDE_READS` | Allow reads outside roots | `0` |
+| `ISPSOFT_CONFIG` | JSON config file | none |
+
+See [configuration](docs/03-config.md) for every variable, the config file schema, path confinement and CLI flags.
+
+## Build from source
+
+```bat
+git clone https://github.com/fences/ispsoft-mcp-dotnet.git
+cd ispsoft-mcp-dotnet
+dotnet restore
+dotnet build -c Release
+dotnet test -c Release
+```
+
+Publish a redistributable folder:
+
+```bat
+dotnet publish src/Ispsoft.Mcp -c Release -o artifacts/net48-anycpu
+dotnet publish src/Ispsoft.Mcp -c Release -p:Platform=x86 -o artifacts/net48-x86
+```
+
+Build requirements: .NET SDK 6+ and the **.NET Framework 4.8 Developer Pack**. The output includes `content/toolkit` automatically.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Client does not list the server | Absolute exe path, correct config key for the client, client restarted, server stderr visible |
+| `--doctor` is not `ok` | .NET Framework 4.8 installed, `content/toolkit` present, work/output folders writable |
+| `Unknown document name` (`invalid-args`) | Use `07`, `docs/07-troubleshooting.md`, `AGENTS.md`, or another name listed by the error |
+| `Document not found` (`not-found`) | The package is incomplete; re-download v1.0.1+ and keep `content/toolkit` next to the exe |
+| `No specific description for "M1270"` (`not-found`) | The address is in a broad special-register area but has no exact catalog entry; verify it in the target manual |
+| SmartScreen or antivirus warning | The binaries are unsigned by design; verify SHA-256 and build from source if required |
+| Builds fail with `readonly` | Set `ISPSOFT_MODE=write` for that session |
+| Delivery fails with `approval-required` | Call `deliver_plan` with `approve=true` after reviewing the built plan |
 
 ## Project layout
 
@@ -141,7 +395,7 @@ shapes.
 | `src/Ispsoft.Core` | `netstandard2.0` domain library: catalog, definitions, encoder, packaging, gate, plans |
 | `src/Ispsoft.Mcp` | `net48` stdio host: JSON-RPC, transport, tools, CLI |
 | `tests/Ispsoft.Tests` | xUnit tests and golden fixtures |
-| `content/toolkit` | Catalog, calibration templates and documentation data |
+| `content/toolkit` | Catalog, calibration data and documentation |
 | `schema/` | JSON schema for POU definitions |
 | `docs/` | Architecture, contract, configuration, format, deployment and guides |
 
@@ -158,8 +412,74 @@ shapes.
 
 ## License
 
-Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and
-[NOTICE](NOTICE).
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-ISPSoft is a product of Delta Electronics. This project is an independent
-integration and is not affiliated with or endorsed by Delta Electronics.
+ISPSoft is a product of Delta Electronics. This project is an independent integration and is not affiliated with or endorsed by Delta Electronics.
+
+---
+
+# راهنمای سریع فارسی
+
+## نصب
+
+1. از [آخرین ریلیز](https://github.com/fences/ispsoft-mcp-dotnet/releases/latest) بستهٔ `anycpu` یا `x86` را دانلود و در مسیری مثل `C:\Tools\ispsoft-mcp` باز کنید.
+2. نسخه و سلامت را بررسی کنید:
+
+```bat
+.\Ispsoft.Mcp.exe --version
+.\Ispsoft.Mcp.exe --doctor
+```
+
+3. در کلاینت MCP (Kilo Code، VS Code/Copilot، Claude Desktop، Claude Code، Codex CLI یا هر کلاینت سازگار) مسیر مطلق `Ispsoft.Mcp.exe` را ثبت کنید و کلاینت را دوباره اجرا کنید.
+4. برای شروع، `ISPSOFT_MODE=readonly` بگذارید. فقط برای ساخت بسته آن را `write` کنید.
+
+نمونهٔ Kilo Code (فایل `kilo.jsonc`):
+
+```json
+{
+  "mcp": {
+    "ispsoft": {
+      "type": "local",
+      "command": ["C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe"],
+      "environment": { "ISPSOFT_MODE": "readonly" },
+      "enabled": true,
+      "timeout": 240000
+    }
+  }
+}
+```
+
+نمونهٔ `mcpServers` برای VS Code، Claude Desktop و کلاینت‌های مشابه:
+
+```json
+{
+  "mcpServers": {
+    "ispsoft": {
+      "command": "C:\\Tools\\ispsoft-mcp\\Ispsoft.Mcp.exe",
+      "args": [],
+      "env": { "ISPSOFT_MODE": "readonly" }
+    }
+  }
+}
+```
+
+## مدل‌ها
+
+Claude، GPT، DeepSeek و مدل‌های محلی همه با همین سرور کار می‌کنند؛ مدل را در کلاینت انتخاب کنید. برای مدل‌های OpenAI می‌توانید از Codex CLI و برای DeepSeek از Kilo Code/Cline استفاده کنید. ChatGPT وب/دسکتاپ میزبان stdio محلی نیست.
+
+## چرخهٔ ساخت
+
+```text
+validate_definition → prepare_plan → build_plan → deliver_plan(approve=true)
+```
+
+خروجی تحویل دقیقاً دو فایل است: `<NAME>.src.txt` و `<NAME>.FBU` یا `<NAME>.MPU`.
+
+## خطاهای رایج
+
+- `invalid-args`: نام سند یا ورودی نامعتبر است؛ فهرست مجاز در همان پاسخ آمده است.
+- `not-found`: سند/تعریف/رجیستر خاص پیدا نشد؛ برای `M1270` فقط محدودهٔ `M1000~M1999` موجود است.
+- `toolkit-missing`: دادهٔ کاتالوگ ناقص است؛ بسته را دوباره از ریلیز دانلود کنید.
+- اگر `--doctor` سالم نیست، نصب بودن .NET Framework 4.8 و وجود `content/toolkit` را بررسی کنید.
+
+راهنمای کامل: [docs/06-mcp-guide.fa.md](docs/06-mcp-guide.fa.md)
