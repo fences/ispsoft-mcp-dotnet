@@ -22,6 +22,8 @@ namespace Ispsoft.Mcp.Tools
             var catalog = state.Catalog();
             var catalogOk = catalog != null;
             var operandConstraints = state.OperandConstraints();
+            var docs = DocCatalog.Report(state.Toolkit);
+            var definitionSchema = ToolData.DefinitionSchemaInfo(state.Toolkit);
 
             return new JObject
             {
@@ -37,6 +39,8 @@ namespace Ispsoft.Mcp.Tools
                 ["targetCpu"] = config.TargetCpu,
                 ["targets"] = ModelTarget.TargetOptions(state.PlcModels()),
                 ["toolkit"] = toolkit.ToJson(),
+                ["docs"] = docs,
+                ["definitionSchema"] = definitionSchema,
                 ["runtime"] = RuntimeInfo.Describe(),
                 ["catalog"] = catalogOk
                     ? new JObject
@@ -77,6 +81,8 @@ namespace Ispsoft.Mcp.Tools
             var frameworkOk = release.HasValue && release.Value >= 528040;
             var workWritable = CheckWritable(config.WorkRoot);
             var outputWritable = CheckWritable(config.OutputDir);
+            var docs = DocCatalog.Report(state.Toolkit);
+            var definitionSchema = ToolData.DefinitionSchemaInfo(state.Toolkit);
             var ok = toolkit.Ok && catalogOk && workWritable && outputWritable && frameworkOk && osOk;
 
             return new JObject
@@ -109,6 +115,8 @@ namespace Ispsoft.Mcp.Tools
                         ["is64BitOS"] = Environment.Is64BitOperatingSystem
                     },
                     ["toolkit"] = toolkit.ToJson(),
+                    ["docs"] = docs,
+                    ["definitionSchema"] = definitionSchema,
                     ["catalog"] = catalogOk
                         ? new JObject
                         {

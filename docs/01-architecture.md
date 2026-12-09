@@ -11,7 +11,9 @@ stdio. There is no HTTP listener.
 
 The process owns:
 
-- the toolkit snapshot (`content/toolkit` or `ISPSOFT_TOOLKIT_ROOT`);
+- the toolkit snapshot (`content/toolkit` or `ISPSOFT_TOOLKIT_ROOT`), including
+  the packaged schema (`schema/pou-definition.schema.json`) and docs
+  (`docs/22-definition-format.md`);
 - the work store (`ISPSOFT_WORK_ROOT/fbs`, `prgs`, `inbox`);
 - plan records (`ISPSOFT_WORK_ROOT/mcp-plans`);
 - staging builds (`ISPSOFT_WORK_ROOT/mcp-staging`);

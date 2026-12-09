@@ -83,5 +83,6 @@ Unknown keys are ignored. Invalid JSON fails startup with a clear stderr message
 | (no flag) | Start the stdio MCP server. |
 
 `--doctor` must check: Windows version, presence of .NET Framework 4.8, process
-bitness, toolkit/catalog presence, work/output writability. On Windows 7/8.1
-without 4.8, print an actionable install message.
+bitness, toolkit/catalog presence, the read_doc document set,
+`schema/pou-definition.schema.json`, and work/output writability. On Windows
+7/8.1 without 4.8, print an actionable install message.

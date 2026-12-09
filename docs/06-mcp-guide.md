@@ -155,6 +155,7 @@ Every tool returns an `McpToolResult`:
 | `title` (in `tools/list`) | Short human label per tool for UI and tool selection |
 | `hint` | How to fix a failure (for example "pass targetCpu=DVP-ES2") |
 | `next` | The next lifecycle call |
+| `pointer` / `expected` / `allowed` / `suggestion` | Additive detail on `validate_definition` / `prepare_plan` issues |
 
 These fields are additive and do not change the `ok`/`code`/`summary`/`detail`
 shape.
@@ -177,14 +178,14 @@ concise Markdown summary or table over raw JSON, and for a CPU question call
 | `help` | `instruction`, `role?` | CHM metadata: data types, ranges, constants, help page |
 | `device_range` | `device`, `targetCpu?` | X/Y/M/S/D/T/C ranges, timer/counter bands, `Kn` span |
 | `special_register` | `query`, `targetCpu?` | Special M/D register with scope/timing and CHM notes |
-| `read_doc` | `name`, `section?`, `offset?`, `limit?` | Toolkit docs; large docs return a table of contents first |
+| `read_doc` | `name`, `section?`, `offset?`, `limit?` | Toolkit docs, `22-definition-format.md` and `schema/pou-definition.schema.json`; large docs return a table of contents first |
 | `decode_package` | `path`, `includeText?` | Decode `.FBU/.MPU/.FCU/.CLU` + POU summary |
 | `decode_isp` | `path`, `pou?`, `includeText?`, `offset?`, `limit?` | Decode an unprotected `.isp`/`.bak` project + POU inventory |
-| `list_definitions` | — | List JSON definitions under `fbs/` and `prgs/` |
+| `list_definitions` | — | List `fbs/` and `prgs/` with kind, counts, bytes and SHA-256 |
 | `read_definition` | `name?`, `kind?` | Read `fbs|prgs/<NAME>.json` with provenance and SHA-256 |
 | `read_build_output` | `name`, `planId?` | Read `<NAME>.src.txt` from staging or the final output |
-| `validate_definition` | `content`, `name?`, `kind?`, `targetCpu?` | Validate JSON (schema/reserved names/preflight) |
-| `validate_source` | `srcText`, `name?`, `kind?`, `strictFbInterfaces?`, `targetCpu?`, `fbInterfaces?` | Full catalog/rules gate on `.src` text |
+| `validate_definition` | `content`, `name?`, `kind?`, `targetCpu?`, `emitSource?`, `dryRun?` | Validate JSON (schema/reserved names/preflight); optionally emit `.src` |
+| `validate_source` | `srcText`, `name?`, `kind?`, `strictFbInterfaces?`, `targetCpu?`, `fbInterfaces?` | The same full catalog/rules gate as a build |
 | `run_regression` | — | In-process encoder + instruction regression |
 | `plan_status` | `planId?` | One plan's status or the recent plan list |
 
@@ -194,6 +195,15 @@ concise Markdown summary or table over raw JSON, and for a CPU question call
   for the target CPU. `family_blocked` instructions are invalid for that target.
 - `help` is CHM documentation only; `verified` status and `API_NUM` come from
   `catalog`.
+- `read_doc` accepts `22`, `definition-format`,
+  `schema/pou-definition.schema.json`, `pou-schema` and `schema` in addition to
+  the toolkit docs. The schema and format guide are shipped in `content/toolkit`.
+- `list_definitions` returns a `definitions` array with `kind`, file `name`,
+  `pouName`, `declaredKind`, `bytes`, `sha256`, `parseOk` and counts.
+- `validate_definition` with `emitSource=true` (or `dryRun=true`) returns the
+  generated `.src` text, byte count and SHA-256 without writing anything.
+- `validate_source` uses the same full gate resources as `build_plan`
+  (families, operand constraints, documented API and curated special registers).
 - `decode_package`:
   - `includeText=false` → summary, container facts and POU summary.
   - `includeText=true` → the `.src` text (up to 200,000 characters) after
@@ -631,7 +641,8 @@ and `hint`.
 - **Paths are confined** (`IsInside`) unless `ISPSOFT_ALLOW_OUTSIDE_READS=1`.
 - **Writes** only through `prepare/build/deliver`, with `ISPSOFT_MODE=write`;
   `build_plan` writes only to staging, `deliver_plan` only to the final output
-  and exactly two files.
+  and exactly two files. `validate_definition` with `emitSource=true` is
+  read-only and returns text only.
 - **Approval**: `deliver_plan` always requires `approve=true`; `token` mode also
   needs a one-time approval file.
 - **No external processes, network or telemetry.**
@@ -651,6 +662,8 @@ and `hint`.
 - For a "tell me about this CPU" question: `health` (its `target` and
   `templates`) + `device_range` + `catalog` when needed; then summarize the
   model/group, ranges, T/C bands, families and template.
+- `health.docs` reports the read_doc document set and any missing files;
+  `health.definitionSchema` reports the packaged schema and its `$schema` draft.
 
 ---
 

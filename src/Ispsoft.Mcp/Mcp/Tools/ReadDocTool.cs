@@ -24,38 +24,6 @@ namespace Ispsoft.Mcp.Tools
             public int End { get; set; }
         }
 
-        private static readonly Dictionary<string, string> TwoDigit = new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            ["01"] = "docs/01-container-format.md",
-            ["02"] = "docs/02-source-format.md",
-            ["03"] = "docs/03-ladder-model.md",
-            ["04"] = "docs/04-element-catalog.md",
-            ["05"] = "docs/05-authoring-guide.md",
-            ["06"] = "docs/06-unknown-element-protocol.md",
-            ["07"] = "docs/07-troubleshooting.md",
-            ["08"] = "docs/08-program-format.md",
-            ["20"] = "docs/20-INSTRUCTION-FAMILIES.md",
-            ["21"] = "docs/21-OPERAND-CONSTRAINTS.md"
-        };
-
-        private static readonly HashSet<string> Allowed = new HashSet<string>(StringComparer.Ordinal)
-        {
-            "AGENTS.md",
-            "README.md",
-            "tools/README.md",
-            "calibration/README.md",
-            "docs/01-container-format.md",
-            "docs/02-source-format.md",
-            "docs/03-ladder-model.md",
-            "docs/04-element-catalog.md",
-            "docs/05-authoring-guide.md",
-            "docs/06-unknown-element-protocol.md",
-            "docs/07-troubleshooting.md",
-            "docs/08-program-format.md",
-            "docs/20-INSTRUCTION-FAMILIES.md",
-            "docs/21-OPERAND-CONSTRAINTS.md"
-        };
-
         private static readonly Regex Heading =
             new Regex(@"^(#{1,6})\s+(.+?)\s*$", RegexOptions.CultureInvariant);
 
@@ -65,21 +33,18 @@ namespace Ispsoft.Mcp.Tools
         private static readonly Regex LeadingHashes =
             new Regex(@"^#+\s*", RegexOptions.CultureInvariant);
 
-        private static readonly Regex TwoDigitPattern =
-            new Regex(@"^\d{2}$", RegexOptions.CultureInvariant);
-
         public static McpToolResult Handle(RuntimeState state, JObject args)
         {
             var rawName = ToolArgs.StringArg(args, "name");
-            var name = NormalizeDocName(rawName);
+            var name = DocCatalog.Normalize(rawName);
             if (name == null)
             {
                 return ToolOutcome.Failure(
                     "Unknown document name: \"" + rawName + "\"",
-                    "Allowed: AGENTS.md, README.md, tools/README.md, calibration/README.md, " +
-                    "docs/01..08, docs/20, docs/21.\n" +
-                    "Valid examples: \"01\", \"07\", \"docs/07-troubleshooting.md\", \"AGENTS.md\".",
-                    hint: "Use a two-digit number (01-08, 20, 21) or one of the exact allowed paths.",
+                    "Allowed: " + DocCatalog.AllowedText() + ".\n" +
+                    "Valid examples: \"01\", \"22\", \"definition-format\", " +
+                    "\"schema/pou-definition.schema.json\", \"AGENTS.md\".",
+                    hint: "Use a two-digit number (01-08, 20, 21, 22), an alias, or one of the exact allowed paths.",
                     code: ToolErrorCodes.InvalidArgs)
                     .ToResult();
             }
@@ -191,16 +156,6 @@ namespace Ispsoft.Mcp.Tools
             return ToolOutcome.Success(
                 "Read " + name + " table of contents (" + sections.Count + " sections, " + text.Length + " chars)",
                 toc).ToResult();
-        }
-
-        private static string NormalizeDocName(string raw)
-        {
-            var value = (raw ?? string.Empty).Trim().Replace('\\', '/');
-            if (TwoDigitPattern.IsMatch(value))
-            {
-                return TwoDigit.TryGetValue(value, out var mapped) ? mapped : null;
-            }
-            return Allowed.Contains(value) ? value : null;
         }
 
         private static List<Section> MarkdownSections(string text)

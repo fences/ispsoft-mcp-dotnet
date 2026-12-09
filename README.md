@@ -352,13 +352,13 @@ The server never writes the final output path on its own; delivery is limited to
 | `help` | no | Instruction help and examples |
 | `device_range` | no | Device and operand range lookup |
 | `special_register` | no | Special-register lookup |
-| `read_doc` | no | Read bundled documentation |
+| `read_doc` | no | Read bundled docs, `22-definition-format.md` and the JSON schema |
 | `decode_package` | no | Decode `.FBU` / `.MPU` packages |
 | `decode_isp` | no | Read `.isp` project metadata and POU inventory |
-| `list_definitions` | no | List JSON definitions in the work store |
+| `list_definitions` | no | List JSON definitions with kind, counts, bytes and SHA-256 |
 | `read_definition` | no | Read one JSON definition |
 | `read_build_output` | no | Read a staged or delivered build output |
-| `validate_definition` | no | Validate a JSON definition |
+| `validate_definition` | no | Validate a JSON definition; optionally emit `.src` |
 | `validate_source` | no | Run the catalog gate on `.src.txt` text |
 | `run_regression` | no | Run the in-process regression suite |
 | `plan_status` | no | Inspect a plan |
@@ -368,6 +368,17 @@ The server never writes the final output path on its own; delivery is limited to
 | `discard_plan` | **yes** | Discard a plan and its staging output |
 
 See the [tool contract](docs/02-tool-contract.md) for arguments, result shapes and error codes (`invalid-args`, `not-found`, `toolkit-missing`, and so on).
+
+Recent read-only additions:
+
+- `read_doc` also serves `22-definition-format.md` and
+  `schema/pou-definition.schema.json` (aliases: `definition-format`,
+  `pou-schema`, `schema`).
+- `validate_definition` accepts `emitSource=true` (or `dryRun=true`) and returns
+  the generated `.src` text and SHA-256 without writing a package.
+- `validate_source` now runs the same full gate resources as `build_plan`.
+- `list_definitions` returns kind, declared name, counts, byte size and SHA-256.
+- `health` reports `docs` and `definitionSchema`, including missing files.
 
 ## Example definition
 
@@ -506,7 +517,7 @@ Build requirements: .NET SDK 6+ and the **.NET Framework 4.8 Developer Pack**. T
 |---|---|
 | Client does not list the server | Absolute exe path, correct config key for the client, client restarted, server stderr visible |
 | `--doctor` is not `ok` | .NET Framework 4.8 installed, `content/toolkit` present, work/output folders writable |
-| `Unknown document name` (`invalid-args`) | Use `07`, `docs/07-troubleshooting.md`, `AGENTS.md`, or another name listed by the error |
+| `Unknown document name` (`invalid-args`) | Use `07`, `22`, `definition-format`, `docs/07-troubleshooting.md`, `schema/pou-definition.schema.json`, `AGENTS.md`, or another name listed by the error |
 | `Document not found` (`not-found`) | The package is incomplete; re-download v1.0.1+ and keep `content/toolkit` next to the exe |
 | `No specific description for "M1270"` (`not-found`) | The address is in a broad special-register area but has no exact catalog entry; verify it in the target manual |
 | SmartScreen or antivirus warning | The binaries are unsigned by design; verify SHA-256 and build from source if required |
@@ -520,8 +531,8 @@ Build requirements: .NET SDK 6+ and the **.NET Framework 4.8 Developer Pack**. T
 | `src/Ispsoft.Core` | `netstandard2.0` domain library: catalog, definitions, encoder, packaging, gate, plans |
 | `src/Ispsoft.Mcp` | `net48` stdio host: JSON-RPC, transport, tools, CLI |
 | `tests/Ispsoft.Tests` | xUnit tests and golden fixtures |
-| `content/toolkit` | Catalog, calibration data and documentation |
-| `schema/` | JSON schema for POU definitions |
+| `content/toolkit` | Catalog, calibration data, documentation and the bundled schema |
+| `schema/` | Canonical JSON schema for POU definitions (also copied into the toolkit) |
 | `docs/` | Architecture, contract, configuration, format, deployment and guides |
 
 ## Documentation
@@ -616,6 +627,11 @@ validate_definition → prepare_plan → build_plan → deliver_plan(approve=tru
 ```
 
 خروجی تحویل دقیقاً دو فایل است: `<NAME>.src.txt` و `<NAME>.FBU` یا `<NAME>.MPU`.
+
+برای دیدن سریع `.src` بدون ساخت بسته، `validate_definition` را با
+`emitSource=true` صدا بزنید. `read_doc` نام‌های `22` و
+`schema/pou-definition.schema.json` را هم می‌خواند و `health` وضعیت
+مستندات و اسکیما را گزارش می‌کند.
 
 ## خطاهای رایج
 

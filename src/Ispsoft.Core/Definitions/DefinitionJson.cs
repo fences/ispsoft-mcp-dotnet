@@ -42,6 +42,13 @@ namespace Ispsoft.Core.Definitions
             "title", "label", "modified", "root", "out"
         };
 
+        private static readonly string[] NodeKinds =
+        {
+            PouNode.No, PouNode.Nc, PouNode.Ldp, PouNode.Ldf, PouNode.Inv,
+            PouNode.Out, PouNode.Set, PouNode.Rst, PouNode.Cmp, PouNode.Inst,
+            PouNode.FbCall, PouNode.Branch, PouNode.OutBranch
+        };
+
         public static DefinitionParseResult Parse(string text)
         {
             var result = new DefinitionParseResult();
@@ -237,7 +244,7 @@ namespace Ispsoft.Core.Definitions
             CheckAllowed(obj, TopFields, string.Empty, result);
 
             definition.Name = ReadRequiredString(obj, "name", "name", result);
-            definition.Kind = ReadRequiredString(obj, "kind", "kind", result);
+            definition.Kind = ReadRequiredString(obj, "kind", "kind", result, new[] { "fb", "prg" });
             definition.Comment = ReadOptionalString(obj, "comment", "comment", result);
             definition.EnEno = ReadOptionalBoolOrNull(obj, "enEno", "enEno", result);
             definition.Version = ReadOptionalString(obj, "version", "version", result);
@@ -261,7 +268,10 @@ namespace Ispsoft.Core.Definitions
                 if (networks.Count == 0)
                 {
                     result.Errors.Add(new DefinitionIssue("missing-network",
-                        "Definition must contain at least one network.", "networks"));
+                        "Definition must contain at least one network.",
+                        "networks",
+                        expected: "at least one network",
+                        suggestion: "Add a network with title, root and out."));
                 }
                 for (var index = 0; index < networks.Count; index++)
                 {
@@ -290,7 +300,8 @@ namespace Ispsoft.Core.Definitions
             {
                 Name = ReadRequiredString(obj, "name", Join(path, "name"), result),
                 Type = ReadRequiredString(obj, "type", Join(path, "type"), result),
-                Scope = ReadRequiredString(obj, "scope", Join(path, "scope"), result),
+                Scope = ReadRequiredString(obj, "scope", Join(path, "scope"), result,
+                    new[] { "VAR_INPUT", "VAR_OUTPUT", "VAR", "VAR_IN_OUT" }),
                 Initial = ReadOptionalString(obj, "initial", Join(path, "initial"), result),
                 Comment = ReadOptionalString(obj, "comment", Join(path, "comment"), result),
                 Device = ReadOptionalString(obj, "device", Join(path, "device"), result)
@@ -352,7 +363,7 @@ namespace Ispsoft.Core.Definitions
                 return null;
             }
 
-            var kind = ReadRequiredString(obj, "kind", Join(path, "kind"), result);
+            var kind = ReadRequiredString(obj, "kind", Join(path, "kind"), result, NodeKinds);
             if (kind == null)
             {
                 return null;
@@ -446,7 +457,11 @@ namespace Ispsoft.Core.Definitions
 
                 default:
                     result.Errors.Add(new DefinitionIssue("unknown-node-kind",
-                        "Unknown node kind '" + kind + "'.", Join(path, "kind")));
+                        "Unknown node kind '" + kind + "'.",
+                        Join(path, "kind"),
+                        expected: "one of the supported node kinds",
+                        allowed: NodeKinds,
+                        suggestion: "Use one of: " + string.Join(", ", NodeKinds) + "."));
                     return null;
             }
         }
@@ -464,7 +479,11 @@ namespace Ispsoft.Core.Definitions
                 {
                     result.Errors.Add(new DefinitionIssue("unknown-field",
                         "Unknown field '" + property.Name + "'.",
-                        Join(path, property.Name)));
+                        Join(path, property.Name),
+                        expected: "one of the documented fields",
+                        allowed: allowedSet,
+                        suggestion: "Remove the field or rename it to one of: " +
+                                    string.Join(", ", allowedSet) + "."));
                 }
             }
         }
@@ -473,19 +492,31 @@ namespace Ispsoft.Core.Definitions
             JObject obj,
             string key,
             string path,
-            DefinitionParseResult result)
+            DefinitionParseResult result,
+            IEnumerable<string> allowed = null)
         {
+            var allowedList = allowed == null ? null : allowed.ToList();
             var property = obj.Property(key);
             if (property == null)
             {
                 result.Errors.Add(new DefinitionIssue("missing-field",
-                    "Missing required field '" + key + "'.", path));
+                    "Missing required field '" + key + "'.",
+                    path,
+                    expected: "string",
+                    allowed: allowedList,
+                    suggestion: "Add \"" + key + "\" to the object."));
                 return null;
             }
             if (property.Value.Type != JTokenType.String)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' must be a string.", path));
+                    "Field '" + key + "' must be a string.",
+                    path,
+                    expected: "string",
+                    allowed: allowedList,
+                    suggestion: allowedList != null && allowedList.Count > 0
+                        ? "Use one of: " + string.Join(", ", allowedList) + "."
+                        : "Use a quoted string."));
                 return null;
             }
             return property.Value.Value<string>();
@@ -505,7 +536,9 @@ namespace Ispsoft.Core.Definitions
             if (property.Value.Type != JTokenType.String)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' must be a string.", path));
+                    "Field '" + key + "' must be a string.", path,
+                    expected: "string",
+                    suggestion: "Use a quoted string, or remove the optional field."));
                 return null;
             }
             return property.Value.Value<string>();
@@ -525,7 +558,10 @@ namespace Ispsoft.Core.Definitions
             if (property.Value.Type != JTokenType.Boolean)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' must be a boolean.", path));
+                    "Field '" + key + "' must be a boolean.", path,
+                    expected: "boolean",
+                    allowed: new[] { "true", "false" },
+                    suggestion: "Use true or false without quotes."));
                 return false;
             }
             return property.Value.Value<bool>();
@@ -545,7 +581,10 @@ namespace Ispsoft.Core.Definitions
             if (property.Value.Type != JTokenType.Boolean)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' must be a boolean.", path));
+                    "Field '" + key + "' must be a boolean.", path,
+                    expected: "boolean",
+                    allowed: new[] { "true", "false" },
+                    suggestion: "Use true or false without quotes, or remove the optional field."));
                 return null;
             }
             return property.Value.Value<bool>();
@@ -561,20 +600,27 @@ namespace Ispsoft.Core.Definitions
             if (property == null)
             {
                 result.Errors.Add(new DefinitionIssue("missing-field",
-                    "Missing required field '" + key + "'.", path));
+                    "Missing required field '" + key + "'.",
+                    path,
+                    expected: "integer",
+                    suggestion: "Add \"" + key + "\" to the object."));
                 return null;
             }
             if (property.Value.Type != JTokenType.Integer)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' must be an integer.", path));
+                    "Field '" + key + "' must be an integer.", path,
+                    expected: "integer",
+                    suggestion: "Use a JSON number without quotes or a decimal point."));
                 return null;
             }
             var value = property.Value.Value<long>();
             if (value < int.MinValue || value > int.MaxValue)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' is outside the 32-bit integer range.", path));
+                    "Field '" + key + "' is outside the 32-bit integer range.", path,
+                    expected: "32-bit integer",
+                    suggestion: "Use a value between -2147483648 and 2147483647."));
                 return null;
             }
             return (int)value;
@@ -590,14 +636,19 @@ namespace Ispsoft.Core.Definitions
             if (property == null)
             {
                 result.Errors.Add(new DefinitionIssue("missing-field",
-                    "Missing required field '" + key + "'.", path));
+                    "Missing required field '" + key + "'.",
+                    path,
+                    expected: "array",
+                    suggestion: "Add \"" + key + "\" as a JSON array."));
                 return null;
             }
             var array = property.Value as JArray;
             if (array == null)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' must be an array.", path));
+                    "Field '" + key + "' must be an array.", path,
+                    expected: "array",
+                    suggestion: "Use a JSON array, for example []."));
                 return null;
             }
             return array;
@@ -618,7 +669,9 @@ namespace Ispsoft.Core.Definitions
             if (array == null)
             {
                 result.Errors.Add(new DefinitionIssue("wrong-type",
-                    "Field '" + key + "' must be an array.", path));
+                    "Field '" + key + "' must be an array.", path,
+                    expected: "array",
+                    suggestion: "Use a JSON array, or remove the optional field."));
                 return null;
             }
             return array;

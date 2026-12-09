@@ -68,6 +68,41 @@ namespace Ispsoft.Mcp.Tools
                 element.Name + "=TYPE " + element.Type + " (" + element.Wrapper + ")"));
         }
 
+        public static JObject DefinitionSchemaInfo(Toolkit toolkit)
+        {
+            var path = toolkit == null
+                ? null
+                : Path.Combine(toolkit.Root, "schema", "pou-definition.schema.json");
+            var available = !string.IsNullOrEmpty(path) && JsonUtil.FileExists(path);
+            var info = new JObject
+            {
+                ["name"] = "pou-definition.schema.json",
+                ["path"] = path == null ? JValue.CreateNull() : new JValue(path),
+                ["available"] = available
+            };
+            if (!available)
+            {
+                return info;
+            }
+
+            try
+            {
+                var schema = JsonUtil.ReadJsonObject(path);
+                if (schema != null)
+                {
+                    info["id"] = schema.Value<string>("$id") ?? string.Empty;
+                    info["draft"] = schema.Value<string>("$schema") ?? string.Empty;
+                    info["title"] = schema.Value<string>("title") ?? string.Empty;
+                }
+            }
+            catch
+            {
+                info["available"] = false;
+                info["error"] = "schema-unreadable";
+            }
+            return info;
+        }
+
         public static ToolkitCheck CheckToolkit(RuntimeState state)
         {
             var toolkit = state.Toolkit;

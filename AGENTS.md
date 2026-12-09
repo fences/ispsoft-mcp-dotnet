@@ -62,7 +62,8 @@ Do not print banner text to stdout.
 | Catalog gate + rules | `src/Ispsoft.Core/Gate/` |
 | Plan store / approval / lock | `src/Ispsoft.Core/Plans/` |
 | Golden fixtures | `tests/Ispsoft.Tests/Fixtures/` |
-| JSON schema | `schema/pou-definition.schema.json` |
+| JSON schema | `schema/pou-definition.schema.json` (copy: `content/toolkit/schema/`) |
+| Definition format guide | `docs/04-definition-format.md` (copy: `content/toolkit/docs/22-definition-format.md`) |
 
 ## Publishing
 

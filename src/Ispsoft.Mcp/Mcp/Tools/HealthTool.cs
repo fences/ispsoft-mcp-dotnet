@@ -21,6 +21,8 @@ namespace Ispsoft.Mcp.Tools
             var catalogOk = catalog != null;
             var family = ToolData.FamilySummary(catalogOk ? catalog : null, families, models, config.TargetCpu);
             var target = ModelTarget.Resolve(models, config.TargetCpu);
+            var docs = DocCatalog.Report(state.Toolkit);
+            var definitionSchema = ToolData.DefinitionSchemaInfo(state.Toolkit);
 
             var payload = new JObject
             {
@@ -53,6 +55,8 @@ namespace Ispsoft.Mcp.Tools
                     ["fb"] = config.DefaultTemplate,
                     ["program"] = config.DefaultProgramTemplate
                 },
+                ["docs"] = docs,
+                ["definitionSchema"] = definitionSchema,
                 ["family"] = family,
                 ["operand_constraints"] = new JObject
                 {
@@ -87,6 +91,17 @@ namespace Ispsoft.Mcp.Tools
                 ["plans"] = new JObject { ["count"] = 0, ["active"] = 0 },
                 ["warnings"] = BuildWarnings(config, toolkit, family)
             };
+
+            var warnings = (JArray)payload["warnings"];
+            if (!(bool)docs["ok"])
+            {
+                warnings.Add("toolkit documentation is incomplete; missing: " +
+                             string.Join(", ", ((JArray)docs["missing"]).Select(token => token.ToString())));
+            }
+            if (!(bool)definitionSchema["available"])
+            {
+                warnings.Add("schema/pou-definition.schema.json is missing from the toolkit package");
+            }
 
             return Protocol.TextResult(payload, false);
         }

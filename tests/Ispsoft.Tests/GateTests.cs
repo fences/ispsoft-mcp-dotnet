@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Ispsoft.Core;
 using Ispsoft.Core.Catalog;
 using Ispsoft.Core.Definitions;
 using Ispsoft.Core.Gate;
 using Ispsoft.Core.Ispsoft;
+using Ispsoft.Mcp.Tools;
 using Newtonsoft.Json.Linq;
 using Xunit;
 
@@ -106,6 +108,18 @@ namespace Ispsoft.Tests
                 }
             }
             Assert.True(failures.Count == 0, string.Join("\n", failures));
+        }
+
+        [Fact]
+        public void ValidateSourceUsesTheFullBuildGate()
+        {
+            var state = new RuntimeState(TestEnv.CreateConfig(targetCpu: "DVP-SS2"));
+            var text = File.ReadAllText(Path.Combine(FixturesDir(), "negative", "instruction-family.src.txt"));
+            var result = ValidateSourceTool.Handle(state, new JObject { ["srcText"] = text });
+            var payload = (JObject)result.StructuredContent;
+            Assert.True((bool)payload["ok"] == false, payload.ToString());
+            var codes = ((JArray)payload["violations"]).Select(item => (string)item["code"]).ToList();
+            Assert.Contains("instruction-family-unsupported", codes);
         }
 
         [Fact]

@@ -11,8 +11,9 @@ dotnet test -c Release
 ```
 
 The suite uses the bundled toolkit snapshot in `content/toolkit/`, which holds
-`catalog/ispsoft-3.22.json`, `calibration/`, `docs/` and `tools/`. The test host
-also checks the build output and accepts `ISPSOFT_TOOLKIT_ROOT` as an override.
+`catalog/ispsoft-3.22.json`, `calibration/`, `docs/`, `schema/` and `tools/`. The
+test host also checks the build output and accepts `ISPSOFT_TOOLKIT_ROOT` as an
+override.
 
 ## What is covered
 
@@ -22,8 +23,10 @@ also checks the build output and accepts `ISPSOFT_TOOLKIT_ROOT` as an override.
 | Configuration | Environment/config precedence, path confinement, CLI output |
 | Decoding | ZipCrypto and raw-DEFLATE packages, CP1252 text, negative cases |
 | Encoding | Byte-identical `.src.txt` for the calibration set; package round-trip |
-| Definitions | Strict JSON parsing, schema/semantic validation, reserved names, device preflight |
-| Gate | Catalog/rules verdicts and stable issue codes, including negative fixtures |
+| Definitions | Strict JSON parsing, aggregated issues with `pointer`/`expected`/`allowed`/`suggestion`, reserved names, device preflight, `emitSource` preview |
+| Documentation | Toolkit copies of `docs/22-definition-format.md` and `schema/pou-definition.schema.json` match the canonical files; every read_doc path exists |
+| Gate | Catalog/rules verdicts and stable issue codes, including negative fixtures; `validate_source` uses the full build gate |
+| Health | `docs` and `definitionSchema` availability are reported |
 | Plans | `prepare_plan` → `build_plan` → `deliver_plan`, hashes, expiry, approvals, overwrite rules |
 | `.isp` reader | Project properties and POU inventory |
 | Safety | Shipped source does not spawn processes or use the network |

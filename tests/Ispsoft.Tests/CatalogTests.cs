@@ -279,8 +279,23 @@ namespace Ispsoft.Tests
             var state = new RuntimeState(config);
             var payload = Payload(ListDefinitionsTool.Handle(state));
             Assert.Equal("2 definition(s)", (string)payload["summary"]);
-            Assert.Contains("fb  MyFb  (fbs/MyFb.json)", (string)payload["detail"]);
-            Assert.Contains("prg  MyPrg  (prgs/MyPrg.json)", (string)payload["detail"]);
+            Assert.Contains("fb  MyFb  (fbs/MyFb.json, ", (string)payload["detail"]);
+            Assert.Contains("prg  MyPrg  (prgs/MyPrg.json, ", (string)payload["detail"]);
+            var definitions = (JArray)payload["definitions"];
+            Assert.Equal(2, definitions.Count);
+            Assert.NotNull(definitions[0]["sha256"]);
+            Assert.False((bool)definitions[0]["parseOk"]);
+        }
+
+        [Fact]
+        public void HealthReportsDocsAndDefinitionSchema()
+        {
+            var payload = Payload(HealthTool.Handle(NewState()));
+            Assert.True((bool)payload["ok"], payload.ToString());
+            Assert.True((bool)payload["docs"]["ok"], payload["docs"].ToString());
+            Assert.Empty((JArray)payload["docs"]["missing"]);
+            Assert.True((bool)payload["definitionSchema"]["available"]);
+            Assert.Contains("draft/2020-12", (string)payload["definitionSchema"]["draft"]);
         }
 
         [Fact]

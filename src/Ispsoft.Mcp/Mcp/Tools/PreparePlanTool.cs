@@ -194,13 +194,21 @@ namespace Ispsoft.Mcp.Tools
             {
                 issues.Add(new DefinitionIssue("name-mismatch",
                     "Definition name '" + (definition.Name ?? string.Empty) + "' does not match the requested name '" +
-                    plan.Name + "'.", "name").ToJson());
+                    plan.Name + "'.",
+                    "name",
+                    expected: "name=" + plan.Name,
+                    suggestion: "Set the definition name to \"" + plan.Name + "\" or pass name=\"" +
+                                (definition.Name ?? string.Empty) + "\".").ToJson());
             }
             if (!string.Equals(definition.Kind, plan.Kind, StringComparison.Ordinal))
             {
                 issues.Add(new DefinitionIssue("kind-mismatch",
                     "Definition kind '" + (definition.Kind ?? string.Empty) + "' does not match the requested kind '" +
-                    plan.Kind + "'.", "kind").ToJson());
+                    plan.Kind + "'.",
+                    "kind",
+                    expected: "kind=" + plan.Kind,
+                    allowed: new[] { "fb", "prg" },
+                    suggestion: "Set kind to \"" + plan.Kind + "\" or change the definition's kind field.").ToJson());
             }
             if (validation.Errors.Count > 0 || issues.Count > 0)
             {

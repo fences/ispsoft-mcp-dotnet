@@ -154,6 +154,7 @@ Ispsoft.Mcp.exe approve <planId># ساخت فایل تأیید در حالت tok
 | `title` (در `tools/list`) | برچسب کوتاه انسانی هر ابزار برای UI و انتخاب ابزار |
 | `hint` | راهنمای اصلاح خطا (مثلاً «targetCpu=DVP-ES2 بده») |
 | `next` | فراخوانی بعدی در چرخهٔ پلن |
+| `pointer` / `expected` / `allowed` / `suggestion` | جزئیات افزایشی خطاهای `validate_definition` / `prepare_plan` |
 
 این فیلدها افزایشی‌اند و شکل `ok`/`code`/`summary`/`detail` را تغییر نمی‌دهند.
 
@@ -175,14 +176,14 @@ JSON خام ترجیح بده، و برای سؤال دربارهٔ CPU از `he
 | `help` | `instruction`، `role?` | متادیتای CHM: نوع داده، محدوده، ثابت‌ها، صفحهٔ راهنما |
 | `device_range` | `device`، `targetCpu?` | محدودهٔ X/Y/M/S/D/T/C، باند تایمر/شمارنده، بازهٔ `Kn` |
 | `special_register` | `query`، `targetCpu?` | رجیستر ویژهٔ M/D با دامنه/زمان‌بندی و یادداشت CHM |
-| `read_doc` | `name`، `section?`، `offset?`، `limit?` | خواندن مستندات toolkit؛ فایل بزرگ اول فهرست می‌دهد |
+| `read_doc` | `name`، `section?`، `offset?`، `limit?` | مستندات toolkit، `22-definition-format.md` و `schema/pou-definition.schema.json`؛ فایل بزرگ اول فهرست می‌دهد |
 | `decode_package` | `path`، `includeText?` | رمزگشایی `.FBU/.MPU/.FCU/.CLU` + خلاصهٔ POU |
 | `decode_isp` | `path`، `pou?`، `includeText?`، `offset?`، `limit?` | رمزگشایی پروژهٔ `.isp`/`.bak` محافظت‌نشده + فهرست POU |
-| `list_definitions` | — | لیست تعریف‌های JSON در `fbs/` و `prgs/` |
+| `list_definitions` | — | لیست `fbs/` و `prgs/` با نوع، تعداد، حجم و SHA-256 |
 | `read_definition` | `name?`، `kind?` | خواندن `fbs|prgs/<NAME>.json` با provenance و SHA-256 |
 | `read_build_output` | `name`، `planId?` | خواندن `<NAME>.src.txt` از staging یا خروجی نهایی |
-| `validate_definition` | `content`، `name?`، `kind?`، `targetCpu?` | اعتبارسنجی JSON (اسکیما/نام رزرو/preflight) |
-| `validate_source` | `srcText`، `name?`، `kind?`، `strictFbInterfaces?`، `targetCpu?`، `fbInterfaces?` | گیت کامل کاتالوگ/قواعد روی متن `.src` |
+| `validate_definition` | `content`، `name?`، `kind?`، `targetCpu?`، `emitSource?`، `dryRun?` | اعتبارسنجی JSON (اسکیما/نام رزرو/preflight)؛ تولید اختیاری `.src` |
+| `validate_source` | `srcText`، `name?`، `kind?`، `strictFbInterfaces?`، `targetCpu?`، `fbInterfaces?` | همان گیت کامل کاتالوگ/قواعد ساخت |
 | `run_regression` | — | رگرسیون داخلی encoder + زنجیرهٔ دستورالعمل‌ها |
 | `plan_status` | `planId?` | وضعیت یک پلن یا لیست پلن‌های اخیر |
 
@@ -198,8 +199,17 @@ JSON خام ترجیح بده، و برای سؤال دربارهٔ CPU از `he
     `--- decoded text ---`.
   - مسیر می‌تواند مطلق، نسبی به `WorkRoot`، `file:///...`، داخل کوتیشن یا `~` باشد.
   - سقف ۶۴MB؛ فایل غیر-ZIP با کد `no-zip` رد می‌شود.
-- `validate_source` همان گیتی است که `build_plan` بعد از ساخت اجرا می‌کند؛ برای
-  دیباگ بدون نوشتن پکیج مناسب است.
+- `validate_source` همان گیت کامل `build_plan` را اجرا می‌کند (خانوادهٔ دستور،
+  محدودهٔ operand، متادیتای API و scope رجیسترهای ویژه)؛ برای دیباگ بدون نوشتن
+  پکیج مناسب است.
+- `read_doc` علاوه بر مستندات toolkit، نام‌های `22`، `definition-format`،
+  `schema/pou-definition.schema.json`، `pou-schema` و `schema` را می‌پذیرد.
+- `list_definitions` آرایهٔ `definitions` را با `kind`، نام فایل، `pouName`،
+  `declaredKind`، `bytes`، `sha256`، `parseOk` و تعداد متغیر/شبکه برمی‌گرداند.
+- `validate_definition` با `emitSource=true` (یا `dryRun=true`) متن `.src`،
+  تعداد بایت و SHA-256 را بدون نوشتن چیزی برمی‌گرداند.
+- `health.docs` مجموعهٔ مستندات read_doc و فایل‌های گمشده را گزارش می‌کند و
+  `health.definitionSchema` وضعیت اسکیمای بسته‌بندی‌شده را نشان می‌دهد.
 - `decode_isp`:
   - پروژهٔ **محافظت‌نشده** را می‌خواند (هدر ۱۶۴ بایتی + DEFLATE خام)؛
   - هم لِی‌اوت ۳.۲۵ (جدول `0x94/0x98`) و هم لِی‌اوت قدیمی `0xA4/0xAA` را پشتیبانی می‌کند؛
@@ -641,6 +651,8 @@ Ispsoft.Mcp.exe approve plan_…
 - برای سؤال «دربارهٔ یک CPU»: `health` (فیلد `target` و `templates`) +
   `device_range` + در صورت نیاز `catalog`؛ سپس خلاصهٔ مدل/گروه، بازه‌ها، باند
   T/C، خانواده و template.
+- `health.docs` فایل‌های گمشدهٔ read_doc را نشان می‌دهد و
+  `health.definitionSchema` وجود و نسخهٔ draft اسکیما را گزارش می‌کند.
 
 ---
 

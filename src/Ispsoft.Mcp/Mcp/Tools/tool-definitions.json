@@ -68,11 +68,11 @@
   {
     "name": "read_doc",
     "title": "Read toolkit document",
-    "description": "Read one toolkit document (AGENTS.md, README.md, tools/README.md, calibration/README.md, docs/01..08, docs/20, docs/21). Large documents return a table of contents first; pass section or offset/limit for one part.",
+    "description": "Read one toolkit document (AGENTS.md, README.md, tools/README.md, calibration/README.md, docs/01..08, docs/20..22, schema/pou-definition.schema.json). Large documents return a table of contents first; pass section or offset/limit for one part.",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "name": { "type": "string", "description": "For example \"07\", \"docs/07-troubleshooting.md\", \"AGENTS.md\"." },
+        "name": { "type": "string", "description": "For example \"07\", \"22\", \"definition-format\", \"schema/pou-definition.schema.json\", \"AGENTS.md\"." },
         "section": { "type": "string" },
         "offset": { "type": "number" },
         "limit": { "type": "number" }
@@ -118,7 +118,7 @@
   {
     "name": "list_definitions",
     "title": "List POU definitions",
-    "description": "List existing POU definitions in the shared work fbs/ and prgs/ folders. Read-only; definitions may come from earlier sessions and are references, not verified code.",
+    "description": "List existing POU definitions in the shared work fbs/ and prgs/ folders with kind, name, variable/network counts, byte size and SHA-256. Read-only; definitions may come from earlier sessions and are references, not verified code.",
     "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
     "annotations": { "readOnlyHint": true, "idempotentHint": true }
   },
@@ -154,14 +154,16 @@
   {
     "name": "validate_definition",
     "title": "Validate JSON definition",
-    "description": "Validate JSON definition content (schema + reserved-name checks) without writing it. For a Program it also runs the device-range/special-register preflight. This is not a full build; build_plan runs the catalog gate.",
+    "description": "Validate JSON definition content (schema + reserved-name checks) without writing it. For a Program it also runs the device-range/special-register preflight. Set emitSource=true (or dryRun=true) to also generate the .src text without packaging. This is not a full build; build_plan runs the catalog gate.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "content": { "type": "string", "description": "Complete JSON POU definition text (pou-definition.schema.json)." },
         "name": { "type": "string", "description": "POU name for reserved-name checks." },
         "kind": { "type": "string", "enum": ["fb", "prg"] },
-        "targetCpu": { "type": "string", "description": "Optional exact model override for the Program device preflight." }
+        "targetCpu": { "type": "string", "description": "Optional exact model override for the Program device preflight." },
+        "emitSource": { "type": "boolean", "description": "Return the generated .src text, byte count and SHA-256 without creating a package." },
+        "dryRun": { "type": "boolean", "description": "Alias for emitSource." }
       },
       "required": ["content"],
       "additionalProperties": false
@@ -171,7 +173,7 @@
   {
     "name": "validate_source",
     "title": "Validate ladder source",
-    "description": "Run the catalog/rules gate on generated .src text. This is the same gate used after a build; use it to debug gate violations without writing a package.",
+    "description": "Run the same full catalog/rules gate as build_plan on generated .src text, including instruction families, operand constraints, documented API metadata and curated special-register scope. Use it to debug gate violations without writing a package.",
     "inputSchema": {
       "type": "object",
       "properties": {

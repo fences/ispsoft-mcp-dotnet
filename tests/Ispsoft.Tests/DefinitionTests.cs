@@ -196,6 +196,82 @@ namespace Ispsoft.Tests
         }
 
         [Fact]
+        public void ParserIssuesIncludePointerExpectedAllowedAndSuggestion()
+        {
+            var unknownKind = LoadFixture("CAL_API_ARRAY_A");
+            unknownKind["networks"][0]["root"][0]["kind"] = "bogus";
+            var parsed = DefinitionJson.Parse(unknownKind.ToString(Formatting.Indented));
+            Assert.False(parsed.Ok);
+
+            var issue = parsed.Errors.First(item => item.Code == "unknown-node-kind");
+            Assert.Equal("/networks/0/root/0/kind", issue.Pointer);
+            Assert.Contains("no", issue.Allowed);
+            Assert.False(string.IsNullOrWhiteSpace(issue.Expected));
+            Assert.False(string.IsNullOrWhiteSpace(issue.Suggestion));
+            var json = issue.ToJson();
+            Assert.Equal(issue.Pointer, (string)json["pointer"]);
+            Assert.NotNull(json["allowed"]);
+            Assert.NotNull(json["suggestion"]);
+        }
+
+        [Fact]
+        public void ValidateDefinitionAggregatesEveryIssue()
+        {
+            var definition = Definition("T", "fb",
+                new JArray(
+                    Variable("1BAD", "BOOL", "VAR_X"),
+                    Variable("A", "BOOL", "VAR"),
+                    Variable("A", "BOOL", "VAR")),
+                new JArray(Network("n",
+                    "[{\"kind\":\"no\",\"device\":\"A\"}]",
+                    "[{\"kind\":\"out\",\"device\":\"Q\"}]")));
+            var state = new RuntimeState(TestEnv.CreateConfig());
+            var payload = Payload(ValidateDefinitionTool.Handle(state, new JObject
+            {
+                ["content"] = definition
+            }));
+            var errors = (JArray)payload["errors"];
+            Assert.True(errors.Count >= 3,
+                "Expected multiple validation errors, got: " + errors.ToString());
+            var codes = errors.Select(item => (string)item["code"]).ToList();
+            Assert.Contains("invalid-identifier", codes);
+            Assert.Contains("invalid-scope", codes);
+            Assert.Contains("duplicate-variable", codes);
+        }
+
+        [Fact]
+        public void ValidateDefinitionCanEmitSourceWithoutWriting()
+        {
+            var state = new RuntimeState(TestEnv.CreateConfig());
+            var payload = Payload(ValidateDefinitionTool.Handle(state, new JObject
+            {
+                ["content"] = FixtureText("CAL_API_ARRAY_A"),
+                ["emitSource"] = true
+            }));
+            Assert.True((bool)payload["ok"], payload.ToString());
+            var source = (JObject)payload["source"];
+            Assert.Contains("<POU>", (string)source["text"]);
+            Assert.Equal(64, ((string)source["sha256"]).Length);
+            Assert.Equal("CP1252", (string)source["encoding"]);
+        }
+
+        [Fact]
+        public void ReadDocServesDefinitionFormatAndSchema()
+        {
+            var state = new RuntimeState(TestEnv.CreateConfig());
+            var doc = ReadDocTool.Handle(state, new JObject { ["name"] = "22" });
+            Assert.False(doc.IsError, doc.Content[0].Text);
+            Assert.Contains("definition", doc.Content[0].Text.ToLowerInvariant());
+
+            var schema = ReadDocTool.Handle(state, new JObject
+            {
+                ["name"] = "schema/pou-definition.schema.json"
+            });
+            Assert.False(schema.IsError, schema.Content[0].Text);
+            Assert.Contains("ISPSoft POU definition", schema.Content[0].Text);
+        }
+
+        [Fact]
         public void UnknownNodeKindAndMalformedNodesAreRejected()
         {
             var unknownKind = LoadFixture("CAL_API_ARRAY_A");
@@ -466,8 +542,12 @@ namespace Ispsoft.Tests
             var payload = Payload(result);
             Assert.False(result.IsError);
             Assert.Equal("2 definition(s)", (string)payload["summary"]);
-            Assert.Contains("fb  AAA  (fbs/AAA.json)", (string)payload["detail"]);
-            Assert.Contains("prg  BBB  (prgs/BBB.json)", (string)payload["detail"]);
+            Assert.Contains("fb  AAA  (fbs/AAA.json, ", (string)payload["detail"]);
+            Assert.Contains("prg  BBB  (prgs/BBB.json, ", (string)payload["detail"]);
+            var definitions = (JArray)payload["definitions"];
+            Assert.Equal(2, definitions.Count);
+            Assert.NotNull(definitions[0]["sha256"]);
+            Assert.True((bool)definitions[0]["parseOk"]);
 
             var emptyWork = Path.Combine(TestEnv.NewTempDir(), "work");
             var empty = new RuntimeState(TestEnv.CreateConfig(workRoot: emptyWork));

@@ -9,7 +9,7 @@ using Xunit;
 namespace Ispsoft.Tests
 {
     /// <summary>
-    /// End-to-end contract checks over stdio: 18 tools, valid JSON-RPC
+    /// End-to-end contract checks over stdio: 19 tools, valid JSON-RPC
     /// envelopes, tool-level isError, protocol-level unknown-tool errors, and
     /// the CLI report flags.
     /// </summary>
@@ -134,6 +134,8 @@ namespace Ispsoft.Tests
             Assert.NotNull(byName["special_register"]["inputSchema"]["properties"]["query"]);
             Assert.NotNull(byName["decode_isp"]["inputSchema"]["properties"]["path"]);
             Assert.NotNull(byName["decode_isp"]["inputSchema"]["properties"]["pou"]);
+            Assert.NotNull(byName["validate_definition"]["inputSchema"]["properties"]["emitSource"]);
+            Assert.NotNull(byName["validate_definition"]["inputSchema"]["properties"]["dryRun"]);
 
             Assert.False((bool)responses[2]["result"]["isError"]);
             Assert.True((bool)responses[2]["result"]["structuredContent"]["ok"]);
@@ -187,7 +189,7 @@ namespace Ispsoft.Tests
             var version = TestProcess.Run(new[] { "--version" }, null, environment);
             Assert.Equal(0, version.ExitCode);
             Assert.Equal((byte)'i', version.StdoutBytes[0]);
-            Assert.Equal("ispsoft-mcp 1.0.1", version.StdoutText.Trim());
+            Assert.Equal("ispsoft-mcp 1.1.0", version.StdoutText.Trim());
         }
     }
 }

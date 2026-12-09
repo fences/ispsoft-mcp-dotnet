@@ -8,9 +8,9 @@ using Newtonsoft.Json.Linq;
 namespace Ispsoft.Mcp.Tools
 {
     /// <summary>
-    /// Runs the catalog/rules gate on .src text. This tool accepts catalog, help,
-    /// ranges, models and special registers; the full gate (constraints,
-    /// families, documented API, curated scope) runs during a build.
+    /// Runs the same catalog/rules gate as build_plan on .src text, including
+    /// instruction families, operand constraints, documented API metadata and
+    /// curated special-register scope.
     /// </summary>
     public static class ValidateSourceTool
     {
@@ -43,10 +43,16 @@ namespace Ispsoft.Mcp.Tools
                 KnownFbInterfaces = interfaces,
                 StrictFbInterfaces = ToolArgs.BoolArg(args, "strictFbInterfaces"),
                 HelpIndex = state.HelpIndex(),
+                DocumentedInstructions = state.DocumentedInstructions(),
+                ApiCatalog = state.ApiCatalog(),
+                InstructionFamilies = state.InstructionFamilies(),
+                OperandConstraints = state.OperandConstraints(),
                 DeviceRanges = state.DeviceRanges(),
                 PlcModels = state.PlcModels(),
                 SpecialRegisters = state.SpecialRegisters(),
-                TargetCpu = state.EffectiveTargetCpu(ToolArgs.StringArg(args, "targetCpu"))
+                SpecialRegisterMap = state.SpecialRegisterMap(),
+                TargetCpu = state.EffectiveTargetCpu(ToolArgs.StringArg(args, "targetCpu")),
+                TargetFirmware = state.Config.TargetFirmware
             });
 
             var violations = new JArray();

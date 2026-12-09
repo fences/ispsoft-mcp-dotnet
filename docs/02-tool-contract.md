@@ -69,7 +69,7 @@ The `initialize` instructions state that definitions are **JSON data** and that
 | 8 | `list_definitions` | none | no |
 | 9 | `read_definition` | `name`, `kind?` | no |
 | 10 | `read_build_output` | `name`, `planId?` | no |
-| 11 | `validate_definition` | `content`, `name?`, `kind?`, `targetCpu?` | no |
+| 11 | `validate_definition` | `content`, `name?`, `kind?`, `targetCpu?`, `emitSource?`, `dryRun?` | no |
 | 12 | `validate_source` | `srcText`, `name?`, `kind?`, `strictFbInterfaces?`, `targetCpu?`, `fbInterfaces?` | no |
 | 13 | `run_regression` | none | no |
 | 14 | `prepare_plan` | `name`, `kind`, `content`, `targetCpu?`, `reason?`, `overwrite?`, `devicePlan?`, `fbInterfaces?` | **yes** |
@@ -86,6 +86,23 @@ properties and POU inventory. `pou=NAME` returns one POU's source;
 (default 200000, max 500000). It supports the ISPSoft 3.25 program-data table
 and the earlier fixed `0xA4` layout, detects `Active_CodePage`, and never writes
 a file.
+
+`read_doc` serves the bundled toolkit docs plus
+`docs/22-definition-format.md` and `schema/pou-definition.schema.json`.
+Convenience aliases are `definition-format`, `pou-schema` and `schema`. A large
+document returns a table of contents first; use `section` or `offset`/`limit`.
+
+`list_definitions` now returns a `definitions` array with `kind`, `name`
+(file name), `pouName`, `declaredKind`, `folder`, `path`, `bytes`, `sha256`,
+`parseOk`, and variable/network counts. `configuredTargetCpu` is the server
+target, not a per-definition build target.
+
+`health` reports `docs` (`ok`, `required`, `missing`) and `definitionSchema`
+(`name`, `path`, `available`, and `id`/`draft`/`title` when readable).
+
+`validate_source` runs the same full gate resources as `build_plan`, including
+instruction families, operand constraints, documented API metadata and the
+curated special-register map. It is no longer a reduced gate.
 
 Argument coercion: `kind` defaults to `fb` when absent and not required; boolean
 arguments accept `true`/`false` (and string equivalents where documented).
@@ -121,6 +138,15 @@ deliver_plan
 `planId` is a one-time, path-safe `plan_<uuid>`. `planHash` is SHA-256 of the
 definition content. Expired plans cannot build or deliver; delivered plans remain
 readable for audit.
+
+## Definition issue fields
+
+`validate_definition.errors` and `prepare_plan.errors` use the same additive
+shape: `code`, `message`, `path`, `pointer` (RFC 6901), `expected`, `allowed`
+and `suggestion`. Codes and `path` remain stable; the other fields are optional
+hints. With `emitSource=true` (or `dryRun=true`), `validate_definition` also
+returns `source` (`text`, `chars`, `bytes`, `encoding`, `lineEnding`, `sha256`)
+or `sourceError`; nothing is written.
 
 ## Error codes
 

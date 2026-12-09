@@ -28,9 +28,11 @@ dotnet publish src/Ispsoft.Mcp -c Release -p:Platform=x86 -o artifacts/net48-x86
 ```
 
 Before shipping, verify that each output contains `Ispsoft.Mcp.exe`,
-`content/toolkit/catalog/ispsoft-3.22.json`, `content/toolkit/calibration/`, and
-`content/toolkit/docs/`. The build copies `content/toolkit/` from the repository
-root to the publish folder. Binaries are **unsigned** by default.
+`content/toolkit/catalog/ispsoft-3.22.json`, `content/toolkit/calibration/`,
+`content/toolkit/docs/` (including `22-definition-format.md`), and
+`content/toolkit/schema/pou-definition.schema.json`. The build copies
+`content/toolkit/` from the repository root to the publish folder. Binaries are
+**unsigned** by default.
 
 net48 is framework-dependent, so there is no `-r` RID and no bundled runtime.
 The output is a small folder (`Ispsoft.Mcp.exe` + Newtonsoft.Json.dll +
@@ -131,13 +133,15 @@ Must print a JSON report and exit non-zero if unusable:
 - OS version + build; process bitness.
 - .NET Framework 4.8 present (read the registry release key `NDP\v4\Full\Release`
   >= 528040 for 4.8).
-- toolkit/catalog/docs/calibration present.
+- toolkit/catalog/docs/calibration present, including the read_doc document set
+  and `content/toolkit/schema/pou-definition.schema.json`.
 - work/output writable.
 - On Win7/8.1 without 4.8: an actionable message with the Microsoft install link
   and the Win7 SHA-2/KB4019990 prerequisites.
 
 Current `--doctor` output includes `checks.os.build`,
-`checks.framework.installHint`, `checks.toolkit.calibration`, and
+`checks.framework.installHint`, `checks.toolkit.calibration`,
+`checks.docs` (read_doc document set), `checks.definitionSchema`, and
 `checks.workRoot`/`checks.outputDir` writability probes.
 
 ## Versioning

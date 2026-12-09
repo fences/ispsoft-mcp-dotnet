@@ -4,6 +4,12 @@ POUs are declared as **data-only JSON** documents. This is the contract for
 `validate_definition.content` and `prepare_plan.content`.
 Schema: `schema/pou-definition.schema.json`.
 
+The schema and this guide are also shipped inside the package:
+`content/toolkit/schema/pou-definition.schema.json` and
+`content/toolkit/docs/22-definition-format.md`. Read them with `read_doc`
+(`name="22"`, `name="definition-format"`, or
+`name="schema/pou-definition.schema.json"`).
+
 The C# encoder consumes the document directly; safety comes from schema and
 semantic validation plus the catalog gate, never from executing the input.
 
@@ -188,12 +194,48 @@ timers in FB, etc.) belong to the **gate** (`validate_source` / `build_plan`), n
 to the definition validator. `validate_definition` also runs reserved-name checks
 and, for `prg`, the device-range / special-register preflight.
 
+## Source preview without a package
+
+`validate_definition` accepts `emitSource=true` (or its alias `dryRun=true`) to
+run the encoder and return the generated `.src` text without creating a plan or
+a package:
+
+```json
+{
+  "tool": "validate_definition",
+  "arguments": {
+    "content": "<definition JSON>",
+    "emitSource": true
+  }
+}
+```
+
+The response adds `source` with `text`, `chars`, `bytes`, `encoding` (`CP1252`),
+`lineEnding` (`CRLF`) and `sha256`. If the definition cannot be parsed, `source`
+is `null` and `sourceError` explains why. This does not run the catalog gate;
+use `validate_source` with the returned text for the full gate.
+
 ## Validation result and stable codes
 
 `validate_definition` returns
 `{ ok, code, name, kind, errors, reserved, preflight }`. `code` is `ok` or
 `validation-failed`; `preflight` is `{ errors: [{ code, message }], warnings: [] }`.
-Parser and validator issues carry a stable `code`, a `message` and a `path`:
+Parser and validator issues carry a stable `code`, a `message` and a `path`.
+The same issue objects also carry these additive fields when known:
+
+| Field | Meaning |
+|---|---|
+| `pointer` | RFC 6901 JSON Pointer derived from `path`, for example `/networks/0/root/1/kind`. |
+| `expected` | The expected type or value, for example `string`, `array`, or `one of: fb, prg`. |
+| `allowed` | The accepted values for enum-like fields. |
+| `suggestion` | A concrete correction, including reserved-name alternatives. |
+
+Issues are aggregated: the parser collects every issue it can find, then the
+semantic validator runs when the document is parseable. A syntax error stops
+further JSON parsing, but a document with several schema/semantic problems
+returns them all in one response.
+
+The stable codes are:
 
 | Code | Meaning |
 |---|---|
