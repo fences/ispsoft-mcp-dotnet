@@ -534,6 +534,7 @@ Build requirements: .NET SDK 6+ and the **.NET Framework 4.8 Developer Pack**. T
 - [MCP guide (English)](docs/06-mcp-guide.md)
 - [MCP guide (فارسی)](docs/06-mcp-guide.fa.md)
 - [Testing](docs/07-testing.md)
+- [Publishing and releases](PUBLISHING.md)
 
 ## License
 

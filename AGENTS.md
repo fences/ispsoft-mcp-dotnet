@@ -64,6 +64,19 @@ Do not print banner text to stdout.
 | Golden fixtures | `tests/Ispsoft.Tests/Fixtures/` |
 | JSON schema | `schema/pou-definition.schema.json` |
 
+## Publishing
+
+Read [`PUBLISHING.md`](PUBLISHING.md) before pushing a tag, creating a release or
+changing repository metadata. In short:
+
+- keep the repository private until the owner makes it public;
+- never publish `internal/`, toolkit `*.ps1`, keys, certificates or machine-local
+  paths;
+- build release assets from a fresh GitHub clone, never from a raw working tree;
+- keep release notes bilingual and wrap the Persian section in
+  `<div dir="rtl" align="right">`;
+- do not move a published tag; publish a patch release instead.
+
 ## Reporting
 
 Report concisely:
