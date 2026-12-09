@@ -197,7 +197,68 @@ namespace Ispsoft.Tests
             var unknown = ReadDocTool.Handle(state, JObject.Parse("{\"name\":\"99\"}"));
             var unknownPayload = Payload(unknown);
             Assert.False((bool)unknownPayload["ok"]);
-            Assert.Equal("Unknown document name", (string)unknownPayload["summary"]);
+            Assert.Equal("invalid-args", (string)unknownPayload["code"]);
+            Assert.Equal("Unknown document name: \"99\"", (string)unknownPayload["summary"]);
+        }
+
+        [Theory]
+        [InlineData("00")]
+        [InlineData("docs/07-FBU-VIEWER.md")]
+        public void ReadDocRejectsStaleExampleNames(string name)
+        {
+            var result = ReadDocTool.Handle(
+                NewState(),
+                new JObject { ["name"] = name });
+
+            var payload = Payload(result);
+            Assert.False((bool)payload["ok"]);
+            Assert.Equal("invalid-args", (string)payload["code"]);
+            Assert.Contains(name, (string)payload["summary"]);
+            Assert.Contains("docs/07-troubleshooting.md", (string)payload["detail"]);
+        }
+
+        [Fact]
+        public void SpecialRegisterRejectsEmptyQuery()
+        {
+            var result = SpecialRegisterTool.Handle(
+                NewState(),
+                JObject.Parse("{\"query\":\"\"}"));
+
+            var payload = Payload(result);
+            Assert.False((bool)payload["ok"]);
+            Assert.Equal("invalid-args", (string)payload["code"]);
+            Assert.Contains("requires an address or name", (string)payload["summary"]);
+        }
+
+        [Fact]
+        public void SpecialRegisterUnknownAddressIsNotFound()
+        {
+            var result = SpecialRegisterTool.Handle(
+                NewState(),
+                JObject.Parse("{\"query\":\"M9999\",\"targetCpu\":\"DVP-ES2\"}"));
+
+            var payload = Payload(result);
+            Assert.False((bool)payload["ok"]);
+            Assert.Equal("not-found", (string)payload["code"]);
+            Assert.Contains("No special register matched", (string)payload["summary"]);
+        }
+
+        [Fact]
+        public void SpecialRegisterAreaOnlyMatchIsNotFoundWithArea()
+        {
+            var result = SpecialRegisterTool.Handle(
+                NewState(),
+                JObject.Parse("{\"query\":\"M1270\",\"targetCpu\":\"DVP-ES2\"}"));
+
+            var payload = Payload(result);
+            Assert.False((bool)payload["ok"]);
+            Assert.Equal("not-found", (string)payload["code"]);
+            Assert.Contains("No specific description for \"M1270\"", (string)payload["summary"]);
+            Assert.Contains("M1000~M1999", (string)payload["summary"]);
+
+            var detail = DetailObject(result);
+            Assert.Contains("has no specific curated or CHM entry", (string)detail["message"]);
+            Assert.Equal("M1000~M1999", (string)detail["matches"][0]["addresses"]);
         }
 
         [Fact]

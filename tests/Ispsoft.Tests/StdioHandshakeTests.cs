@@ -61,7 +61,7 @@ namespace Ispsoft.Tests
                         ["clientInfo"] = new JObject
                         {
                             ["name"] = "xunit-handshake",
-                            ["version"] = "1.0.0"
+                            ["version"] = "1.0.1"
                         }
                     }
                 };
@@ -104,7 +104,7 @@ namespace Ispsoft.Tests
                 Assert.Equal("2025-06-18", (string)firstResult["protocolVersion"]);
                 Assert.NotNull(firstResult["capabilities"]);
                 Assert.Equal("ispsoft-mcp", (string)firstResult["serverInfo"]["name"]);
-                Assert.Equal("1.0.0", (string)firstResult["serverInfo"]["version"]);
+                Assert.Equal("1.0.1", (string)firstResult["serverInfo"]["version"]);
                 Assert.False(string.IsNullOrEmpty((string)firstResult["instructions"]));
 
                 var secondResponse = JObject.Parse(lines[1]);

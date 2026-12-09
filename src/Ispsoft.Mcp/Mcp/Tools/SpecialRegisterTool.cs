@@ -25,9 +25,12 @@ namespace Ispsoft.Mcp.Tools
             var query = ToolArgs.StringArg(args, "query").Trim();
             if (query.Length == 0)
             {
-                return ToolOutcome.Failure("lookup_special_register needs an address or name", null,
-                    "Pass a special M/D address or a name such as RTC or 100ms clock.",
-                    "Examples: M1000, M1012, D1000, RTC.").ToResult();
+                return ToolOutcome.Failure(
+                    "special_register requires an address or name",
+                    "Pass a special M/D address or a name such as RTC or 100ms clock. " +
+                    "Examples: M1000, M1012, D1000, RTC.",
+                    hint: "Use a documented special-register address; do not pass an empty query.",
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             var index = state.SpecialRegisters();
@@ -35,7 +38,12 @@ namespace Ispsoft.Mcp.Tools
             var models = state.PlcModels();
             if (index == null && map == null)
             {
-                return ToolOutcome.Failure("The special-register index is missing from the toolkit").ToResult();
+                return ToolOutcome.Failure(
+                    "Special-register data is missing from the toolkit",
+                    "Expected catalog/special-registers.json and catalog/special-register-map.json under " +
+                    state.Toolkit.Root + ". Reinstall or update content/toolkit.",
+                    hint: "Run --doctor to verify the toolkit snapshot.",
+                    code: ToolErrorCodes.ToolkitMissing).ToResult();
             }
 
             var targetCpu = state.EffectiveTargetCpu(ToolArgs.StringArg(args, "targetCpu"));
@@ -137,8 +145,11 @@ namespace Ispsoft.Mcp.Tools
                     ["message"] = message,
                     ["suggestions"] = suggestions
                 };
-                return ToolOutcome.Failure("No special register matched \"" + query + "\"",
-                    detail.ToString(Formatting.Indented)).ToResult();
+                return ToolOutcome.Failure(
+                    "No special register matched \"" + query + "\"",
+                    detail.ToString(Formatting.Indented),
+                    hint: "Do not use an invented address; ask the user or use a documented device.",
+                    code: ToolErrorCodes.NotFound).ToResult();
             }
 
             var leadMatch = curated.FirstOrDefault(match => !SpecialRegisterMapLogic.IsSpecialAreaEntry(match.Entry));
@@ -178,8 +189,14 @@ namespace Ispsoft.Mcp.Tools
                     ["message"] = message,
                     ["matches"] = matches
                 };
-                return ToolOutcome.Failure("No specific special-register description for \"" + query + "\"",
-                    detail.ToString(Formatting.Indented)).ToResult();
+                var areaSummary = area != null
+                    ? "No specific description for \"" + query + "\"; only area " + area.Addresses + " matched"
+                    : "No specific description for \"" + query + "\"";
+                return ToolOutcome.Failure(
+                    areaSummary,
+                    detail.ToString(Formatting.Indented),
+                    hint: "Verify the address in the target manual; do not assume a specific function.",
+                    code: ToolErrorCodes.NotFound).ToResult();
             }
 
             var allMatches = new JArray();

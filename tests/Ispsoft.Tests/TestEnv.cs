@@ -96,7 +96,7 @@ namespace Ispsoft.Tests
                 LockTimeoutMs = 15000,
                 AllowOutsideReads = false,
                 ServerName = "ispsoft-mcp",
-                ServerVersion = "1.0.0",
+                ServerVersion = "1.0.1",
                 WorkspaceRoots = new List<string> { work, output, temp }
             };
         }

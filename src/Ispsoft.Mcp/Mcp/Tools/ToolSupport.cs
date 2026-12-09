@@ -5,10 +5,21 @@ using Newtonsoft.Json.Linq;
 
 namespace Ispsoft.Mcp.Tools
 {
+    /// <summary>Stable tool error codes exposed in the JSON payload.</summary>
+    public static class ToolErrorCodes
+    {
+        public const string InvalidArgs = "invalid-args";
+        public const string NotFound = "not-found";
+        public const string ToolkitMissing = "toolkit-missing";
+        public const string PathOutsideWorkspace = "path-outside-workspace";
+        public const string ToolFailed = "tool-failed";
+    }
+
     /// <summary>Outcome of a read-only tool handler.</summary>
     public sealed class ToolOutcome
     {
         public bool Ok { get; set; }
+        public string Code { get; set; }
         public string Summary { get; set; }
         public string Detail { get; set; }
         public string Hint { get; set; }
@@ -20,7 +31,7 @@ namespace Ispsoft.Mcp.Tools
             var payload = new JObject
             {
                 ["ok"] = Ok,
-                ["code"] = Ok ? "ok" : "tool-failed",
+                ["code"] = Ok ? "ok" : (Code ?? ToolErrorCodes.ToolFailed),
                 ["summary"] = Summary ?? string.Empty
             };
             if (Detail != null)
@@ -52,11 +63,13 @@ namespace Ispsoft.Mcp.Tools
             string summary,
             string detail = null,
             string hint = null,
-            string next = null)
+            string next = null,
+            string code = ToolErrorCodes.ToolFailed)
         {
             return new ToolOutcome
             {
                 Ok = false,
+                Code = code,
                 Summary = summary,
                 Detail = detail,
                 Hint = hint,

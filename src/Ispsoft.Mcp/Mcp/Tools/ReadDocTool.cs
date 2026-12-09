@@ -70,12 +70,17 @@ namespace Ispsoft.Mcp.Tools
 
         public static McpToolResult Handle(RuntimeState state, JObject args)
         {
-            var name = NormalizeDocName(ToolArgs.StringArg(args, "name"));
+            var rawName = ToolArgs.StringArg(args, "name");
+            var name = NormalizeDocName(rawName);
             if (name == null)
             {
                 return ToolOutcome.Failure(
-                    "Unknown document name",
-                    "Allowed: AGENTS.md, README.md, tools/README.md, calibration/README.md, docs/01..08, docs/20, docs/21.")
+                    "Unknown document name: \"" + rawName + "\"",
+                    "Allowed: AGENTS.md, README.md, tools/README.md, calibration/README.md, " +
+                    "docs/01..08, docs/20, docs/21.\n" +
+                    "Valid examples: \"01\", \"07\", \"docs/07-troubleshooting.md\", \"AGENTS.md\".",
+                    hint: "Use a two-digit number (01-08, 20, 21) or one of the exact allowed paths.",
+                    code: ToolErrorCodes.InvalidArgs)
                     .ToResult();
             }
 
@@ -86,7 +91,11 @@ namespace Ispsoft.Mcp.Tools
             }
             catch (Exception error)
             {
-                return ToolOutcome.Failure("Unknown document name", error.Message).ToResult();
+                return ToolOutcome.Failure(
+                    "Document path is outside the toolkit: \"" + rawName + "\"",
+                    error.Message,
+                    code: ToolErrorCodes.PathOutsideWorkspace)
+                    .ToResult();
             }
 
             string text;
@@ -94,9 +103,33 @@ namespace Ispsoft.Mcp.Tools
             {
                 text = File.ReadAllText(full);
             }
+            catch (FileNotFoundException)
+            {
+                return ToolOutcome.Failure(
+                    "Document not found: " + name,
+                    "The document is allowed but missing from the toolkit snapshot at " +
+                    state.Toolkit.Root + ". Reinstall or update content/toolkit.",
+                    hint: "Check that the package is complete; do not point read_doc at a missing file.",
+                    code: ToolErrorCodes.NotFound)
+                    .ToResult();
+            }
+            catch (DirectoryNotFoundException)
+            {
+                return ToolOutcome.Failure(
+                    "Document not found: " + name,
+                    "The toolkit docs directory is missing from " + state.Toolkit.Root +
+                    ". Reinstall or update content/toolkit.",
+                    hint: "Check that the package is complete; do not point read_doc at a missing file.",
+                    code: ToolErrorCodes.NotFound)
+                    .ToResult();
+            }
             catch (Exception error)
             {
-                return ToolOutcome.Failure("Cannot read " + name + ": " + error.Message).ToResult();
+                return ToolOutcome.Failure(
+                    "Cannot read " + name + ": " + error.Message,
+                    hint: "Check file permissions and toolkit integrity.",
+                    code: ToolErrorCodes.ToolFailed)
+                    .ToResult();
             }
 
             var offset = ToolArgs.NumberArg(args, "offset");
@@ -122,7 +155,9 @@ namespace Ispsoft.Mcp.Tools
                 {
                     return ToolOutcome.Failure(
                         "Section \"" + rawSection + "\" not found in " + name,
-                        "Available sections:\n" + SectionList(sections)).ToResult();
+                        "Available sections:\n" + SectionList(sections),
+                        hint: "Call read_doc again with one of the section titles listed above.",
+                        code: ToolErrorCodes.NotFound).ToResult();
                 }
                 var body = text.Substring(match.Start, match.End - match.Start).Trim();
                 return ToolOutcome.Success(

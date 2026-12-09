@@ -126,8 +126,9 @@ readable for audit.
 
 | Code | Meaning |
 |---|---|
-| `invalid-args` | Missing or malformed argument. |
-| `not-found` | Definition, plan or file does not exist. |
+| `invalid-args` | Missing or malformed argument, or an unknown `read_doc` name. |
+| `not-found` | A document, definition, plan, file or specific special-register entry does not exist. |
+| `toolkit-missing` | Required toolkit data (catalog or special-register files) is absent. |
 | `path-outside-workspace` | A path escapes the configured roots. |
 | `target-required` / `target-ambiguous` | `targetCpu` must be supplied or narrowed. |
 | `definition-invalid` | Schema or semantic validation failed. |

@@ -72,7 +72,7 @@
     "inputSchema": {
       "type": "object",
       "properties": {
-        "name": { "type": "string", "description": "For example \"00\", \"docs/07-FBU-VIEWER.md\", \"AGENTS.md\"." },
+        "name": { "type": "string", "description": "For example \"07\", \"docs/07-troubleshooting.md\", \"AGENTS.md\"." },
         "section": { "type": "string" },
         "offset": { "type": "number" },
         "limit": { "type": "number" }

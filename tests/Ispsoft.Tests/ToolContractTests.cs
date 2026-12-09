@@ -187,7 +187,7 @@ namespace Ispsoft.Tests
             var version = TestProcess.Run(new[] { "--version" }, null, environment);
             Assert.Equal(0, version.ExitCode);
             Assert.Equal((byte)'i', version.StdoutBytes[0]);
-            Assert.Equal("ispsoft-mcp 1.0.0", version.StdoutText.Trim());
+            Assert.Equal("ispsoft-mcp 1.0.1", version.StdoutText.Trim());
         }
     }
 }
