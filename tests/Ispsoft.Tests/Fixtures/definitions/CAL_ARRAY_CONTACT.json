@@ -1,0 +1,146 @@
+{
+  "name": "CAL_ARRAY_CONTACT",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "VALUE",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "LOW_LIMIT",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "HIGH_LIMIT",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "FLAGS",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR_OUTPUT",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BELOW",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "initial": "FALSE"
+    },
+    {
+      "name": "IN_RANGE",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "initial": "FALSE"
+    },
+    {
+      "name": "ABOVE",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "initial": "FALSE"
+    },
+    {
+      "name": "COIL_BITS",
+      "type": "ARRAY [2] OF BOOL",
+      "scope": "VAR_OUTPUT",
+      "initial": "FALSE"
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZCP",
+          "api": 24,
+          "inputs": [
+            "LOW_LIMIT",
+            "HIGH_LIMIT",
+            "VALUE"
+          ],
+          "outputs": [
+            "FLAGS"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "FLAGS[0]"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "BELOW"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "FLAGS[1]"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "IN_RANGE"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "FLAGS[2]"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "ABOVE"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "COIL_BITS[0]"
+        }
+      ]
+    }
+  ]
+}

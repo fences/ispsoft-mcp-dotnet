@@ -1,0 +1,126 @@
+{
+  "name": "SampleDDIV_CMP_ZCP",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "Dw_Value_A",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "Dw_Value_B",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "Dw_Output",
+      "type": "ARRAY [2] OF DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "Enable",
+      "type": "BOOL",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "Wi_Value_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "Wi_Value_B",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "Wi_Work_1",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": "0"
+    },
+    {
+      "name": "W_Output",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "CMP",
+      "root": [
+        {
+          "kind": "no",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CMP",
+          "api": 20,
+          "inputs": [
+            "Wi_Value_A",
+            "Wi_Value_B"
+          ],
+          "outputs": [
+            "W_Output"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ZCP",
+      "root": [
+        {
+          "kind": "no",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZCP",
+          "api": 24,
+          "inputs": [
+            "Wi_Value_A",
+            "Wi_Value_B",
+            "Wi_Work_1"
+          ],
+          "outputs": [
+            "W_Output"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDIV",
+      "root": [
+        {
+          "kind": "no",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDIV",
+          "api": 74,
+          "inputs": [
+            "Dw_Value_A",
+            "Dw_Value_B"
+          ],
+          "outputs": [
+            "Dw_Output"
+          ]
+        }
+      ]
+    }
+  ]
+}

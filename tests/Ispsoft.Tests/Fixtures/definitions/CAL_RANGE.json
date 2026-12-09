@@ -1,0 +1,179 @@
+{
+  "name": "CAL_RANGE",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "S_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "SMOV_OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "SF_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "FMOV_OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "DFMOV_IN",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DFMOV_OUT",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "ZRST_IN_START_ADDRESS",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "ZRST_IN_END_ADDRESS",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "ZRST_IN_ADDRESS_ARR",
+      "type": "ARRAY [8] OF DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "SMOV",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SMOV",
+          "api": 32,
+          "inputs": [
+            "S_IN",
+            "2",
+            "3",
+            "2"
+          ],
+          "outputs": [
+            "SMOV_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "FMOV",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FMOV",
+          "api": 40,
+          "inputs": [
+            "SF_IN",
+            "1"
+          ],
+          "outputs": [
+            "FMOV_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DFMOV",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DFMOV",
+          "api": 42,
+          "inputs": [
+            "DFMOV_IN",
+            "3"
+          ],
+          "outputs": [
+            "DFMOV_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ZRST - START AND END ADRESS",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZRST",
+          "api": 130,
+          "inputs": [
+            "ZRST_IN_START_ADDRESS",
+            "ZRST_IN_END_ADDRESS"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ZRST - ARRAY",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZRST",
+          "api": 130,
+          "inputs": [
+            "ZRST_IN_ADDRESS_ARR[0]",
+            "ZRST_IN_ADDRESS_ARR[7]"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "name": "CAL_API_PILOT_FB_DERIVED",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_MOV",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_ROR",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_ROL",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_FLT",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_INT",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_FLT",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_INT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "MOV 28 control",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "W_MOV"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ROR 100 derived",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ROR",
+          "api": 100,
+          "inputs": [
+            "W_ROR",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ROL 104 derived",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ROL",
+          "api": 104,
+          "inputs": [
+            "W_ROL",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "FLT 155 derived",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FLT",
+          "api": 155,
+          "inputs": [
+            "W_FLT"
+          ],
+          "outputs": [
+            "R_FLT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "INT 320 derived",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "INT",
+          "api": 320,
+          "inputs": [
+            "R_INT"
+          ],
+          "outputs": [
+            "W_INT"
+          ]
+        }
+      ]
+    }
+  ]
+}

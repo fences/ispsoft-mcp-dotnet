@@ -1,0 +1,372 @@
+{
+  "name": "CAL_API_PVARS_B",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_B",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_C",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_A",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_B",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_C",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_S",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "B_CMP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "D_MUL",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_DIV",
+      "type": "ARRAY [2] OF WORD",
+      "scope": "VAR",
+      "initial": "0"
+    },
+    {
+      "name": "D_DIV",
+      "type": "ARRAY [2] OF DWORD",
+      "scope": "VAR",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "DBINP 55",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBINP",
+          "api": 55,
+          "inputs": [
+            "D_S"
+          ],
+          "outputs": [
+            "D_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CMPP 21",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CMPP",
+          "api": 21,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "B_CMP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCMPP 23",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCMPP",
+          "api": 23,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "B_CMP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ZCPP 25",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZCPP",
+          "api": 25,
+          "inputs": [
+            "W_A",
+            "W_B",
+            "W_C"
+          ],
+          "outputs": [
+            "B_CMP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DZCPP 27",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DZCPP",
+          "api": 27,
+          "inputs": [
+            "D_A",
+            "D_B",
+            "D_C"
+          ],
+          "outputs": [
+            "B_CMP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ADDP 61",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ADDP",
+          "api": 61,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DADDP 63",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DADDP",
+          "api": 63,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "D_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SUBP 65",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SUBP",
+          "api": 65,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSUBP 67",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSUBP",
+          "api": 67,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "D_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MULP 69",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MULP",
+          "api": 69,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "D_MUL"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DMULP 71",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMULP",
+          "api": 71,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "D_MUL"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DIVP 73",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DIVP",
+          "api": 73,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_DIV"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDIVP 75",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDIVP",
+          "api": 75,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "D_DIV"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "CAL_API_ARRAY_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ARRAY_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ARRAY_C.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ARRAY_D.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ARRAY_E.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ARRAY_F.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ASC_C.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_BIT_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_CJ_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_CJ_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_COMM_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_COMM_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_CTRL.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_DATA_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_DATA_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ES2C_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ES2C_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_FLOAT_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_FLOAT_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_C.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_D.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_E.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_F.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_G.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_H.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_INTERLEAVED_I.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_IO_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_MATRIX_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_MATRIX_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_PILOT_FB_DERIVED.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_PILOT_PRG_DERIVED.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_POS_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_POS_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_PVARS_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_PVARS_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_PVARS_C.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_PVARS_D.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_PVARS_E.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_RMATH_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_RMATH_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ROT_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_ROT_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_SCALAR_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_SCALAR_B.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_TMR2.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_API_VFD_A.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_ARRAY_BOUNDS.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment",
+      "Network 3 has no title/comment"
+    ]
+  },
+  "CAL_ARRAY_CONTACT.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment",
+      "Network 3 has no title/comment",
+      "Network 4 has no title/comment",
+      "Network 5 has no title/comment"
+    ]
+  },
+  "CAL_BMOV_ARRAY.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment",
+      "Network 2 uses COUNT as a count/length; it is not a literal, so the array length cannot be checked"
+    ]
+  },
+  "CAL_BRANCH_SHAPES.src.txt": {
+    "ok": false,
+    "codes": [
+      "global-address",
+      "global-address",
+      "global-address"
+    ],
+    "warnings": []
+  },
+  "CAL_BRANCH_SHAPES_PRG.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_DCMP_DZCP.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_DXCH_DBCD.src.txt": {
+    "ok": false,
+    "codes": [
+      "operand-not-writable",
+      "operand-not-writable"
+    ],
+    "warnings": [
+      "Network 3 has no title/comment"
+    ]
+  },
+  "CAL_DXCH_DBCD_V2.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment",
+      "Network 3 has no title/comment"
+    ]
+  },
+  "CAL_KN_OPERANDS.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "CAL_MUL_DIV.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 uses DIV16; the catalog restricts it to EH3/EH3L/SV2 v1.82+. Confirm the target CPU.",
+      "Network 2 uses MUL16; the catalog restricts it to EH3/EH3L/SV2 v1.82+. Confirm the target CPU.",
+      "Network 3 uses MUL32; the catalog restricts it to EH3/EH3L/SV2 v1.82+. Confirm the target CPU."
+    ]
+  },
+  "CAL_MUL_DIV_API22.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment",
+      "Network 3 has no title/comment"
+    ]
+  },
+  "CAL_NESTED_PADDED_PRG.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment"
+    ]
+  },
+  "CAL_PRG_FB_CALL.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 1 calls FB_MOTOR_YD; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 1 calls FB_MOTOR_YD; its pin signature is not verified against a known interface."
+    ]
+  },
+  "CAL_PRG_IO.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 2 has no title/comment",
+      "Network 3 has no title/comment",
+      "Network 4 has no title/comment",
+      "Network 5 has no title/comment",
+      "Network 6 has no title/comment",
+      "Network 7 has no title/comment",
+      "Network 8 has no title/comment",
+      "Network 9 has no title/comment",
+      "Network 10 has no title/comment",
+      "Network 11 has no title/comment"
+    ]
+  },
+  "CAL_PRG_MULTI.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 3 has no title/comment",
+      "Network 4 has no title/comment",
+      "Network 5 has no title/comment",
+      "Network 5 calls HighSpeedCounterBlock; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 5 calls HighSpeedCounterBlock; its pin signature is not verified against a known interface.",
+      "Network 6 has no title/comment",
+      "Network 6 calls ResetHCounterByTimer; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 6 calls ResetHCounterByTimer; its pin signature is not verified against a known interface.",
+      "Network 7 has no title/comment",
+      "Network 7 calls LowSpeedConterBlock; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 7 calls LowSpeedConterBlock; its pin signature is not verified against a known interface.",
+      "Network 8 has no title/comment",
+      "Network 8 calls LowSpeedCounterByFilter; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 8 calls LowSpeedCounterByFilter; its pin signature is not verified against a known interface.",
+      "Network 9 has no title/comment",
+      "Network 9 calls ResetLCounterByTimer; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 9 calls ResetLCounterByTimer; its pin signature is not verified against a known interface.",
+      "Network 10 has no title/comment",
+      "Network 10 calls LineSpeedBlock; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 10 calls LineSpeedBlock; its pin signature is not verified against a known interface.",
+      "Network 11 has no title/comment",
+      "Network 11 calls HmiTriggerBlock; the FB type is not part of this build bundle. Confirm it exists in the target ISPSoft project.",
+      "Network 11 calls HmiTriggerBlock; its pin signature is not verified against a known interface.",
+      "Network 12 has no title/comment",
+      "Network 13 has no title/comment"
+    ]
+  },
+  "CAL_RANGE.src.txt": {
+    "ok": false,
+    "codes": [
+      "destination-type",
+      "source-type",
+      "operand-not-writable",
+      "operand-not-writable"
+    ],
+    "warnings": []
+  },
+  "CAL_RANGE_V2.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment",
+      "Network 3 has no title/comment",
+      "Network 4 has no title/comment",
+      "Network 5 has no title/comment"
+    ]
+  },
+  "CAL_TABLE.src.txt": {
+    "ok": false,
+    "codes": [
+      "source-type",
+      "source-type",
+      "source-type",
+      "source-type"
+    ],
+    "warnings": []
+  },
+  "CAL_TABLE_V2.src.txt": {
+    "ok": false,
+    "codes": [
+      "destination-type"
+    ],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment",
+      "Network 3 has no title/comment",
+      "Network 4 has no title/comment",
+      "Network 5 has no title/comment",
+      "Network 6 has no title/comment",
+      "Network 7 has no title/comment",
+      "Network 8 has no title/comment",
+      "Network 9 has no title/comment",
+      "Network 10 has no title/comment",
+      "Network 11 has no title/comment",
+      "Network 12 has no title/comment"
+    ]
+  },
+  "CAL_TMRCNT.src.txt": {
+    "ok": false,
+    "codes": [
+      "undeclared-operand",
+      "timer-counter-in-fb",
+      "instruction-not-fb-safe",
+      "undeclared-operand",
+      "timer-counter-in-fb",
+      "instruction-not-fb-safe",
+      "global-address",
+      "global-address",
+      "undeclared-operand",
+      "timer-counter-in-fb",
+      "instruction-not-fb-safe",
+      "undeclared-operand",
+      "timer-counter-in-fb",
+      "instruction-not-fb-safe",
+      "global-address",
+      "global-address",
+      "global-address",
+      "global-address",
+      "global-address",
+      "comment-ascii",
+      "comment-ascii",
+      "destination-type",
+      "comment-ascii",
+      "undeclared-operand",
+      "comment-ascii",
+      "comment-ascii",
+      "comment-ascii",
+      "operand-count-unknown",
+      "operand-count-unknown",
+      "comment-ascii"
+    ],
+    "warnings": []
+  },
+  "CAL_VAR_IN_OUT_SCALAR.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": [
+      "Network 1 has no title/comment",
+      "Network 2 has no title/comment"
+    ]
+  },
+  "FB_CAL_ELEM.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "SampleDDIV_CMP_ZCP.src.txt": {
+    "ok": true,
+    "codes": [],
+    "warnings": []
+  },
+  "SampleFbGuide.src.txt": {
+    "ok": false,
+    "codes": [
+      "comment-ascii",
+      "comment-ascii",
+      "comment-ascii"
+    ],
+    "warnings": [
+      "Network 12 has no title/comment"
+    ]
+  }
+}

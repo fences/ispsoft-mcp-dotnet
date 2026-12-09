@@ -1,0 +1,1049 @@
+{
+  "source": "ISP_Instruction_ENG.chm",
+  "source_version": "3.20",
+  "note": "Derived operand facts only. Catalog calibration remains the source of truth for API_NUM, TYPE, SYMB, group order and verified status.",
+  "instructions": {
+    "MOV": {
+      "help_page": "314.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "ADD": {
+      "help_page": "322.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "SUB": {
+      "help_page": "323.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "MUL": {
+      "help_page": "324.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DIV": {
+      "help_page": "325.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E",
+          "allows_constant": false
+        }
+      ]
+    },
+    "INC": {
+      "help_page": "326.html",
+      "operands": [
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DEC": {
+      "help_page": "327.html",
+      "operands": [
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "BMOV": {
+      "help_page": "317.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnX, KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , T, C, D",
+          "allows_constant": true
+        }
+      ]
+    },
+    "XCH": {
+      "help_page": "319.html",
+      "operands": [
+        {
+          "role": "D1",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "D2",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "TMR": {
+      "help_page": "286.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "T",
+          "allows_constant": false
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, D",
+          "allows_constant": true
+        }
+      ]
+    },
+    "CNT": {
+      "help_page": "287.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "C",
+          "allows_constant": false
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal , D",
+          "allows_constant": true
+        }
+      ]
+    },
+    "CML": {
+      "help_page": "316.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "NEG": {
+      "help_page": "331.html",
+      "operands": [
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "SWAP": {
+      "help_page": "204.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DIV16": {
+      "help_page": "509.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DIV32": {
+      "help_page": "509.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": false
+        }
+      ]
+    },
+    "WAND": {
+      "help_page": "328.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DAND": {
+      "help_page": "328.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "WOR": {
+      "help_page": "329.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DOR": {
+      "help_page": "329.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "WXOR": {
+      "help_page": "330.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DXOR": {
+      "help_page": "330.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "BCD": {
+      "help_page": "320.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "BIN": {
+      "help_page": "321.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "ABS": {
+      "help_page": "388.html",
+      "operands": [
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "SQR": {
+      "help_page": "350.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , D",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "D",
+          "allows_constant": false
+        }
+      ]
+    },
+    "BON": {
+      "help_page": "346.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , T, C, D, @E, @F",
+          "allows_constant": true
+        }
+      ]
+    },
+    "DBON": {
+      "help_page": "346.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , T, C, D, @E, @F",
+          "allows_constant": true
+        }
+      ]
+    },
+    "CMP": {
+      "help_page": "312.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        }
+      ]
+    },
+    "ZCP": {
+      "help_page": "313.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        }
+      ]
+    },
+    "PLS": {
+      "help_page": "296.html",
+      "operands": [
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M",
+          "allows_constant": false
+        }
+      ]
+    },
+    "PLF": {
+      "help_page": "297.html",
+      "operands": [
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M",
+          "allows_constant": false
+        }
+      ]
+    },
+    "ALT": {
+      "help_page": "368.html",
+      "operands": [
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DCMP": {
+      "help_page": "312.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        }
+      ]
+    },
+    "DZCP": {
+      "help_page": "313.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        }
+      ]
+    },
+    "MUL16": {
+      "help_page": "508.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": false
+        }
+      ]
+    },
+    "MUL32": {
+      "help_page": "508.html",
+      "operands": [
+        {
+          "role": "S1",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "S2",
+          "data_type": "WORD",
+          "device_range": "K, H, KnX, KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, E",
+          "allows_constant": false
+        }
+      ]
+    },
+    "SMOV": {
+      "help_page": "315.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "M1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        },
+        {
+          "role": "M2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "FMOV": {
+      "help_page": "318.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#, KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "ZRST": {
+      "help_page": "342.html",
+      "operands": [
+        {
+          "role": "D1",
+          "data_type": "WORD",
+          "device_range": "Y, M, S, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "D2",
+          "data_type": "WORD",
+          "device_range": "Y, M, S, T, C, D",
+          "allows_constant": false
+        }
+      ]
+    },
+    "SFTR": {
+      "help_page": "336.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "BIT",
+          "device_range": "X, Y, M, S",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        },
+        {
+          "role": "N1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        },
+        {
+          "role": "N2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "SFTL": {
+      "help_page": "337.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "BIT",
+          "device_range": "X, Y, M, S",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "BIT",
+          "device_range": "Y, M, S",
+          "allows_constant": false
+        },
+        {
+          "role": "N1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        },
+        {
+          "role": "N2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "WSFR": {
+      "help_page": "338.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnX, KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "N1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        },
+        {
+          "role": "N2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "WSFL": {
+      "help_page": "339.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnX, KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "N1",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        },
+        {
+          "role": "N2",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "SFWR": {
+      "help_page": "340.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E, @ F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "SFRD": {
+      "help_page": "341.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "DECO": {
+      "help_page": "343.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "X, Y, M, S, K, H, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "Y, M, S, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "ENCO": {
+      "help_page": "344.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "X, Y, M, S, K, H, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16#",
+          "allows_constant": true
+        }
+      ]
+    },
+    "SUM": {
+      "help_page": "345.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        }
+      ]
+    },
+    "MEAN": {
+      "help_page": "347.html",
+      "operands": [
+        {
+          "role": "S",
+          "data_type": "WORD",
+          "device_range": "KnX, KnY, KnM, KnS, T, C, D",
+          "allows_constant": false
+        },
+        {
+          "role": "D",
+          "data_type": "WORD",
+          "device_range": "KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": false
+        },
+        {
+          "role": "N",
+          "data_type": "WORD",
+          "device_range": "Decimal, 16# , KnX, KnY, KnM, KnS, T, C, D, @E, @F",
+          "allows_constant": true
+        }
+      ]
+    }
+  }
+}

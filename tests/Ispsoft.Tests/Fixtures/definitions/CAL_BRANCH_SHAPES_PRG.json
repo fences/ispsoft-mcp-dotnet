@@ -1,0 +1,317 @@
+{
+  "name": "CAL_BRANCH_SHAPES_PRG",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "S1 2x2 OR at start",
+      "modified": true,
+      "root": [
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M0"
+                },
+                {
+                  "kind": "no",
+                  "device": "M1"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M2"
+                },
+                {
+                  "kind": "no",
+                  "device": "M3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y0"
+        }
+      ]
+    },
+    {
+      "title": "S2 prefix2 plus 1x1",
+      "modified": true,
+      "root": [
+        {
+          "kind": "no",
+          "device": "M0"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M2"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y1"
+        }
+      ]
+    },
+    {
+      "title": "S3 2x1 OR at start",
+      "modified": true,
+      "root": [
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M0"
+                },
+                {
+                  "kind": "no",
+                  "device": "M1"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y2"
+        }
+      ]
+    },
+    {
+      "title": "S4 3x2 OR at start",
+      "modified": true,
+      "root": [
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M0"
+                },
+                {
+                  "kind": "no",
+                  "device": "M1"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M2"
+                },
+                {
+                  "kind": "no",
+                  "device": "M3"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M4"
+                },
+                {
+                  "kind": "no",
+                  "device": "M5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y3"
+        }
+      ]
+    },
+    {
+      "title": "S5 2x2 with prefix",
+      "modified": true,
+      "root": [
+        {
+          "kind": "no",
+          "device": "M6"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M0"
+                },
+                {
+                  "kind": "no",
+                  "device": "M1"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M2"
+                },
+                {
+                  "kind": "no",
+                  "device": "M3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y4"
+        }
+      ]
+    },
+    {
+      "title": "S6 2x2 with suffix",
+      "modified": true,
+      "root": [
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M0"
+                },
+                {
+                  "kind": "no",
+                  "device": "M1"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M2"
+                },
+                {
+                  "kind": "no",
+                  "device": "M3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "no",
+          "device": "M6"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y5"
+        }
+      ]
+    },
+    {
+      "title": "S7 2x2 prefix plus suffix",
+      "modified": true,
+      "root": [
+        {
+          "kind": "no",
+          "device": "M6"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M0"
+                },
+                {
+                  "kind": "no",
+                  "device": "M1"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "M2"
+                },
+                {
+                  "kind": "no",
+                  "device": "M3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "no",
+          "device": "M7"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y6"
+        }
+      ]
+    }
+  ]
+}

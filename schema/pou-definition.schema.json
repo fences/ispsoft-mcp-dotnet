@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ispsoft-fb-mcp/schemas/pou-definition.schema.json",
+  "title": "ISPSoft POU definition",
+  "description": "Data-only POU definition. Consumed by the C# encoder and validator; never executed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "kind", "networks"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,30}$" },
+    "kind": { "type": "string", "enum": ["fb", "prg"] },
+    "comment": { "type": "string", "description": "POU comment, ASCII only." },
+    "enEno": { "type": "boolean", "description": "Optional P_En_Eno header flag; omit for the ISPSoft default TRUE." },
+    "version": { "type": "string", "description": "Optional P_Version header text; omit for the ISPSoft default 1.00. An explicit empty string is preserved." },
+    "variables": { "type": "array", "items": { "$ref": "#/$defs/variable" } },
+    "networks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/network" } }
+  },
+  "$defs": {
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "scope"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "description": "e.g. BOOL, WORD, REAL, ARRAY [3] OF WORD" },
+        "scope": { "type": "string", "enum": ["VAR_INPUT", "VAR_OUTPUT", "VAR", "VAR_IN_OUT"] },
+        "initial": { "type": "string", "description": "Omit to use the scope/type default. An explicit empty string is kept as an empty initializer (calibration parity)." },
+        "comment": { "type": "string", "description": "ASCII only." },
+        "device": { "type": "string", "description": "Program-only device binding, e.g. Y0, D100. FB variables must be empty." }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "root", "out"],
+      "properties": {
+        "title": { "type": "string", "description": "Network title/comment; ASCII preferred and must be CP1252-encodable for source parity." },
+        "label": { "type": "string", "description": "Optional network label (a trailing ':' is added if missing)." },
+        "modified": { "type": "boolean", "default": false },
+        "root": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "out": { "type": "array", "items": { "$ref": "#/$defs/node" } }
+      }
+    },
+    "node": {
+      "oneOf": [
+        { "$ref": "#/$defs/contact" },
+        { "$ref": "#/$defs/inv" },
+        { "$ref": "#/$defs/coil" },
+        { "$ref": "#/$defs/cmp" },
+        { "$ref": "#/$defs/inst" },
+        { "$ref": "#/$defs/fbcall" },
+        { "$ref": "#/$defs/branch" }
+      ]
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "device"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["no", "nc", "ldp", "ldf"] },
+        "device": { "type": "string" }
+      }
+    },
+    "inv": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": { "kind": { "const": "inv" } }
+    },
+    "coil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "device"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["out", "set", "rst"] },
+        "device": { "type": "string" }
+      }
+    },
+    "cmp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "operator", "a", "b"],
+      "properties": {
+        "kind": { "const": "cmp" },
+        "operator": { "type": "string" },
+        "a": { "type": "string" },
+        "b": { "type": "string" }
+      }
+    },
+    "inst": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "symbol", "api"],
+      "properties": {
+        "kind": { "const": "inst" },
+        "symbol": { "type": "string" },
+        "api": { "type": "integer" },
+        "inputs": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "outputs": { "type": "array", "items": { "type": "string" }, "default": [] }
+      }
+    },
+    "fbcall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "symbol", "instance"],
+      "properties": {
+        "kind": { "const": "fbcall" },
+        "symbol": { "type": "string", "description": "FB type name." },
+        "instance": { "type": "string", "description": "Instance variable name." },
+        "inputs": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "outputs": { "type": "array", "items": { "type": "string" }, "default": [] }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "legs"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["branch", "outbranch"] },
+        "legs": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["items"],
+            "properties": { "items": { "type": "array", "items": { "$ref": "#/$defs/node" } } }
+          }
+        }
+      }
+    }
+  }
+}

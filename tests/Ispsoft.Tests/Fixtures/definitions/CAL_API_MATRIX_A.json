@@ -1,0 +1,192 @@
+{
+  "name": "CAL_API_MATRIX_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "MCMP 460",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MCMP",
+          "api": 460,
+          "inputs": [
+            "K4M0",
+            "K4M10",
+            "4"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MCMPP 461",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MCMPP",
+          "api": 461,
+          "inputs": [
+            "K4M0",
+            "K4M10",
+            "4"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBRD 462",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBRD",
+          "api": 462,
+          "inputs": [
+            "K4M0",
+            "4"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBRDP 463",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBRDP",
+          "api": 463,
+          "inputs": [
+            "K4M0",
+            "4"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBWR 464",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBWR",
+          "api": 464,
+          "inputs": [
+            "K4M20",
+            "4"
+          ],
+          "outputs": [
+            "K4M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBWRP 465",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBWRP",
+          "api": 465,
+          "inputs": [
+            "K4M20",
+            "4"
+          ],
+          "outputs": [
+            "K4M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBC 470",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBC",
+          "api": 470,
+          "inputs": [
+            "K4M0",
+            "4"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBCP 471",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBCP",
+          "api": 471,
+          "inputs": [
+            "K4M0",
+            "4"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    }
+  ]
+}

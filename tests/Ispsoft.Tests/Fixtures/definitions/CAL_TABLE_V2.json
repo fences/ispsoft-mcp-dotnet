@@ -1,0 +1,400 @@
+{
+  "name": "CAL_TABLE_V2",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "SourceBit",
+      "type": "BOOL",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "ShiftArray",
+      "type": "ARRAY [16] OF BOOL",
+      "scope": "VAR_IN_OUT",
+      "initial": "FALSE"
+    },
+    {
+      "name": "WSource",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "WShiftArray",
+      "type": "ARRAY [16] OF WORD",
+      "scope": "VAR_IN_OUT",
+      "initial": ""
+    },
+    {
+      "name": "SourceData",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "StackArray",
+      "type": "ARRAY [512] OF WORD",
+      "scope": "VAR_IN_OUT",
+      "initial": ""
+    },
+    {
+      "name": "ReadData",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "SourceVal",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "TargetArray",
+      "type": "ARRAY [16] OF BOOL",
+      "scope": "VAR_IN_OUT",
+      "initial": "FALSE"
+    },
+    {
+      "name": "EncodedResult",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "Sum_in",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "Sum_out",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "dsim_in",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "dsum_out",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "mean_in",
+      "type": "ARRAY [256] OF WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "mean_out",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "dmean_in",
+      "type": "ARRAY [128] OF DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "dmean_out",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFTR",
+          "api": 116,
+          "inputs": [
+            "SourceBit",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "ShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFTL",
+          "api": 118,
+          "inputs": [
+            "SourceBit",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "ShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WSFR",
+          "api": 120,
+          "inputs": [
+            "WSource",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "WShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WSFL",
+          "api": 122,
+          "inputs": [
+            "WSource",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "WShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFWR",
+          "api": 124,
+          "inputs": [
+            "SourceData",
+            "100"
+          ],
+          "outputs": [
+            "StackArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFRD",
+          "api": 126,
+          "inputs": [
+            "StackArray",
+            "102"
+          ],
+          "outputs": [
+            "ReadData"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DECO",
+          "api": 132,
+          "inputs": [
+            "SourceVal",
+            "4"
+          ],
+          "outputs": [
+            "TargetArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DECO",
+          "api": 132,
+          "inputs": [
+            "SourceVal",
+            "4"
+          ],
+          "outputs": [
+            "EncodedResult"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SUM",
+          "api": 136,
+          "inputs": [
+            "Sum_in"
+          ],
+          "outputs": [
+            "Sum_out"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSUM",
+          "api": 138,
+          "inputs": [
+            "dsim_in"
+          ],
+          "outputs": [
+            "dsum_out"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MEAN",
+          "api": 144,
+          "inputs": [
+            "mean_in",
+            "10"
+          ],
+          "outputs": [
+            "mean_out"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMEAN",
+          "api": 146,
+          "inputs": [
+            "dmean_in",
+            "10"
+          ],
+          "outputs": [
+            "dmean_out"
+          ]
+        }
+      ]
+    }
+  ]
+}

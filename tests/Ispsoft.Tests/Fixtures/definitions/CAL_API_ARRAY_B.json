@@ -1,0 +1,325 @@
+{
+  "name": "CAL_API_ARRAY_B",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_B",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_S",
+      "type": "ARRAY [4] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_IN",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_A",
+      "type": "ARRAY [4] OF DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_TADD",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "W_TADDP",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "W_TSUB",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "W_TSUBP",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "W_SCLP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_SCLPP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DSCLP",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DSCLPP",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_TRD",
+      "type": "ARRAY [7] OF WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "W_TRDP",
+      "type": "ARRAY [7] OF WORD",
+      "scope": "VAR",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "TADD 434",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TADD",
+          "api": 434,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_TADD"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TADDP 435",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TADDP",
+          "api": 435,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_TADDP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TSUB 436",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TSUB",
+          "api": 436,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_TSUB"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TSUBP 437",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TSUBP",
+          "api": 437,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_TSUBP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SCLP 396",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SCLP",
+          "api": 396,
+          "inputs": [
+            "W_IN",
+            "W_S"
+          ],
+          "outputs": [
+            "W_SCLP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SCLPP 397",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SCLPP",
+          "api": 397,
+          "inputs": [
+            "W_IN",
+            "W_S"
+          ],
+          "outputs": [
+            "W_SCLPP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSCLP 398",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSCLP",
+          "api": 398,
+          "inputs": [
+            "D_IN",
+            "D_A"
+          ],
+          "outputs": [
+            "D_DSCLP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSCLPP 399",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSCLPP",
+          "api": 399,
+          "inputs": [
+            "D_IN",
+            "D_A"
+          ],
+          "outputs": [
+            "D_DSCLPP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TRD 438",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TRD",
+          "api": 438,
+          "outputs": [
+            "W_TRD"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TRDP 439",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TRDP",
+          "api": 439,
+          "outputs": [
+            "W_TRDP"
+          ]
+        }
+      ]
+    }
+  ]
+}

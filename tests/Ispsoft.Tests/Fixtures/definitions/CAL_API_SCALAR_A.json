@@ -1,0 +1,324 @@
+{
+  "name": "CAL_API_SCALAR_A",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_IN",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_B",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_C",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_FLTP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_INTP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_SCAL",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_SCALP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_MMOV",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_MMOVP",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_SEGD",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_SEGDP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_RAND",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_RANDP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "FLTP 156",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FLTP",
+          "api": 156,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "R_FLTP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "INTP 321",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "INTP",
+          "api": 321,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "W_INTP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SCAL 394",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SCAL",
+          "api": 394,
+          "inputs": [
+            "W_A",
+            "W_B",
+            "W_C"
+          ],
+          "outputs": [
+            "W_SCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SCALP 395",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SCALP",
+          "api": 395,
+          "inputs": [
+            "W_A",
+            "W_B",
+            "W_C"
+          ],
+          "outputs": [
+            "W_SCALP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MMOV 401",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MMOV",
+          "api": 401,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "D_MMOV"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MMOVP 402",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MMOVP",
+          "api": 402,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "D_MMOVP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SEGD 205",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SEGD",
+          "api": 205,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "W_SEGD"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SEGDP 206",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SEGDP",
+          "api": 206,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "W_SEGDP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RAND 382",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RAND",
+          "api": 382,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_RAND"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RANDP 383",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RANDP",
+          "api": 383,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_RANDP"
+          ]
+        }
+      ]
+    }
+  ]
+}

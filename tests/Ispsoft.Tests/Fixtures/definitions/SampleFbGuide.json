@@ -1,0 +1,730 @@
+{
+  "name": "Sample",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "A",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "B",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "C",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "D",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "G",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "H",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q1",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q2",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q3",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q4",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q5",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q6",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q7",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q8",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q9",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q10",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q11",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q12",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q13",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "W1",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": "0"
+    },
+    {
+      "name": "W2",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": "0"
+    },
+    {
+      "name": "WOUT",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": "0"
+    },
+    {
+      "name": "LS1",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "LS2",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "LR1",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Q14",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    }
+  ],
+  "networks": [
+    {
+      "title": "CAL-01",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        },
+        {
+          "kind": "no",
+          "device": "B"
+        },
+        {
+          "kind": "no",
+          "device": "C"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q1"
+        }
+      ]
+    },
+    {
+      "title": "CAL-02 ",
+      "root": [
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "A"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "B"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q2"
+        }
+      ]
+    },
+    {
+      "title": "CAL-03",
+      "root": [
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "A"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "B"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "C"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q3"
+        }
+      ]
+    },
+    {
+      "title": "CAL-04 ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "B"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "D"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "no",
+          "device": "C"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q4"
+        }
+      ]
+    },
+    {
+      "title": "CAL-05 ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "B"
+                },
+                {
+                  "kind": "no",
+                  "device": "C"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "D"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q5"
+        }
+      ]
+    },
+    {
+      "title": "CAL-06",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "nc",
+                  "device": "B"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "C"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q6"
+        }
+      ]
+    },
+    {
+      "title": "CAL-07 ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "B"
+                },
+                {
+                  "kind": "branch",
+                  "legs": [
+                    {
+                      "items": [
+                        {
+                          "kind": "no",
+                          "device": "C"
+                        }
+                      ]
+                    },
+                    {
+                      "items": [
+                        {
+                          "kind": "no",
+                          "device": "D"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "G"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q7"
+        }
+      ]
+    },
+    {
+      "title": "CAL-08",
+      "root": [
+        {
+          "kind": "cmp",
+          "operator": "=",
+          "a": "W1",
+          "b": "1"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q8"
+        }
+      ]
+    },
+    {
+      "title": "CAL-09",
+      "root": [
+        {
+          "kind": "cmp",
+          "operator": "<",
+          "a": "W1",
+          "b": "W2"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q9"
+        }
+      ]
+    },
+    {
+      "title": "CAL-10 ",
+      "root": [
+        {
+          "kind": "cmp",
+          "operator": ">=",
+          "a": "W1",
+          "b": "W2"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q10"
+        }
+      ]
+    },
+    {
+      "title": "CAL-11 ",
+      "root": [
+        {
+          "kind": "cmp",
+          "operator": "<>",
+          "a": "W1",
+          "b": "W2"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q11"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "cmp",
+          "operator": ">",
+          "a": "W1",
+          "b": "5"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q12"
+        }
+      ]
+    },
+    {
+      "title": "CAL-13",
+      "root": [
+        {
+          "kind": "cmp",
+          "operator": "<=",
+          "a": "W1",
+          "b": "W2"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q13"
+        }
+      ]
+    },
+    {
+      "title": "CAL-14 — MOV ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "0"
+          ],
+          "outputs": [
+            "WOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CAL-15 — ADD ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ADD",
+          "api": 60,
+          "inputs": [
+            "W1",
+            "1"
+          ],
+          "outputs": [
+            "WOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CAL-16 — ADD",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ADD",
+          "api": 60,
+          "inputs": [
+            "10",
+            "2"
+          ],
+          "outputs": [
+            "WOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CAL-17",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        }
+      ],
+      "out": [
+        {
+          "kind": "set",
+          "device": "LS1"
+        }
+      ]
+    },
+    {
+      "title": "CAL-18 ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "B"
+        }
+      ],
+      "out": [
+        {
+          "kind": "rst",
+          "device": "LR1"
+        }
+      ]
+    },
+    {
+      "title": "CAL-19 ",
+      "root": [
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "A"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "B"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "set",
+          "device": "LS2"
+        }
+      ]
+    },
+    {
+      "title": "CAL-20 ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "B"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "cmp",
+                  "operator": "=",
+                  "a": "W1",
+                  "b": "3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "7"
+          ],
+          "outputs": [
+            "WOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CAL-21",
+      "root": [
+        {
+          "kind": "no",
+          "device": "A"
+        },
+        {
+          "kind": "cmp",
+          "operator": "=",
+          "a": "W1",
+          "b": "3"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Q14"
+        }
+      ]
+    }
+  ]
+}

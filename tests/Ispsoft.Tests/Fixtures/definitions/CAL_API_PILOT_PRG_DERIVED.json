@@ -1,0 +1,98 @@
+{
+  "name": "CAL_API_PILOT_PRG_DERIVED",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "MOV 28 control",
+      "root": [
+        {
+          "kind": "no",
+          "device": "X3"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "45"
+          ],
+          "outputs": [
+            "D0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MODRW 378 derived",
+      "root": [
+        {
+          "kind": "no",
+          "device": "X4"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MODRW",
+          "api": 378,
+          "inputs": [
+            "1",
+            "2",
+            "3",
+            "D10",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CMPT 56 derived",
+      "root": [
+        {
+          "kind": "no",
+          "device": "X5"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CMPT",
+          "api": 56,
+          "inputs": [
+            "T0",
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PLSY 169 derived",
+      "root": [
+        {
+          "kind": "no",
+          "device": "X6"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PLSY",
+          "api": 169,
+          "inputs": [
+            "1000",
+            "5000"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    }
+  ]
+}

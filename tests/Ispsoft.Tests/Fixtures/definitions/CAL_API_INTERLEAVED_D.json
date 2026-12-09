@@ -1,0 +1,270 @@
+{
+  "name": "CAL_API_INTERLEAVED_D",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "SER 181",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SER",
+          "api": 181,
+          "inputs": [
+            "D0",
+            "10",
+            "4"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SERP 182",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SERP",
+          "api": 182,
+          "inputs": [
+            "D0",
+            "10",
+            "4"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSER 183",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSER",
+          "api": 183,
+          "inputs": [
+            "D0",
+            "10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSERP 184",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSERP",
+          "api": 184,
+          "inputs": [
+            "D0",
+            "10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABSD 185",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ABSD",
+          "api": 185,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DABSD 186",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DABSD",
+          "api": 186,
+          "inputs": [
+            "D0",
+            "D10",
+            "1"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "INCD 187",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "INCD",
+          "api": 187,
+          "inputs": [
+            "D0",
+            "C0",
+            "2"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RAMP 192",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RAMP",
+          "api": 192,
+          "inputs": [
+            "D0",
+            "D10",
+            "10"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRAMP 194",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRAMP",
+          "api": 194,
+          "inputs": [
+            "D0",
+            "D10",
+            "10"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DTM 407",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DTM",
+          "api": 407,
+          "inputs": [
+            "D0",
+            "0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DTMP 408",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DTMP",
+          "api": 408,
+          "inputs": [
+            "D0",
+            "0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    }
+  ]
+}

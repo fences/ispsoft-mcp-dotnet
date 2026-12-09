@@ -1,0 +1,318 @@
+{
+  "name": "CAL_API_INTERLEAVED_E",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "FROM 220",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FROM",
+          "api": 220,
+          "inputs": [
+            "1",
+            "0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "FROMP 221",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FROMP",
+          "api": 221,
+          "inputs": [
+            "1",
+            "0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DFROM 222",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DFROM",
+          "api": 222,
+          "inputs": [
+            "1",
+            "0",
+            "1"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DFROMP 223",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DFROMP",
+          "api": 223,
+          "inputs": [
+            "1",
+            "0",
+            "1"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RS 228",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RS",
+          "api": 228,
+          "inputs": [
+            "D0",
+            "0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MAND 450",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MAND",
+          "api": 450,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MANDP 451",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MANDP",
+          "api": 451,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MOR 452",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOR",
+          "api": 452,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MORP 453",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MORP",
+          "api": 453,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MXOR 454",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MXOR",
+          "api": 454,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MXORP 455",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MXORP",
+          "api": 455,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MXNR 456",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MXNR",
+          "api": 456,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MXNRP 457",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MXNRP",
+          "api": 457,
+          "inputs": [
+            "D0",
+            "D10",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    }
+  ]
+}

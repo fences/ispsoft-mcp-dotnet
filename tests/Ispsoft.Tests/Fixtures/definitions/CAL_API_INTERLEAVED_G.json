@@ -1,0 +1,54 @@
+{
+  "name": "CAL_API_INTERLEAVED_G",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "DSW 204",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSW",
+          "api": 204,
+          "inputs": [
+            "X0",
+            "1"
+          ],
+          "outputs": [
+            "Y0",
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ARWS 208",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ARWS",
+          "api": 208,
+          "inputs": [
+            "X0",
+            "1"
+          ],
+          "outputs": [
+            "D100",
+            "Y0"
+          ]
+        }
+      ]
+    }
+  ]
+}

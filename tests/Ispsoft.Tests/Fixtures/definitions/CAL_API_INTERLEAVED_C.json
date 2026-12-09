@@ -1,0 +1,259 @@
+{
+  "name": "CAL_API_INTERLEAVED_C",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "MINVP 459",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MINVP",
+          "api": 459,
+          "inputs": [
+            "K4M0",
+            "16"
+          ],
+          "outputs": [
+            "K4Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBS 466",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBS",
+          "api": 466,
+          "inputs": [
+            "D0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBSP 467",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBSP",
+          "api": 467,
+          "inputs": [
+            "D0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBR 468",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBR",
+          "api": 468,
+          "inputs": [
+            "D0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MBRP 469",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MBRP",
+          "api": 469,
+          "inputs": [
+            "D0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HEX 235",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "HEX",
+          "api": 235,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HEXP 236",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "HEXP",
+          "api": 236,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CCD 237",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CCD",
+          "api": 237,
+          "inputs": [
+            "D0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CCDP 238",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CCDP",
+          "api": 238,
+          "inputs": [
+            "D0",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MEMR 370",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MEMR",
+          "api": 370,
+          "inputs": [
+            "0",
+            "2"
+          ],
+          "outputs": [
+            "D2000"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MEMRP 371",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MEMRP",
+          "api": 371,
+          "inputs": [
+            "0",
+            "2"
+          ],
+          "outputs": [
+            "D2000"
+          ]
+        }
+      ]
+    }
+  ]
+}

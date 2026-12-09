@@ -1,0 +1,242 @@
+{
+  "name": "CAL_API_RMATH_A",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_IN",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_DRAD",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DRADP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DDEG",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DDEGP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEBCD",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEBCDP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEBIN",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEBINP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "DRAD 294",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRAD",
+          "api": 294,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DRAD"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRADP 295",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRADP",
+          "api": 295,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DRADP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDEG 296",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDEG",
+          "api": 296,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DDEG"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDEGP 297",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDEGP",
+          "api": 297,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DDEGP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEBCD 298",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEBCD",
+          "api": 298,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DEBCD"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEBCDP 299",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEBCDP",
+          "api": 299,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DEBCDP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEBIN 300",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEBIN",
+          "api": 300,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DEBIN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEBINP 301",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEBINP",
+          "api": 301,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DEBINP"
+          ]
+        }
+      ]
+    }
+  ]
+}

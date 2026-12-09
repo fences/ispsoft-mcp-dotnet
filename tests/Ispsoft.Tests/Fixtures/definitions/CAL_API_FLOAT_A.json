@@ -1,0 +1,547 @@
+{
+  "name": "CAL_API_FLOAT_A",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_IN",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_IN",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_A",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_B",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_DFLT",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DFLTP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DINT",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DINTP",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEADD",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEADDP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DESUB",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DESUBP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEMUL",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEMULP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEDIV",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEDIVP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEXP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DEXPP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DLN",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DLNP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DLOG",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DLOGP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "DFLT 157",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DFLT",
+          "api": 157,
+          "inputs": [
+            "D_IN"
+          ],
+          "outputs": [
+            "R_DFLT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DFLTP 158",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DFLTP",
+          "api": 158,
+          "inputs": [
+            "D_IN"
+          ],
+          "outputs": [
+            "R_DFLTP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DINT 322",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DINT",
+          "api": 322,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "D_DINT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DINTP 323",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DINTP",
+          "api": 323,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "D_DINTP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEADD 302",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEADD",
+          "api": 302,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DEADD"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEADDP 303",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEADDP",
+          "api": 303,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DEADDP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DESUB 304",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DESUB",
+          "api": 304,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DESUB"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DESUBP 305",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DESUBP",
+          "api": 305,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DESUBP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEMUL 306",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEMUL",
+          "api": 306,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DEMUL"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEMULP 307",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEMULP",
+          "api": 307,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DEMULP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEDIV 308",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEDIV",
+          "api": 308,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DEDIV"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEDIVP 309",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEDIVP",
+          "api": 309,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DEDIVP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEXP 310",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEXP",
+          "api": 310,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DEXP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEXPP 311",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEXPP",
+          "api": 311,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DEXPP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DLN 312",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DLN",
+          "api": 312,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DLN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DLNP 313",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DLNP",
+          "api": 313,
+          "inputs": [
+            "R_IN"
+          ],
+          "outputs": [
+            "R_DLNP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DLOG 314",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DLOG",
+          "api": 314,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DLOG"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DLOGP 315",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DLOGP",
+          "api": 315,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DLOGP"
+          ]
+        }
+      ]
+    }
+  ]
+}

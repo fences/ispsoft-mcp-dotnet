@@ -1,0 +1,473 @@
+{
+  "name": "CAL_API_FLOAT_B",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_A",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_B",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_SQR",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_SQRP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_POW",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_POWP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_SIN",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_SINP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_COS",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_COSP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_TAN",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_TANP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_ASIN",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_ASINP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_ACOS",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_ACOSP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_ATAN",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_ATANP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "DESQR 316",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DESQR",
+          "api": 316,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_SQR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DESQRP 317",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DESQRP",
+          "api": 317,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_SQRP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPOW 318",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPOW",
+          "api": 318,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_POW"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPOWP 319",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPOWP",
+          "api": 319,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_POWP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSIN 324",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSIN",
+          "api": 324,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_SIN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSINP 325",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSINP",
+          "api": 325,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_SINP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCOS 326",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCOS",
+          "api": 326,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_COS"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCOSP 327",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCOSP",
+          "api": 327,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_COSP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DTAN 328",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DTAN",
+          "api": 328,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_TAN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DTANP 329",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DTANP",
+          "api": 329,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_TANP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DASIN 330",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DASIN",
+          "api": 330,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_ASIN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DASINP 331",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DASINP",
+          "api": 331,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_ASINP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DACOS 332",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DACOS",
+          "api": 332,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_ACOS"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DACOSP 333",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DACOSP",
+          "api": 333,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_ACOSP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DATAN 334",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DATAN",
+          "api": 334,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_ATAN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DATANP 335",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DATANP",
+          "api": 335,
+          "inputs": [
+            "R_A"
+          ],
+          "outputs": [
+            "R_ATANP"
+          ]
+        }
+      ]
+    }
+  ]
+}

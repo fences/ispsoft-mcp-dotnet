@@ -1,0 +1,56 @@
+{
+  "name": "CAL_API_INTERLEAVED_F",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "SORT 193",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SORT",
+          "api": 193,
+          "inputs": [
+            "D0",
+            "1",
+            "2",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSORT 195",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSORT",
+          "api": 195,
+          "inputs": [
+            "D0",
+            "1",
+            "2",
+            "2"
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    }
+  ]
+}

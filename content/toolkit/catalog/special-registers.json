@@ -1,0 +1,1191 @@
+{
+  "source": "ISP_Instruction_ENG.chm",
+  "source_version": "3.20",
+  "note": "Special registers are global devices. They are not usable inside a reusable FB; pass their values as VAR_INPUT from the caller.",
+  "registers": [
+    {
+      "addresses": "M1000~M1003",
+      "kind": "M",
+      "group": "PLC Operation Flag",
+      "summary": "M1000: M1000 (A contact) is constantly “ On ” during operation and detection . When PLC is in RUN status, M1000 remains “On”. M1001: M100 1 (B contact) is constantly “ On ” during operation and detection . When PLC is in RUN status, M1001 remains “On”. M1002: M1002 is “ On ” during the first scan when PLC starts to RUN and remains “Off” afterward. The pulse width = 1 scan time. Use this contact for all kinds of initial setting. M1003: M1003 is “Off” during the first scan when PLC starts to RUN and remains “On” afterward. M1003 enables negative-direction (“Off” immediately when RUN) pulses.",
+      "models": [],
+      "help_page": "530.html"
+    },
+    {
+      "addresses": "M1004",
+      "kind": "M",
+      "group": "Grammar Check",
+      "summary": "D1137 1. When errors occur in grammer check, ERROR LED indicator flashes and special relay M1004 = On. 2. Timing for PLC grammar check: a. When the power goes from “Off” to “On”. b. When the program is written into PLC. c. When on-line editing is conducted. 3. Grammar check may start due to illegal use of instruction operands (devices) or incorrect program grammar loop. The error can be detected by the error code in D1004 and error table. The address where the error exists will be stored in D1137. (The address value in D1137 will be invalid if the error is a general loop error.)",
+      "models": [],
+      "help_page": "531.html"
+    },
+    {
+      "addresses": "M1005~M1007",
+      "kind": "M",
+      "group": "Data Backup Memory Card",
+      "summary": "When the data backup memory card is installed in EH MPU, MPU will operate according to the ON/OFF of switch on the card. If the switch is “On”, the following comparisons will be conducted and the card will be copied to MPU. If the switch is “Off”, MPU will not perform any action. M1005 : M1005 = On: An error occurs in the comparison between the ciphers of MPU and the data backup memory card and MPU does not perform any action. M1006 : M1006 = On: The data backup memory card has not been initialized. M1007 : M1007 = On: Data in the program area of the data backup memory card do not exist, it means data doesn’t exist in the program area of data backup memory card.",
+      "models": [],
+      "help_page": "555.html"
+    },
+    {
+      "addresses": "M1008",
+      "kind": "M",
+      "group": "Scan Timeout Timer",
+      "summary": ". M1008 = On: Scan time-out occurs during the execution of the program, and PLC ERROR LED indicator remains beaconinf. 2. Users can use WPLSoft or HPP to monitor the content (STEP address when WDT timer is “On”).",
+      "models": [],
+      "help_page": "532.html"
+    },
+    {
+      "addresses": "M1011~M1014",
+      "kind": "M",
+      "group": "Internal Clock Pulse",
+      "summary": ". All PLC MPUs provide four different clock pulses. When PLC is powered, the four clock pulses will start automatically. 2. The clock pulses also start when PLC is in STOP status. The activation timing of clock pulses and that of RUN will not happen synchronously.",
+      "models": [],
+      "help_page": "533.html"
+    },
+    {
+      "addresses": "M1015",
+      "kind": "M",
+      "group": "High-speed Timer",
+      "summary": ". High-speed counter is valid only when PLC is in RUN status for EH2/SVEH3/SV2, but is valid when PLC is in RUN or STOP stauts for SA/SX/SC. 2. M1015 = On: High-speed counter D1015 is enabled only whtn PLC scans to END instruction. (Min. timing unit of D1015: 100us) 3. Timing range of D1015: 0~32,767. When the timing reaches 32,767, the next timing restarts from 0. 4. M1015 = Off: D1015 stops timing immediately. 5. EH2/SVEH3/SV2 series MPU offers high-speed timer instruction HST. See API 196 HST for more details.",
+      "models": [
+        "EH2",
+        "SV2",
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "529.html"
+    },
+    {
+      "addresses": "M1016, M1017, M1076",
+      "kind": "M",
+      "group": "RTC",
+      "summary": "M1076, D1313~D1319 1. Special M and special D relevant to RTC No. Name Function M1016 Year (in A.D.) in RTC Off: display the last 2 digits of year in A.D. On: display the last 2 digits of year in A.D. plus 2,000 M1017 ±30 seconds correction From “Off” to “On”, the correction is enabled. 0 ~ 29 second: minute intact; second reset to 0 30~ 59 second: minute + 1; second reset to 0 M1076 RTC malfunction Set value exceeds the range; dead battery M1082 Flag change on RTC On: Modification on RTC D1313 Second 0 ~ 59 D1314 Minute 0 ~ 59 D1315 Hour 0 ~ 23 D1316 Day 1 ~ 31 D1317 Month 1 ~ 12 D1318 Week 1 ~ 7 D1319 Year 0 ~ 99 (last 2 digits of Year in A.D.) 2. If the set value in RTC is incorrect, the ",
+      "models": [
+        "SA/SX",
+        "EH2",
+        "SV2",
+        "SS2",
+        "SA2",
+        "SE",
+        "ES2",
+        "EX2",
+        "SX2"
+      ],
+      "help_page": "535.html"
+    },
+    {
+      "addresses": "M1025",
+      "kind": "M",
+      "group": "Communication Error Code",
+      "summary": "When HPP, PC or HMI is connected to the PLC and the PLC receives illegal communication request during the transmission of data, M1025 will be On and the error code will be written in D1025. See the error codes below. 01: Illegal instruction code 02: Illegal device address 03: Requested data exceed the range 07: checksum error",
+      "models": [],
+      "help_page": "557.html"
+    },
+    {
+      "addresses": "M1029, M1030, M1036, M1037, M1102, M1103",
+      "kind": "M",
+      "group": "Execution Complete Flag",
+      "summary": "M1036, M1037, M1102, M1103 Using execution completed flag: 1. API 52 MTR, API 71 HKY, API 72 DSW, API 74 SEGL, API 77 PR: M1029 = On whenever the instruction completes one scan period. 2. API 57 PLSY, API 59 PLSR: a. M1029 will be “On” after Y0 pulse output of SA/SX/SC/ES/EX/SS is completed. M1030 will be “On” after Y1 pulse output is compeleted. When PLSY and PLSR instruction is “Off”, M1029 and M1030 turn “Off”. You have to reset M1029 and M1030 after the action is completed. b. M1029 will be “On” after Y0 and Y1 pulse output of EH2/SV/EH3/SV2 is completed. M1030 will be “On” after Y2 and Y3 pulse output is compeleted. M1036 will be “On” after Y4 and Y5 pulse output of EH2/SV is completed.",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "536.html"
+    },
+    {
+      "addresses": "M1029, M1030, M1102, M1103",
+      "kind": "M",
+      "group": "Execution Completed Flag",
+      "summary": "M1102, M1103 Execution Completed Flag: MTR, HKY, DSW, SEGL, PR: M1029 = ON for a scan cycle whenever the above instructions complete the execution. PLSY, PLSR: 1. M1029 = ON when Y0 pulse output completes. 2. M1030 = ON when Y1 pulse output completes 3. M1102 = ON when Y2 pulse output completes. 4. M1103 = ON when Y3 pulse output completes. 5. When PLSY, PLSR instruction are OFF, M1029, M1030, M1102, M1103 will be OFF as well. When pulse output instructions executes again, M1029, M1030, M1102, M1103 will be OFF and turn ON when execution completes. 6. Users have to clear M1029 and M1030 manually. INCD: M1029 will be “ON” for a scan period when the assigned groups of data comparison is comple",
+      "models": [],
+      "help_page": "629.html"
+    },
+    {
+      "addresses": "M1031, M1032",
+      "kind": "M",
+      "group": "Clear Instruction",
+      "summary": "M1031 : Clear non-latched area Cleared Devices Contact status of Y, general-purpose M and general-purpose S General-purpose contact and timing coil of T General-purpose contact, counting coil reset coil of C General-purpose present value register of D General-purpose present value register of T General-purpose present value register of C M1032 : Clear latched area Cleared Devices Contact status of M and S for latched Contact and timing coil of accumulative timer T Contac and timing coil of high-speed counter C for latched Present value register of D for latched Present value register of accumulative timer T Present value register of high-speed counter C for latched",
+      "models": [],
+      "help_page": "537.html"
+    },
+    {
+      "addresses": "M1033",
+      "kind": "M",
+      "group": "Output Latched During STOP",
+      "summary": "When M1033 = On and PLC goes from “RUN” to “STOP” the On/Off status of output is latched.",
+      "models": [],
+      "help_page": "538.html"
+    },
+    {
+      "addresses": "M1034",
+      "kind": "M",
+      "group": "All Y Outputs Prohibited",
+      "summary": "When M1034 = On, all Y outputs turn “Off”.",
+      "models": [],
+      "help_page": "539.html"
+    },
+    {
+      "addresses": "M1035",
+      "kind": "M",
+      "group": "RUN/STOP Switch",
+      "summary": ". When M1035 = On, EH2/SVEH3/SV2 series MPU will determine the content (K0 ~ K15) in D1035 to enable input points X0 ~ X17 as the RUN/STOP switch. 2. When M1035 = On, SA/SX/SC series MPU will enable the input point X7 (in SA), X3 (in SX) and X5 (in SC) as the RUN/STOP switch .",
+      "models": [
+        "EH2",
+        "SV2",
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "540.html"
+    },
+    {
+      "addresses": "M1036",
+      "kind": "M",
+      "group": "Detecting Speed of X0~X5",
+      "summary": "For SC_V1.4 and above, SPD can detect the speed of X0 ~ X5 at the same time. The total bandwidth is 40KHz.",
+      "models": [],
+      "help_page": "512.html"
+    },
+    {
+      "addresses": "M1037",
+      "kind": "M",
+      "group": "Enable SPD function",
+      "summary": "This function is for SA2/SX2. 1. M1037 and D1037 can be used to enable 8 sets of SPD instructions. When M1037 is ON, 8 sets of SPD instructions will be enabled. When M1037 is OFF, the function will be disabled. 2. The detected speed will be stored in the registers designated by D1037, e.g. if D1037 = K100, the user has to set up the value in D100, indicating the interval for capturing the speed value (unit: ms). In addition, the captured speed value will be stored in D101 ~ D108 in order. ※ When the function is enabled, C235~C242 will be occupied and unavailable in PLC execution process.",
+      "models": [
+        "SA2",
+        "SX2"
+      ],
+      "help_page": "511.html"
+    },
+    {
+      "addresses": "M1039",
+      "kind": "M",
+      "group": "Fixed Scan Time",
+      "summary": ". When M1039 = On, the scan time of program is determined by the content in D1039. When the execution of the program is completed, the next scan will take place when the fixed scan time is reached. If the content in D1039 is less than the actual scan time of the program, the scan time will follow the actual scan time of the program. 2. Instructions related to scan time, RAMP (API 67), HKY (API 71), SEGL (API 74), ARWS (API 75) and PR (API 77) should be used together with “fixed scan time” or “constant interruption”. 3. Particularly for HKY instruction, when the 16-digit button input is operated by 4x4 matrix, the scan time has to be fixed to longer than 20ms. 4. The scan time in D1010 ~ D101",
+      "models": [],
+      "help_page": "541.html"
+    },
+    {
+      "addresses": "M1067, M1068",
+      "kind": "M",
+      "group": "Operational Error Flag",
+      "summary": "D1067, D1068 1. Operational error flag: Device Description Latched STOP → RUN RUN → STOP M1067 Operational error flag None Cleared Latched M1068 Operational error locked flag None Latched Latched D1067 Operational error code None Cleared Latched D1068 STEP value when operational error occurs None Latched Latched 2. Error code explanation: D1067 error code Cause H’ 0E18 BCD conversion error H’ 0E19 Divisor is 0 H’ 0E 1A Use of device exceeds the range (including E, F index register modification) H’ 0E1B Square root value is negative H’ 0E 1C FROM/TO instruction communication error",
+      "models": [],
+      "help_page": "521.html"
+    },
+    {
+      "addresses": "M1083, M1084",
+      "kind": "M",
+      "group": "X6 Pulse Width Detecting Function",
+      "summary": "D1023 When M1084 = ON, X6 of ES2/EX2/SS2/SA2/SX2 can detect pulse width and the detected pulse width is stored in D1023 (unit: 0.1ms). M1083 On: detecting width of negative half cycle (OFF→ON). M1083 Off: detecting width of positive half cycle (ON→OFF).",
+      "models": [
+        "ES2",
+        "EX2",
+        "SS2",
+        "SA2",
+        "SX2"
+      ],
+      "help_page": "516.html"
+    },
+    {
+      "addresses": "M1084",
+      "kind": "M",
+      "group": "X0 Detecting Pulse Width",
+      "summary": "When M1084 = On, X0 of ES/EX /SS_V6.4/SA/SX_V1.6/SC_V1.4 can detect pulse width. Whenever X0 turns from “On” to “Off”, the value is updated once and stored in D1023 (unit: 0.1ms). The minimum detectable width is 0.1ms and maximum 10,000ms.",
+      "models": [],
+      "help_page": "513.html"
+    },
+    {
+      "addresses": "M1087",
+      "kind": "M",
+      "group": "LV Signal",
+      "summary": ". When PLC detects LV (Low Voltage) signal, it will check if M1087 is “On” or not. If M1087 is “On” , the content in D1100 will be stored in Y0 ~ Y17. 2. Bit0 (LSB) of D1100 corresponds to Y0, bit1 corresponds to Y1, bit8 corresponds to Y10 and so on.",
+      "models": [],
+      "help_page": "534.html"
+    },
+    {
+      "addresses": "M1101",
+      "kind": "M",
+      "group": "File Register",
+      "summary": "D1103 When the power of PLC turns from “Off” to “On”, PLC determines whether to automatically send the content in the file register to the assigned data register by checking M1101, D1101 ~ D1103 (for SA/SX/SC/EH2/SV/EH3/SV2). M1101 ： Whether to automatically downland data from file register D1101 ： Start No. of file register K0 ~ K1,599 (for SA/SX/SC) Start No. of file register K0 ~ K9,999 (for EH2/SV/EH3/SV2 ) D1102 ： Number of data read from file register K0 ~ K1,600 (for SA/SX/SC) Number of data read from file register K0 ~ K8,000 (for EH2/SV/EH3/SV2 ) D1103 ： Location for storing data read from file register Start No. of assigned data register D K2,000 ~ K4,999 (for SA/SX/SC) Start No. o",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "543.html"
+    },
+    {
+      "addresses": "M1104~M1111",
+      "kind": "M",
+      "group": "Digital Switch Function Card",
+      "summary": ". When PLC is in RUN status with digital switch function card inserted, the 8 DIP switches amd their status orrespond respectively to M1104 ~ M1111. 2. When PLC is in RUN status with 4DI card inserted into the input AX0 (photocoupler isolation), the status of AX0 ~ AX3 correspond respectively to M1104 ~ M1107.",
+      "models": [],
+      "help_page": "544.html"
+    },
+    {
+      "addresses": "M1108, M1110, M1156, M1158, M1538, M1540",
+      "kind": "M",
+      "group": "Pulse Output Mark and Mask Function",
+      "summary": "M1156, M1158, M1538, M1540, D1026, D1027, D1135, D1136, D1232, D1233, D1234, D1235, D1348, D1349 Please refer to explanations of API 59 PLSR / API 158 DDRVI / API 197 DCLLM instructions.",
+      "models": [],
+      "help_page": "627.html"
+    },
+    {
+      "addresses": "M1112, M1113",
+      "kind": "M",
+      "group": "Transistor Output Function Card",
+      "summary": "When PLC is in RUN status with 2DO function card inserted, M1112 and M1113 correspond respectively to 2 transistors output points, AY0 and AY1.",
+      "models": [],
+      "help_page": "545.html"
+    },
+    {
+      "addresses": "M1115~M1119",
+      "kind": "M",
+      "group": "Pulse Output with Speed Acceleration/Deceleration",
+      "summary": "D1104 1. Special D and special M for acceleration/ deceleration of speed pulse output for ES/EX/SS/SA/SX/SC (not applicable to SC_V1.4 and versions above) : No. Function M1115 Activation switch M1116 “Accelerating” flag M1117 “Target frequency reached” flag M1118 “Decelerating” flag M1119 “Function completed” flag D1104 Start No. of control register (D) 2. Parameters for D1104 (frequency range: 25Hz ~ 10KHz) Index Function + 0 Start frequency (SF) + 1 Gap frequency (GF) + 2 Target frequency (TF) + 3 The lower 16 bits of the 32 bits for the total number of output pulses (TP) + 4 The higher 16 bits of the 32 bits for the total number of output pulses + 5 The lower 16 bits of the 32 bits for th",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "546.html"
+    },
+    {
+      "addresses": "M1119",
+      "kind": "M",
+      "group": "Enable 2-speed Output Function of DDRVI Instruction",
+      "summary": ". Supports EH2/SV_V2.2/EH3/SV2_V1.0 and versions above. 2. Before the instruction is enabled, M1119 has to be set to On. After the instruction is enabled, M1119 is set to Off automatically. 3. S 1 and S 1+ 1 in DDRVI/DDRVA designates the position of the first speed and the position of the second speed respectively, S 2 and S 2+1 designates the fist speed and the second speed respectively. 4. The second speed must be less than the first speed. Otherwise, the first speed is taken.",
+      "models": [
+        "EH2",
+        "EH3"
+      ],
+      "help_page": "517.html"
+    },
+    {
+      "addresses": "M1120, M1136, M1138, M1139, M1143",
+      "kind": "M",
+      "group": "Communication Port Function",
+      "summary": "M1138, M1139, M1143, D1036, D1109, D1120 1. Supports ES/EX/SS_V6.0/SA/SX_V1.2/SC_V1.0/SV_V1.0/EH2_V1.0/EH3/SV2_V1.0 and versions above. 2. COM ports (COM1: RS-232; COM2: RS-485) in SA/SX/SC series MPU and COM ports (COM1: RS-232; COM2: RS-232/RS-485/RS-422) in EH2/EH3/SV2 series MPU support Modbus ASCII/RTU communication format with speed of up to 115,200bps. COM1 and COM2 can be used at the same time. COM3: RS-232/RS -485 in EH/EH2 series MPU supports Modbus ASCII communication format with speed of up to 38,400bps. The communication port (COM3: F232RS-232/RS-422) in EH3/SV2 series MPU supports ASCII/RTU communication format with speed of up to 115,200bps. COM1: For slave stations only. Supp",
+      "models": [
+        "EH3",
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV2"
+      ],
+      "help_page": "556.html"
+    },
+    {
+      "addresses": "M1120, M1136, M1138, M1139, M1143, M1320",
+      "kind": "M",
+      "group": "COM Port Function",
+      "summary": "M1138, M1139, M1143, M1320, D1036, D1109, D1120, D1121, D1255 COM ports (COM1: RS-232, COM2: RS-485, COM3: RS-485) support communication format of MODBUS ASCII/RTU modes. When RTU format is selected, the data length should be set as 8. COM2 and COM3 support transmission speed up to 921kbps. COM1, COM2 and COM3 can be used at the same time. COM1: Can be used in master or slave mode. Supports ASCII/RTU communication format, baudrate (115200bps max), and modification on data length (data bits, parity bits, stop bits). D1036: COM1 (RS-232) communication protocol of master/slave PLC. (b8 - b15 are not used) Please refer to table below for setting. COM2: Can be used in master or slave mode. Suppor",
+      "models": [],
+      "help_page": "630.html"
+    },
+    {
+      "addresses": "M1133~M1135",
+      "kind": "M",
+      "group": "Special High-speed Pulse Output",
+      "summary": "D1133 1. Special D and special M for special high-speed pulse Y0 (50KHz)for SA/SX/SC (not applicable to SC_V1.4 and versions above): No. Function M1133 Output switch for special high-speed pulse Y0 (50KHz) (On = enabled) M1134 On = Continuous output switch for special high-speed pulse Y0 (50KHz) M1135 “Number of pulses reached” flag for special high-speed pulse Y0 (50KHz) D1133 Start No. of control register (D) for special high-speed pulse Y0 (50KHz) 2. Parameters for D1133: Index Function + 0 The lower 16 bits of the 32 bits for output frequency of special high-speed pulse Y0 + 1 The higher 16 bits of the 32 bits for output frequency of special high-speed pulse Y0 + 2 The lower 16 bits of t",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "547.html"
+    },
+    {
+      "addresses": "M1133, M1135",
+      "kind": "M",
+      "group": "Two-axis Synchronous Control",
+      "summary": "D1133 ~ D1136 1. Special D and special M for 2-axis synchronous drawing oblique and arc for SC_V1.4 and versions above: Device No. Function M1133 Start flag for Y10 output for two-axis synchronous control M1135 Start flag for Y11 output for two-axis synchronous control D1133 Start No. of control register (D) for Y10 output for two-axis synchronous control D1134 Number of sections for Y10 output for two-axis synchronous control D1135 Start No. of control register (D) for Y11 output for two-axis synchronous control D1136 Number of sections for Y11 output for two-axis synchronous control 2. Parameters for D1133, D1135: Index Function + 0 Y10, Y11 2-axis synchronous control; output frequency of ",
+      "models": [],
+      "help_page": "514.html"
+    },
+    {
+      "addresses": "M1144",
+      "kind": "M",
+      "group": "Calculating Accelerated/Decelerated Output in Advance",
+      "summary": "Application: Before the instruction DDRVI is used to drive the servo, the acceleration/deceleration operation is performed on the target position and the target frequency. After the instruction DDRVI is enabled, the operation can not be performed on the same target position and target frequency. The advantage is that the production can be enhanced. Device: If M1144 is On, the function is enable. If M1144 is Off, the function is disabled. D1144→Using the index valule of the data register For example, k0 represents D0, k100 represents D100. Usage: (Firmware version above 2.0) 1. Suppose the value in D1144 is k0. The value in (D0, D1) represents the number of targets, the value in (D2, D3) repr",
+      "models": [],
+      "help_page": "522.html"
+    },
+    {
+      "addresses": "M1144~M1149, M1154",
+      "kind": "M",
+      "group": "Adjustable Pulse Speed Acceleration/Deceleration",
+      "summary": "M1154, D1030, D1031, D1144, D1154, D1155 1. Special D and special M of Y0 adjustable pulse speed acceleration/deceleration for SA/SX/SC: No. Function M1144 Activation switch for Y0 adjustable pulse speed acceleration/deceleration M1145 Accerlerating flag for Y0 adjustable pulse speed acceleration/deceleration M1146 “Target frequency reached” flag for Y0 adjustable pulse speed acceleration / deceleration M1147 “Decerlerating” flag for Y0 adjustable pulse speed acceleration / deceleration M1148 “Function completed” flag for Y0 adjustable pulse speed acceleration/deceleration M1149 “Counting temporarily stops” flag for Y0 adjustable pulse speed acceleration / deceleration M1154 “Enabling decele",
+      "models": [
+        "SA/SX",
+        "SC",
+        "SE2"
+      ],
+      "help_page": "548.html"
+    },
+    {
+      "addresses": "M1154",
+      "kind": "M",
+      "group": "PWD Pulse Width Detection Duty-Off/Duty-On",
+      "summary": ". PWD pulse width detection function of M1154 is only available in EH2/SV/EH3/SV2 series V1.6 and later versions. 2. M1154 = Off: Detecting the width time when duty-off. M1154 = On: Detecting the width time when duty-on.",
+      "models": [
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "523.html"
+    },
+    {
+      "addresses": "M1156~M1159, M1538~M1541",
+      "kind": "M",
+      "group": "Pulse Output Pause, Mask, Mark",
+      "summary": "M1538~M1541, D1026, D1027 1. Actions of interruption type pulse output pause function (with deceleration): ! Applicable instructions: DRVI/DDRVI/PLSR/DPLSR ! Usage restriction: Has to work with external interruptions, special M and special D. ! Other explanations: a) When this function is enabled, PLC will start to decelerate according to the set deceleration time. Even if the user does not set up the number of deceleration pulses (i.e. special D = 0), or the set number of pulses is less than the number planned for the deceleration time, PLC will still decelerate within the deceleration time. On the contrary, if the number of deceleration pulses is more than the planned number for the decele",
+      "models": [
+        "EH3",
+        "SV2",
+        "EH2",
+        "SV"
+      ],
+      "help_page": "524.html"
+    },
+    {
+      "addresses": "M1163",
+      "kind": "M",
+      "group": "Reading/Writing the Data from/into the Memory Card",
+      "summary": "The reading/writing of the data between the EH2 series MPU and the memory card: M1163 state D1063 code Function On 0x55AA The program is read from the memory card, and copied to the main operation area in the MPU. 0x 55A 9 The data is read from the memory card, and copied to the main operation area in the MPU. 0xAA55 The program in the main operation area in the MPU is copied to the memory card. 0xA955 The data in the main operation area in the MPU is copied to the memory card.",
+      "models": [
+        "EH2"
+      ],
+      "help_page": "520.html"
+    },
+    {
+      "addresses": "M1164",
+      "kind": "M",
+      "group": "Reading/Writing the Data from/into the Backup Area",
+      "summary": ". The function of reading/writing data from/into the backup area in a PLC can be used only when the PLC stops. 2. The reading/writing of the data between the EH2 series MPU and the backup area: M1164 state D1064 code Function On 0x55AA The program and the data in D2000~D9999 are read from the backup area, and copied to the main operation area. 0xAA55 The program and the data in D2000~D 9999 in the main operation area are copied to the backup area. Note: (1) After the reading/writing of the data is complete, M1164 is automatically set to Off. After the reading/writing of the data is complete, the following flags are On. M1189 a The data which is read/written is correct. M1075 a An error occur",
+      "models": [
+        "EH2",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "640.html"
+    },
+    {
+      "addresses": "M1170, M1171",
+      "kind": "M",
+      "group": "Single Step Execution",
+      "summary": "D1170 1. Special D and special M for single step execution for EH2/SV/EH3/SV2: No. Function M1170 Start flag M1171 Action flag D1170 STEP No. of the currently executed instruction 2. The function: a. Execution timing: The flag is valid only when PLC is in RUN status. b. Action Steps: 1) When M1170 is enabled, PLC enters the single step execution mode. PLC stays at a specific instruction, stores the location of STEP in D1170 and executes the instruction once. 2) When M1171 is forced “On”, PLC executes the next instruction and stops. At the same time, PLC auto-force “Off” M1171 and stops at the next instruction. D1170 stores the present STEP value. 3) When Y output is in single step execution ",
+      "models": [
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "549.html"
+    },
+    {
+      "addresses": "M1172~M1174",
+      "kind": "M",
+      "group": "Two-phase Pulse Output",
+      "summary": "D1172~D1177 1. Special D and special M for two-phase pulse output for SA/SX/SC: Device Function Explanation M1172 Switch for two-phase pulse output (On = enabled) M1173 On = Continuous output switch M1174 “Number of pulses reached” flag D1172 Output frequency (12Hz ~ 20KHz) D1173 Output mode (K1 and K2) D1174 The lower 16 bits of the 32 bits for the target number of pulses D1175 The higher 16 bits of the 32 bits for the target number of pulses D1176 The lower 16 bits of the 32 bits for the present number of pulses D1177 The higher 16 bits of the 32 bits for the present number of pulses 2. The function: Output frequency = 1/1 pulse cycle period (i.e. 1/T; as the figure below) There are two ou",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "550.html"
+    },
+    {
+      "addresses": "M1175~M1176",
+      "kind": "M",
+      "group": "Checking Lost PLC SRAM Data",
+      "summary": "M1176 1. bit0 ~ bit7 record the types of data lost. bit = 1 refers to losing data; bit = 0 refers to correct data. 2. What are lost bit8 ~ 15 bit 7 bit 6 bit 5 bit 4 bit 3 bit 2 bit 1 bit 0 Reserved PLC program D register T register C register File register M relay S step password 3. After the PLC is powered, the data in SRAM will be verified. If the SRAM data are lost, the PLC will record the error in D1009 and set on M1175 or M1176 according to the content of the data.",
+      "models": [],
+      "help_page": "519.html"
+    },
+    {
+      "addresses": "M1178, M1179",
+      "kind": "M",
+      "group": "VR Volume",
+      "summary": "D1178, D1179 1. Special D and special M for built-in 2-point VR volume for EH2/SV/EH3/SV2 and SA/SC: No. Function M1178 Enable VR0 volume M1179 Enable VR1 volume D1178 VR0 value D1179 VR1 value 2. This fumction should be used when PLC is in RUN status. When M1178 = On, VR0 value will be converted into a value of 0 ~ 255 and stored in D1178. When M1179 = On, VR1 value will be converted into a value of 0 ~ 255 and stored in D1179.",
+      "models": [
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2",
+        "SC"
+      ],
+      "help_page": "551.html"
+    },
+    {
+      "addresses": "M1181~M1182",
+      "kind": "M",
+      "group": "Interruption Instruction for Reading the Number of Pulses",
+      "summary": "D1180, D1181, D1198, D1199 1. SA/SX/SC can use external interruption to store the present value in the middle-high-speed counter into D1180 ~ D1181, D1198 ~ D1199 2. The function: a. For SA/SX, X0 (pulse input point) has to work with X4 (external interruption point), C235/C251/C253 (high-speed counter) and I401 (interruption No.). D1180 and D1181 are the registers to store the 32-bit values. Condition: When the program enables I401 (X4 is the external interruption input), and C235, C251, and C253 are used, the function is enabled. b. For SA/SX, X1 (pulse input point) has to work with X5 (external interruption point), C236 and I501. D1198 and D1199 are the registers to store the 32-bit values",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "642.html"
+    },
+    {
+      "addresses": "M1182",
+      "kind": "M",
+      "group": "Mapping Function of SA2/SX2/SE for Left-side High-speed Special Modules",
+      "summary": "D9879 1. Applicable models: SA2/SX2/SE 2. The default value of M 1182 in SA2 version 2.42/SX2 version 2.20 and below is Off. When M1182 is Off, the mapping function is enabled. 3. The default value of M 1182 in SA2 version 2.60/SX2 version 2.40 and above/SE is On. When M1182 is On, the mapping function is disabled.",
+      "models": [
+        "SA2",
+        "SX2",
+        "SE"
+      ],
+      "help_page": "527.html"
+    },
+    {
+      "addresses": "M1183",
+      "kind": "M",
+      "group": "Mapping Function for Right-side High-speed Special Modules",
+      "summary": "D9979 1. Applicable models: ES2/EX2/SS2/SA2/SX2/SE 2. The default value of M 1183 in ES2/ EX2 is Off. When M1183 is Off, the mapping function is enabled. 3. The default value of M 1183 in SA2/SX2/SS2/ SE is On. When M1183 is On, the mapping function is disabled.",
+      "models": [
+        "ES2",
+        "EX2",
+        "SS2",
+        "SA2",
+        "SX2",
+        "SE"
+      ],
+      "help_page": "621.html"
+    },
+    {
+      "addresses": "M1182~M1183",
+      "kind": "M",
+      "group": "Auto-mapping Function",
+      "summary": "D9800~D9879, D9900~D9979 1. The default value of M1182 is OFF. When M1182 is OFF, the auto-mapping function is enabled. The analog-to-digital values/digital-to-analog values correspond to D9800~D9879. If the first lef-side module connected to EH3-L/SV2 is a communication module, the analog-to-digital values/digital-to-analog values correspond to D9810~. For example, if the modules connected to SV2 from left to right are 04DA-SL, EN01-SL, and 04A D-SL, and M1182 is OFF, D9820~D9823 will be assigned to CH1~CH 4 in the third left-side module 04DA-SL. 04DA-SL EN01-SL 04AD-SL SV2 e e e Third left-side module Second left-side module First left-side module D9820 X D9800 CH1 AIO conversion value D98",
+      "models": [
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "525.html"
+    },
+    {
+      "addresses": "M1184~M1188",
+      "kind": "M",
+      "group": "MODEM Connection",
+      "summary": ". Special M for MODEM connection for EH2/EH3/SV2: No. Function Note M1184 Enable MODEM On: The following actions are valid M1185 Initialize MODEM Off: Initialization is completed M1186 Fail to initialize MODEM Off: M1185 = On M1187 MODEM initialization is completed Off: M1185 = On M1188 Shows if MODEM is connected On: Connected 2. How to connect: (Please follow the steps below) a. Set “On” M1184 (Enable PLC MODEM connection). b. Set “On” M1185 (Enable initialization of MODEM from PLC). c. Check if the initialization of MODEM is successful from M1186, M1187. d. Wait for the connection. 3. Note: a. When PLC is to be connected with MODEM, a RS-232 extension card is required. If there is no RS-2",
+      "models": [
+        "EH2",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "552.html"
+    },
+    {
+      "addresses": "M1280, M1284, M1286",
+      "kind": "M",
+      "group": "Reverse Interrupt Trigger Pulse Direction",
+      "summary": "M1286 1. The flag should be inserted before EI instruction 2. When M0 = OFF, M1280 = OFF. X0 external interrupt will be triggered by rising-edge pulse. 3. When M0 = ON, M1280 = ON. X0 external interrupt will be triggered by falling-edge pulse 4. The default setting of interrupt I101 (X0) is rising-edge triggered. If M1280 is ON and EI instruction is executed, PLC will reverse the trigger direction as falling-edge triggered. The trigger pulse direction of X1 will be set as rising-edge again by resetting M1280.",
+      "models": [],
+      "help_page": "518.html"
+    },
+    {
+      "addresses": "M1304",
+      "kind": "M",
+      "group": "On/Off of Input Point X",
+      "summary": ". For SS/ES/EX, when M1304 = On, the X input points (X0 ~ X17) on MPU can be set On/Off by peripheral devices, e.g. WPLSoft or DVP-HPP. However, the LED indicators will not respond to the setup. 2. For SA/SX/SC, when M1304 = On, peripheral devices, e.g. WPLSoft or DVP-HPP, can set On/Off of X0 ~ X17 on the MPU, but the LED indicators will not respond to it. 3. For EH2/SV/EH3/SV2, when M1304 = On, peripheral devices, e.g. WPLSoft or DVP-HPP, can set On/Off of X input points on the MPU, but the LED indicators will not respond to it.",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "553.html"
+    },
+    {
+      "addresses": "M1308",
+      "kind": "M",
+      "group": "Output Specified Pulses or Seeking Z-phase Signal when Zero Point is Achieved",
+      "summary": "When zero point is achieved, PLC can output specified pulses or seek Z phase signal by this function. Input terminals X2, X3 are the Z-phase signal input point of CH1, CH2. When M1308= ON, D1312 is the setting register to specify the additional pulses within the range -30,000~30,000. Specified value exceeds the range will be changed as the max/min value automatically. When D1312 is set to 0, the additional pulses output function will be disabled. Functions of other input terminals: X4 → CH1 DOG signal input X6 → CH2 DOG signal input X5 → CH1 LSN signal input X7 → CH2 LSN signal input",
+      "models": [],
+      "help_page": "526.html"
+    },
+    {
+      "addresses": "M1310, M1311, M1334, M1335",
+      "kind": "M",
+      "group": "High-speed Output Pulse Stop Mode",
+      "summary": "M1334, M1335, D1166, D1167, D1343, D1353 1. Special D and special M for high-speed pulse output stop mode: (SC_V1.4 and versions above are with an additional mode 3) No. Function M1334 Select stop mode for Y10 pulse M1335 Select stop mode for Y11 pulse M1310 Immediately stop Y10 pulse output M1311 Immediately stop Y11 pulse output D1166 X10 rising-edge/falling-edge counting mode switch D1167 X11 rising-edge/falling-edge counting mode switch D1343 Acceleration/deceleration time for Y10 pulse output D1353 Acceleration/deceleration time for Y11 pulse output 2. How do Y10 pulse output stop modes work? Mode 1 – Planned deceleration a. Applicable to: DDRVI and DDRVA instructions b. Criteria for ex",
+      "models": [],
+      "help_page": "515.html"
+    },
+    {
+      "addresses": "M1346",
+      "kind": "M",
+      "group": "Output Clear Signals when ZRN is Completed",
+      "summary": "When M1346 = ON, PLC will output clear signals when ZRN is completed. The clear signals to Y0, Y1 will be sent by Y4 for 20ms, and the clear signals to Y2, Y3 will be sent by Y5 for 20ms.",
+      "models": [],
+      "help_page": "528.html"
+    },
+    {
+      "addresses": "M1350~M1356, M1360~M1439",
+      "kind": "M",
+      "group": "PLC LINK",
+      "summary": "M1360~M1439, D1355~D1370, D1399, D1415~D1465, D1480~D1991 1. Special D and special M for ID1 ~ ID8 of the 16 stations in PLC LINK (M1353 = Off) for SA/SX/SC/EH2/SV/EH3/SV2: MASTER PLC SLAVE ID 1 SLAVE ID 2 SLAVE ID 3 SLAVE ID 4 SLAVE ID 5 SLAVE ID 6 SLAVE ID 7 SLAVE ID 8 Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in M1353 = Off: Disable 32 stations in the Link and the function of reading/writing more than 16 data (RST M1353); the No. of special D for storing the 16 read/written data. D1480 │ D1495 D1496 │ D1511 D1512 │ D1527 D1528 │ D1543 D1544 │ D1559 D1560 │ D1575 D1576 │ D1591 D1592 │ D1607 D",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "666.html"
+    },
+    {
+      "addresses": "M1350~M1356, M1360~M1439",
+      "kind": "M",
+      "group": "PLC LINK",
+      "summary": "M1360~M1439, D1355~D1370, D1399, D1415~D1465, D1480~D1991 1. PLC LINK supports COM2 (RS-485) with communication of up to 16 slaves and access of up to 50 words. (DVP-SE V1.6 can connect to up to 32 slaves, and read/write up to 100 words.) 2. Special D and special M corresponding to Slave ID1~ Slave ID8: (M1353 = OFF, access available for only 16 words) MASTER PLC SLAVE ID 1 SLAVE ID 2 SLAVE ID 3 SLAVE ID 4 SLAVE ID 5 SLAVE ID 6 SLAVE ID 7 SLAVE ID 8 Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Special D registers for storing the read/written 16 data (Auto-assigned) D1480 │ D1495 D1496 │ D1511 D",
+      "models": [
+        "SE",
+        "SV",
+        "ES2",
+        "EX2",
+        "SS2",
+        "SX2",
+        "SA2"
+      ],
+      "help_page": "634.html"
+    },
+    {
+      "addresses": "M1357~M1359",
+      "kind": "M",
+      "group": "Frequency Detection Function",
+      "summary": "D1056~D1059, D1246~D1247 1. The special M devices and the Special D devices which are related to the frequency detection function are listed below. Pulse input Enabling the frequency detection Showing the input frequency (Unit: 0.001Hz) X0 M1357 D1056/D1057 (32 bits) X1 M1358 D1058/D1059 (32 bits) X2 M1359 D1246/D1247 (32 bits) 2. The minimum input frequency which can be detected by the function is 0.5Hz (K500), the maximum input frequency which can be detected by the function is 1KHz (K1000000). If the input frequency is less than 0.5Hz, or there is no pulse input for more than 2 seconds, the value in the corresponding special D device will automatically become 0. If the input frequency exc",
+      "models": [
+        "ES2",
+        "EX2",
+        "SX2"
+      ],
+      "help_page": "636.html"
+    },
+    {
+      "addresses": "M1528~M1529",
+      "kind": "M",
+      "group": "Enabling the Instruction DICF to Execute the Constant Speed/Final Output Section",
+      "summary": ". M1528 a On: Enabling the instruction DICF to execute the constant speed output section M1529 a On: Enabling the instruction DICF to execute the final output section If users want to use this special output function, they have to use M1528/M1529 with DVSPO/DICF. Please do not enable the two flags simultaneously. 2. The instruction format is DVSPO S1 S2 S3 D . The instruction is a 32-bit instruction. S1 is the target frequency of output, S2 is the target number of pulses, S3 indicates the gap time and the gap frequency, and D is the pulse output device. (If S2 is K0, there will be no limit on the number of output pulses, and pulses will be output until the final output section is set. 3. The",
+      "models": [],
+      "help_page": "644.html"
+    },
+    {
+      "addresses": "M1598~M1599",
+      "kind": "M",
+      "group": "Fetching the Value in a Hardware Counter",
+      "summary": "D1150~D1153 1. The special M devices and the Special D devices which are related to the function of fetching the value in a hardware counter are listed below. Hardware counter Fetchinng signal Enabling the fetching of the value in the hardware counter Value which is fetched C243/C245/C246/C247/C248/C251/C252 X6 M1598 D1150/D1151 (32 bits) C244/C249/C250/C253/C254 X7 M1599 D1152/D1153 (32 bits) 2. The function needs to be used with an external interrupt (X6 (I600/I601) or X7 (I700/I701)). The value in a hardware counter is moved to a special D device when there is a transition in a fetching signal from low to high or form high to low. The setting of an external interrupt determines when the v",
+      "models": [
+        "ES2",
+        "EX2",
+        "SA2",
+        "SX2"
+      ],
+      "help_page": "638.html"
+    },
+    {
+      "addresses": "D1000",
+      "kind": "D",
+      "group": "Monitor Timer",
+      "summary": ". Monitor timer is used for moitoring PLC scan time. When the scan time exceeds the set time in the moitor timer, the red ERROR LED indicator remains beaconing and all outputs will be “Off”. 2. The initial set value of the time in the monitor timer is 200ms. If the program is long or the operation is too complicated, MOV instruction can be used for changing the set value. 3. The maximum set value in the monitor timer is 32,767ms. Users can add WDT instruction (API 07) into PLC program. When CPU execution progresses to WDT instruction, the internal monitor timer is cleared as 0 and the scan time will not exceed the set value in the monitor timer. 4. Complicated instruction operations or too m",
+      "models": [
+        "SV"
+      ],
+      "help_page": "574.html"
+    },
+    {
+      "addresses": "D1002",
+      "kind": "D",
+      "group": "Program Capacity",
+      "summary": "Program capacity differs in different models. 1. ES/EX/SS series MPU: 3,792 Steps 2. SA/SX/SC series MPU: 7,920 Steps 3. EH2/SV series MPU: 15,872 Steps 4. EH3/SV2 series MPU: 30000 Steps 5. SS2: 7,920 steps (Word) 6. ES2 / EX2 / SA2 / SX2 / SE series: 15,872 steps (Word)",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2",
+        "SS2",
+        "ES2",
+        "EX2",
+        "SA2",
+        "SX2",
+        "SE"
+      ],
+      "help_page": "575.html"
+    },
+    {
+      "addresses": "D1004, D1137",
+      "kind": "D",
+      "group": "Grammar Check",
+      "summary": "D1137 1. When errors occur in grammer check, ERROR LED indicator flashes and special relay M1004 = On. 2. Timing for PLC grammar check: a. When the power goes from “Off” to “On”. b. When the program is written into PLC. c. When on-line editing is conducted. 3. Grammar check may start due to illegal use of instruction operands (devices) or incorrect program grammar loop. The error can be detected by the error code in D1004 and error table. The address where the error exists will be stored in D1137. (The address value in D1137 will be invalid if the error is a general loop error.)",
+      "models": [],
+      "help_page": "583.html"
+    },
+    {
+      "addresses": "D1008",
+      "kind": "D",
+      "group": "Scan Timeout Timer",
+      "summary": ". M1008 = On: Scan time-out occurs during the execution of the program, and PLC ERROR LED indicator remains beaconing. 2. Users can use WPLSoft or HPP to monitor the content (STEP address when WDT timer is “On”). 3. D1008 saves the STEP address where the timeout occurred.",
+      "models": [],
+      "help_page": "584.html"
+    },
+    {
+      "addresses": "D1009",
+      "kind": "D",
+      "group": "Checking Lost PLC SRAM Data",
+      "summary": "M1176 1. bit0 ~ bit7 record the types of data lost. bit = 1 refers to losing data; bit = 0 refers to correct data. 2. What are lost bit8 ~ 15 bit 7 bit 6 bit 5 bit 4 bit 3 bit 2 bit 1 bit 0 Reserved PLC program D register T register C register File register M relay S step password 3. After the PLC is powered, the data in SRAM will be verified. If the SRAM data are lost, the PLC will record the error in D1009 and set on M1175 or M1176 according to the content of the data.",
+      "models": [],
+      "help_page": "567.html"
+    },
+    {
+      "addresses": "D1010~D1012",
+      "kind": "D",
+      "group": "Scan Time Monitor",
+      "summary": "The present value, minimum value and maximum value of scan time are stored in D1010 ~ D1012. D1010: Present scan time value D1011: Minimum scan time value D1012: Maximum scan time value",
+      "models": [],
+      "help_page": "576.html"
+    },
+    {
+      "addresses": "D1015",
+      "kind": "D",
+      "group": "High-speed Timer",
+      "summary": ". High-speed counter is valid only when PLC is in RUN status for EH/EH2/SV, but is valid when PLC is in RUN or STOP stauts for SA/SX/SC. 2. M1015 = On: High-speed counter D1015 is enabled only whtn PLC scans to END instruction. (Min. timing unit of D1015: 100us) 3. Timing range of D1015: 0~32,767. When the timing reaches 32,767, the next timing restarts from 0. 4. M1015 = Off: D1015 stops timing immediately.",
+      "models": [
+        "EH2",
+        "SV",
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "585.html"
+    },
+    {
+      "addresses": "D1018, D1019",
+      "kind": "D",
+      "group": "π (PI)",
+      "summary": ". D1018 and D1019 are combined as 32-bit data register for storing the floating point value of π (PI) 2. Floating point value = H 40490FDB",
+      "models": [],
+      "help_page": "577.html"
+    },
+    {
+      "addresses": "D1020, D1021",
+      "kind": "D",
+      "group": "Adjustment on Input Terminal Responding Time",
+      "summary": ". D1020 can be used for setting up the response time of receiving pulses at X0 ~X7 for SS/ES/EX/SA/SX/SC series MPU. (Setup range: 0 ~ 20; Unit: ms) 2. D1021 can be used for setting up the response time of receiving pulses at X10 ~X17 for ES series MPU. (Setup range: 0 ~ 20; Unit: ms) 3. D1021 can be used for setting up the response time of receiving pulses at X10 ~X11 for SC series MPU. (Setup range: 0 ~ 1,000; Unit: time) 4. D1020 can be used for setting up the response time of receiving pulses at X0 ~X7 for EH2/SVEH3/SV2 series MPU. (Setup range: 0 ~ 60; Unit: ms) 5. D1021 can be used for setting up the response time of receiving pulses at X10 ~X17 for EH2/SVEH3/SV2 series MPU. (Setup ran",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV2",
+        "ES2"
+      ],
+      "help_page": "578.html"
+    },
+    {
+      "addresses": "D1023",
+      "kind": "D",
+      "group": "X0 Detecting Pulse Width",
+      "summary": "When M1084 = On, X0 of ES/EX /SS_V6.4/SA/SX_V1.6/SC_V1.4 can detect pulse width. Whenever X0 turns from “On” to “Off”, the value is updated once and stored in D1023 (unit: 0.1ms). The minimum detectable width is 0.1ms and maximum 10,000ms.",
+      "models": [],
+      "help_page": "647.html"
+    },
+    {
+      "addresses": "D1023",
+      "kind": "D",
+      "group": "X6 Pulse Width Detecting Function",
+      "summary": "D1023 When M1084 = ON, X6 of ES2/EX2/SS2/SA2/SX2 can detect pulse width and the detected pulse width is stored in D1023 (unit: 0.1ms). M1083 On: detecting width of negative half cycle (OFF→ON). M1083 Off: detecting width of positive half cycle (ON→OFF).",
+      "models": [
+        "ES2",
+        "EX2",
+        "SS2",
+        "SA2",
+        "SX2"
+      ],
+      "help_page": "626.html"
+    },
+    {
+      "addresses": "D1025",
+      "kind": "D",
+      "group": "Communication Error Code",
+      "summary": "When HPP, PC or HMI is connected to the PLC and the PLC receives illegal communication request during the transmission of data, M1025 will be On and the error code will be written in D1025. See the error codes below. 01: Illegal instruction code 02: Illegal device address 03: Requested data exceed the range 07: checksum error",
+      "models": [],
+      "help_page": "559.html"
+    },
+    {
+      "addresses": "D1026, D1027",
+      "kind": "D",
+      "group": "Pulse Output Pause, Mask, Mark",
+      "summary": "M1538~M1541, D1026, D1027 1. Actions of interruption type pulse output pause function (with deceleration): ! Applicable instructions: DRVI/DDRVI/PLSR/DPLSR ! Usage restriction: Has to work with external interruptions, special M and special D. ! Other explanations: a) When this function is enabled, PLC will start to decelerate according to the set deceleration time. Even if the user does not set up the number of deceleration pulses (i.e. special D = 0), or the set number of pulses is less than the number planned for the deceleration time, PLC will still decelerate within the deceleration time. On the contrary, if the number of deceleration pulses is more than the planned number for the decele",
+      "models": [
+        "EH3",
+        "SV2",
+        "EH2",
+        "SV"
+      ],
+      "help_page": "571.html"
+    },
+    {
+      "addresses": "D1026, D1027, D1135, D1136, D1232, D1233, D1234, D1235, D1348, D1349",
+      "kind": "D",
+      "group": "Pulse Output Mark and Mask Function",
+      "summary": "M1156, M1158, M1538, M1540, D1026, D1027, D1135, D1136, D1232, D1233, D1234, D1235, D1348, D1349 Please refer to explanations of API 59 PLSR / API 158 DDRVI / API 197 DCLLM instructions.",
+      "models": [],
+      "help_page": "628.html"
+    },
+    {
+      "addresses": "D1030, D1031, D1144, D1154, D1155",
+      "kind": "D",
+      "group": "Adjustable Pulse Speed Acceleration/Deceleration",
+      "summary": "M1154, D1030, D1031, D1144, D1154, D1155 1. Special D and special M of Y0 adjustable pulse speed acceleration/deceleration for SA/SX/SC: No. Function M1144 Activation switch for Y0 adjustable pulse speed acceleration/deceleration M1145 Accerlerating flag for Y0 adjustable pulse speed acceleration/deceleration M1146 “Target frequency reached” flag for Y0 adjustable pulse speed acceleration / deceleration M1147 “Decerlerating” flag for Y0 adjustable pulse speed acceleration / deceleration M1148 “Function completed” flag for Y0 adjustable pulse speed acceleration/deceleration M1149 “Counting temporarily stops” flag for Y0 adjustable pulse speed acceleration / deceleration M1154 “Enabling decele",
+      "models": [
+        "SA/SX",
+        "SC",
+        "SE2"
+      ],
+      "help_page": "594.html"
+    },
+    {
+      "addresses": "D1035",
+      "kind": "D",
+      "group": "RUN/STOP Switch",
+      "summary": ". When M1035 = On, EH2/SVEH3/SV2 series MPU will determine the content (K0 ~ K15) in D1035 to enable input points X0 ~ X17 as the RUN/STOP switch. 2. When M1035 = On, SA/SX/SC series MPU will enable the input point X7 (in SA), X3 (in SX) and X5 (in SC) as the RUN/STOP switch .",
+      "models": [
+        "EH2",
+        "SV2",
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "587.html"
+    },
+    {
+      "addresses": "D1036, D1109, D1120",
+      "kind": "D",
+      "group": "Communication Port Function",
+      "summary": "M1138, M1139, M1143, D1036, D1109, D1120 1. Supports ES/EX/SS_V6.0/SA/SX_V1.2/SC_V1.0/EH_V1.1/SV_V1.0/ES2/EX2/SS2/SA2/SX2 and versions above. 2. COM ports (COM1: RS-232; COM2: RS-485) in ES/EX/SS/SC/SA/SX and COM ports (COM1: RS-232; COM2: RS-232/RS-485/RS-422) in EH support MODBUS ASCII/RTU communication format with speed of up to 115,200bps. COM1 and COM2 can be used at the same time. COM3: RS-232/RS-485 in EH supports MODBUS ASCII communication format with speed of up to 38,400bps. COM1: For slave stations only. Supports ASCII/RTU communication format, adjustable baud rate with speed of up to 115,200bps, and modification on data length (data bits, parity bits, stop bits). COM2: For master",
+      "models": [
+        "ES2",
+        "EX2",
+        "SS2",
+        "SA2",
+        "SX2",
+        "SC",
+        "SA/SX"
+      ],
+      "help_page": "599.html"
+    },
+    {
+      "addresses": "D1036, D1109, D1120, D1121, D1255",
+      "kind": "D",
+      "group": "COM Port Function",
+      "summary": "M1138, M1139, M1143, M1320, D1036, D1109, D1120, D1121, D1255 COM ports (COM1: RS-232, COM2: RS-485, COM3: RS-485) support communication format of MODBUS ASCII/RTU modes. When RTU format is selected, the data length should be set as 8. COM2 and COM3 support transmission speed up to 921kbps. COM1, COM2 and COM3 can be used at the same time. COM1: Can be used in master or slave mode. Supports ASCII/RTU communication format, baudrate (115200bps max), and modification on data length (data bits, parity bits, stop bits). D1036: COM1 (RS-232) communication protocol of master/slave PLC. (b8 - b15 are not used) Please refer to table below for setting. COM2: Can be used in master or slave mode. Suppor",
+      "models": [],
+      "help_page": "631.html"
+    },
+    {
+      "addresses": "D1037",
+      "kind": "D",
+      "group": "Enable SPD function",
+      "summary": "This function is for SA2/SX2. 1. M1037 and D1037 can be used to enable 8 sets of SPD instructions. When M1037 is ON, 8 sets of SPD instructions will be enabled. When M1037 is OFF, the function will be disabled. 2. The detected speed will be stored in the registers designated by D1037, e.g. if D1037 = K100, the user has to set up the value in D100, indicating the interval for capturing the speed value (unit: ms). In addition, the captured speed value will be stored in D101 ~ D108 in order. ※ When the function is enabled, C235~C242 will be occupied and unavailable in PLC execution process.",
+      "models": [
+        "SA2",
+        "SX2"
+      ],
+      "help_page": "632.html"
+    },
+    {
+      "addresses": "D1038",
+      "kind": "D",
+      "group": "Communication Response Delay",
+      "summary": ". When PLC is used as slave station, in RS-485 communication interface, users can set up communication response delay time ranging from 0 to 10,000 (0 ~ 1 second). If the time is without the range, D1038 = O (time unit: 0.1ms). The set value of time must be less than that in D1000(scan time-out timer WDT). 2. In PLC LINK, you can set up delayed transmission of the next communication data (unit: 1 scan period for SA/SX/SC; 0.1ms for EH2/SV/EH3/SV2).",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "579.html"
+    },
+    {
+      "addresses": "D1039",
+      "kind": "D",
+      "group": "Fixed Scan Time",
+      "summary": ". When M1039 = On, the scan time of program is determined by the content in D1039. When the execution of the program is completed, the next scan will take place when the fixed scan time is reached. If the content in D1039 is less than the actual scan time of the program, the scan time will follow the actual scan time of the program. 2. Instructions related to scan time, RAMP (API 67), HKY (API 71), SEGL (API 74), ARWS (API 75) and PR (API 77) should be used together with “fixed scan time” or “constant interruption”. 3. Particularly for HKY instruction, when the 16-digit button input is operated by 4x4 matrix, the scan time has to be fixed to longer than 20ms. 4. The scan time in D1010 ~ D101",
+      "models": [],
+      "help_page": "588.html"
+    },
+    {
+      "addresses": "D1056~D1059, D1062, D1110~D1113, D1116~D1118",
+      "kind": "D",
+      "group": "Analog Function",
+      "summary": "D1062, D1110~D1113, D1116~D1118 1. Resolution of analog input channel: 10 bits for EX, corresponding to 0 ~ ±10 V (-512 ~ +511) or 0 ~ ±20 mA (-512 ~ +511); 12 bits for SX, corresponding to 0 ~ ±10 V (-2,000 ~ +2,000) or 0 ~ ± 20 mA (-1,000 ~ +1,000). 2. Resolution of analog output channel: 8 bits for EX, corresponding to 0 ~ 10 V (0 ~ 255) or 0 ~ 20 mA (0 ~ 255); 12 bits for SX, corresponding to 0 ~ ±10 V (-2,000 ~ +2,000) or 0 ~ ±20 mA (-2,000 ~ +2,000). 3. Sampling time of analog/digital conversion. Default setting = 5; unit: ms. If D1118 ≤ 5, it will be regarded as 5ms. 4. Resolution of EH2/SV/EH3/SV2 analog input AD card (DVP-F2AD): 12 bits 0 ~ 10 V (0 ~ +4,000) or 11 bits 0 ~ 20 mA (0~",
+      "models": [
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "580.html"
+    },
+    {
+      "addresses": "D1056~D1059, D1246~D1247",
+      "kind": "D",
+      "group": "Frequency Detection Function",
+      "summary": "D1056~D1059, D1246~D1247 1. The special M devices and the Special D devices which are related to the frequency detection function are listed below. Pulse input Enabling the frequency detection Showing the input frequency (Unit: 0.001Hz) X0 M1357 D1056/D1057 (32 bits) X1 M1358 D1058/D1059 (32 bits) X2 M1359 D1246/D1247 (32 bits) 2. The minimum input frequency which can be detected by the function is 0.5Hz (K500), the maximum input frequency which can be detected by the function is 1KHz (K1000000). If the input frequency is less than 0.5Hz, or there is no pulse input for more than 2 seconds, the value in the corresponding special D device will automatically become 0. If the input frequency exc",
+      "models": [
+        "ES2",
+        "EX2",
+        "SX2"
+      ],
+      "help_page": "637.html"
+    },
+    {
+      "addresses": "D1062, D1110~D1118",
+      "kind": "D",
+      "group": "Analog Function Built in the PLC",
+      "summary": "D1118 1. The function is for EX2/SX2 only. 2. Resolution of AD (analog input) channels: 12 bits for 20EX2 and 20SX2; 16 bits for the voltage/current mode of 30EX2; 0.1 ℃ for the temperature mode of 30EX2. 3. The analog input signals and their corresponding digital values: Model Mode 20EX2/SX2 30EX2 Voltage -10 V~+10 V -2000~+2000 -32000~+32000 -5 V~+5 V Not support -32000~+32000 +1 V~+5 V Not support +0~+32000 Current -20 mA~+20 mA -2000~+2000 -32000~+32000 +4 mA~+20 mA +0~+2000 +0~+32000 Temperature PT100/PT1000 -180 ℃ ~+ 800 ℃ Not support -1800~+8000 NI100/NI1000 -80 ℃ ~ + 170 ℃ Not support -800~+1700 4. Resolution of DA (analog output) channels: 12 bits 5. The analog output signals and th",
+      "models": [
+        "EX2",
+        "SX2"
+      ],
+      "help_page": "633.html"
+    },
+    {
+      "addresses": "D1063",
+      "kind": "D",
+      "group": "Reading/Writing the Data from/into the Memory Card",
+      "summary": "The reading/writing of the data between the EH2 series MPU and the memory card: M1163 state D1063 code Function On 0x55AA The program is read from the memory card, and copied to the main operation area in the MPU. 0x 55A 9 The data is read from the memory card, and copied to the main operation area in the MPU. 0xAA55 The program in the main operation area in the MPU is copied to the memory card. 0xA955 The data in the main operation area in the MPU is copied to the memory card.",
+      "models": [
+        "EH2"
+      ],
+      "help_page": "568.html"
+    },
+    {
+      "addresses": "D1064",
+      "kind": "D",
+      "group": "Reading/Writing the Data from/into the Backup Area",
+      "summary": ". The function of reading/writing data from/into the backup area in a PLC can be used only when the PLC stops. 2. The reading/writing of the data between the EH2 series MPU and the backup area: M1164 state D1064 code Function On 0x55AA The program and the data in D2000~D9999 are read from the backup area, and copied to the main operation area. 0xAA55 The program and the data in D2000~D 9999 in the main operation area are copied to the backup area. Note: (1) After the reading/writing of the data is complete, M1164 is automatically set to Off. After the reading/writing of the data is complete, the following flags are On. M1189 a The data which is read/written is correct. M1075 a An error occur",
+      "models": [
+        "EH2",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "641.html"
+    },
+    {
+      "addresses": "D1067, D1068",
+      "kind": "D",
+      "group": "Operational Error Flag",
+      "summary": "D1067, D1068 1. Operational error flag: Device Description Latched STOP → RUN RUN → STOP M1067 Operational error flag None Cleared Latched M1068 Operational error locked flag None Latched Latched D1067 Operational error code None Cleared Latched D1068 STEP value when operational error occurs None Latched Latched 2. Error code explanation: D1067 error code Cause H’ 0E18 BCD conversion error H’ 0E19 Divisor is 0 H’ 0E 1A Use of device exceeds the range (including E, F index register modification) H’ 0E1B Square root value is negative H’ 0E 1C FROM/TO instruction communication error",
+      "models": [],
+      "help_page": "569.html"
+    },
+    {
+      "addresses": "D1100",
+      "kind": "D",
+      "group": "LV Signal",
+      "summary": ". When PLC detects LV (Low Voltage) signal, it will check if M1087 is “On” or not. If M1087 is “On” , the content in D1100 will be stored in Y0 ~ Y17. 2. Bit0 (LSB) of D1100 corresponds to Y0, bit1 corresponds to Y1, bit8 corresponds to Y10 and so on.",
+      "models": [],
+      "help_page": "589.html"
+    },
+    {
+      "addresses": "D1101~D1103",
+      "kind": "D",
+      "group": "File Register",
+      "summary": "D1103 When the power of PLC turns from “Off” to “On”, PLC determines whether to automatically send the content in the file register to the assigned data register by checking M1101, D1101 ~ D1103 (for SA/SX/SC/EH2/SV/EH3/SV2). M1101 ： Whether to automatically downland data from file register D1101 ： Start No. of file register K0 ~ K1,599 (for SA/SX/SC) Start No. of file register K0 ~ K9,999 (for EH2/SV/EH3/SV2 ) D1102 ： Number of data read from file register K0 ~ K1,600 (for SA/SX/SC) Number of data read from file register K0 ~ K8,000 (for EH2/SV/EH3/SV2 ) D1103 ： Location for storing data read from file register Start No. of assigned data register D K2,000 ~ K4,999 (for SA/SX/SC) Start No. o",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "591.html"
+    },
+    {
+      "addresses": "D1104",
+      "kind": "D",
+      "group": "Pulse Output with Speed Acceleration/Deceleration",
+      "summary": "D1104 1. Special D and special M for acceleration/ deceleration of speed pulse output for ES/EX/SS/SA/SX/SC (not applicable to SC_V1.4 and versions above) : No. Function M1115 Activation switch M1116 “Accelerating” flag M1117 “Target frequency reached” flag M1118 “Decelerating” flag M1119 “Function completed” flag D1104 Start No. of control register (D) 2. Parameters for D1104 (frequency range: 25Hz ~ 10KHz) Index Function + 0 Start frequency (SF) + 1 Gap frequency (GF) + 2 Target frequency (TF) + 3 The lower 16 bits of the 32 bits for the total number of output pulses (TP) + 4 The higher 16 bits of the 32 bits for the total number of output pulses + 5 The lower 16 bits of the 32 bits for th",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "592.html"
+    },
+    {
+      "addresses": "D1133",
+      "kind": "D",
+      "group": "Special High-speed Pulse Output",
+      "summary": "D1133 1. Special D and special M for special high-speed pulse Y0 (50kHz)for SA/SX/SC (not applicable to SC_V1.4 and versions above): No. Function M1133 Output switch for special high-speed pulse Y0 (50kHz) (On = enabled) M1134 On = Continuous output switch for special high-speed pulse Y0 (50kHz) M1135 “Number of pulses reached” flag for special high-speed pulse Y0 (50kHz) D1133 Start No. of control register (D) for special high-speed pulse Y0 (50kHz) 2. Parameters for D1133: Index Function + 0 The lower 16 bits of the 32 bits for output frequency of special high-speed pulse Y0 + 1 The higher 16 bits of the 32 bits for output frequency of special high-speed pulse Y0 + 2 The lower 16 bits of t",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "593.html"
+    },
+    {
+      "addresses": "D1133~D1136",
+      "kind": "D",
+      "group": "Two-axis Synchronous Control",
+      "summary": "D1133~D1136 1. Special D and special M for 2-axis synchronous drawing oblique and arc for SC_V1.4 and versions above: Device No. Function M1133 Start flag for Y10 output for two-axis synchronous control M1135 Start flag for Y11 output for two-axis synchronous control D1133 Start No. of control register (D) for Y10 output for two-axis synchronous control D1134 Number of sections for Y10 output for two-axis synchronous control D1135 Start No. of control register (D) for Y11 output for two-axis synchronous control D1136 Number of sections for Y11 output for two-axis synchronous control 2. Parameters for D1133, D1135: Index Function + 0 Y10, Y11 2-axis synchronous control; output frequency of 1s",
+      "models": [],
+      "help_page": "561.html"
+    },
+    {
+      "addresses": "D1140, D1142, D1143, D1145",
+      "kind": "D",
+      "group": "Detecting Extension",
+      "summary": "D1143, D1145 D1140 ： D1140: Number of special right-side extension modules (AD, DA, XA, PT, TC…); Max. 8 D1142 ： Number of X input points on digital extension device D1143 ： Number of Y output points on digital extension device D1145 ： Number of special left-side extension modules (AD, DA, XA, PT, TC…); Max. 8 (available in SV/SA2/SX2/SE only)",
+      "models": [
+        "SV",
+        "SA2",
+        "SX2",
+        "SE"
+      ],
+      "help_page": "566.html"
+    },
+    {
+      "addresses": "D1144",
+      "kind": "D",
+      "group": "Calculating Accelerated/Decelerated Output in Advance",
+      "summary": "Application: Before the instruction DDRVI is used to drive the servo, the acceleration/deceleration operation is performed on the target position and the target frequency. After the instruction DDRVI is enabled, the operation can not be performed on the same target position and target frequency. The advantage is that the production can be enhanced. Device: If M1144 is On, the function is enable. If M1144 is Off, the function is disabled. D1144→Using the index valule of the data register For example, k0 represents D0, k100 represents D100. Usage: (Firmware version above 2.0) 1. Suppose the value in D1144 is k0. The value in (D0, D1) represents the number of targets, the value in (D2, D3) repr",
+      "models": [],
+      "help_page": "570.html"
+    },
+    {
+      "addresses": "D1150~D1153",
+      "kind": "D",
+      "group": "Fetching the Value in a Hardware Counter",
+      "summary": "D1150~D1153 1. The special M devices and the Special D devices which are related to the function of fetching the value in a hardware counter are listed below. Hardware counter Fetchinng signal Enabling the fetching of the value in the hardware counter Value which is fetched C243/C245/C246/C247/C248/C251/C252 X6 M1598 D1150/D1151 (32 bits) C244/C249/C250/C253/C254 X7 M1599 D1152/D1153 (32 bits) 2. The function needs to be used with an external interrupt (X6 (I600/I601) or X7 (I700/I701)). The value in a hardware counter is moved to a special D device when there is a transition in a fetching signal from low to high or form high to low. The setting of an external interrupt determines when the v",
+      "models": [
+        "ES2",
+        "EX2",
+        "SA2",
+        "SX2"
+      ],
+      "help_page": "639.html"
+    },
+    {
+      "addresses": "D1166, D1167, D1343, D1353",
+      "kind": "D",
+      "group": "High-speed Output Pulse Stop Mode",
+      "summary": "M1334, M1335, D1166, D1167, D1343, D1353 1. Special D and special M for high-speed pulse output stop mode: (SC_V1.4 and versions above are with an additional mode 3) No. Function M1334 Select stop mode for Y10 pulse M1335 Select stop mode for Y11 pulse M1310 Immediately stop Y10 pulse output M1311 Immediately stop Y11 pulse output D1166 X10 rising-edge/falling-edge counting mode switch D1167 X11 rising-edge/falling-edge counting mode switch D1343 Acceleration/deceleration time for Y10 pulse output D1353 Acceleration/deceleration time for Y11 pulse output 2. How do Y10 pulse output stop modes work? Mode 1 – Planned deceleration a. Applicable to: DDRVI and DDRVA instructions b. Criteria for ex",
+      "models": [],
+      "help_page": "562.html"
+    },
+    {
+      "addresses": "D1170",
+      "kind": "D",
+      "group": "Single Step Execution",
+      "summary": "D1170 1. Special D and special M for single step execution for EH2/SV/EH3/SV2: No. Function M1170 Start flag M1171 Action flag D1170 STEP No. of the currently executed instruction 2. The function: a. Execution timing: The flag is valid only when PLC is in RUN status. b. Action Steps: 1) When M1170 is enabled, PLC enters the single step execution mode. PLC stays at a specific instruction, stores the location of STEP in D1170 and executes the instruction once. 2) When M1171 is forced “On”, PLC executes the next instruction and stops. At the same time, PLC auto-force “Off” M1171 and stops at the next instruction. D1170 stores the present STEP value. 3) When Y output is in single step execution ",
+      "models": [
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "595.html"
+    },
+    {
+      "addresses": "D1172~D1177",
+      "kind": "D",
+      "group": "Two-phase Pulse Output",
+      "summary": "D1172~D1177 1. Special D and special M for two-phase pulse output for SA/SX/SC: Device Function Explanation M1172 Switch for two-phase pulse output (On = enabled) M1173 On = Continuous output switch M1174 “Number of pulses reached” flag D1172 Output frequency (12Hz ~ 20KHz) D1173 Output mode (K1 and K2) D1174 The lower 16 bits of the 32 bits for the target number of pulses D1175 The higher 16 bits of the 32 bits for the target number of pulses D1176 The lower 16 bits of the 32 bits for the present number of pulses D1177 The higher 16 bits of the 32 bits for the present number of pulses 2. The function: Output frequency = 1/1 pulse cycle period (i.e. 1/T; as the figure below) There are two ou",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "596.html"
+    },
+    {
+      "addresses": "D1178~D1179",
+      "kind": "D",
+      "group": "VR Volume",
+      "summary": "D1178, D1179 1. Special D and special M for built-in 2-point VR volume for EH2/SV/EH3//SV2 and SA/SC: No. Function M1178 Enable VR0 volume M1179 Enable VR1 volume D1178 VR0 value D1179 VR1 value 2. This fumction should be used when PLC is in RUN status. When M1178 = On, VR0 value will be converted into a value of 0 ~ 255 and stored in D1178. When M1179 = On, VR1 value will be converted into a value of 0 ~ 255 and stored in D1179.",
+      "models": [
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2",
+        "SC"
+      ],
+      "help_page": "597.html"
+    },
+    {
+      "addresses": "D1180, D1181, D1198, D1199",
+      "kind": "D",
+      "group": "Interruption Instruction for Reading the Number of Pulses",
+      "summary": "D1180, D1181, D1198, D1199 1. SA/SX/SC can use external interruption to store the present value in the middle-high-speed counter into D1180 ~ D1181, D1198 ~ D1199 2. The function: a. For SA/SX, X0 (pulse input point) has to work with X4 (external interruption point), C235/C251/C253 (high-speed counter) and I401 (interruption No.). D1180 and D1181 are the registers to store the 32-bit values. Condition: When the program enables I401 (X4 is the external interruption input), and C235, C251, and C253 are used, the function is enabled. b. For SA/SX, X1 (pulse input point) has to work with X5 (external interruption point), C236 and I501. D1198 and D1199 are the registers to store the 32-bit values",
+      "models": [
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "643.html"
+    },
+    {
+      "addresses": "D1200~D1219",
+      "kind": "D",
+      "group": "Latched Area",
+      "summary": "The latched area for EH2/SV/EH3/SV2 and SA/SX/SC is from the start address No. to the end address No.",
+      "models": [
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2",
+        "SA/SX",
+        "SC"
+      ],
+      "help_page": "581.html"
+    },
+    {
+      "addresses": "D1240~D1243",
+      "kind": "D",
+      "group": "Stores Value of High-speed Counter when Interrupt Occurs",
+      "summary": ". If external interrupts are applied on input points for Reset, the interrupt instructions have the priority in using the input points. In addition, PLC will move the current data in the counters to the associated data registers below then reset the counters. Special D D1241, D1240 D1243, D1242 Counter C243 C246 C248 C252 C244 C250 C254 Interrupt signal X1(I100/I101) X4(I400/I401) X3(I300/I301) X5(I500/I501) 2. Function: a) When X0 (counter input) and X1 (external Interrupt) correspondingly work together with C243, and I100/I101, PLC will move the count value to D1241 and D1240. b) When X0 (counter input) and X4 (external Interrupt) correspondingly work together with C246, C248, C252 and I40",
+      "models": [],
+      "help_page": "573.html"
+    },
+    {
+      "addresses": "D1312",
+      "kind": "D",
+      "group": "Output Specified Pulses or Seeking Z-phase Signal when Zero Point is Achieved",
+      "summary": "When zero point is achieved, PLC can output specified pulses or seek Z phase signal by this function. Input terminals X2, X3 are the Z-phase signal input point of CH1, CH2. When M1308= ON, D1312 is the setting register to specify the additional pulses within the range -30,000~30,000. Specified value exceeds the range will be changed as the max/min value automatically. When D1312 is set to 0, the additional pulses output function will be disabled. Functions of other input terminals: X4 → CH1 DOG signal input X6 → CH2 DOG signal input X5 → CH1 LSN signal input X7 → CH2 LSN signal input",
+      "models": [],
+      "help_page": "564.html"
+    },
+    {
+      "addresses": "D1313~D1319",
+      "kind": "D",
+      "group": "RTC",
+      "summary": "M1076, D1313~D1319 1. Special M and special D relevant to RTC No. Name Function M1016 Year (in A.D.) in RTC Off: display the last 2 digits of year in A.D. On: display the last 2 digits of year in A.D. plus 2,000 M1017 ±30 seconds correction From “Off” to “On”, the correction is enabled. 0 ~ 29 second: minute intact; second reset to 0 30~ 59 second: minute + 1; second reset to 0 M1076 RTC malfunction Set value exceeds the range; dead battery M1082 Flag change on RTC On: Modification on RTC D1313 Second 0 ~ 59 D1314 Minute 0 ~ 59 D1315 Hour 0 ~ 23 D1316 Day 1 ~ 31 D1317 Month 1 ~ 12 D1318 Week 1 ~ 7 D1319 Year 0 ~ 99 (last 2 digits of Year in A.D.) 2. If the set value in RTC is incorrect, the ",
+      "models": [
+        "SA/SX",
+        "EH2",
+        "SV2",
+        "SS2",
+        "SA2",
+        "SE",
+        "ES2",
+        "EX2",
+        "SX2"
+      ],
+      "help_page": "625.html"
+    },
+    {
+      "addresses": "D1320~D1327",
+      "kind": "D",
+      "group": "Right-side Special Extension Module ID",
+      "summary": ". The ID of right-side special extension module, if any, connected to EH2/EH3/SV2 are stored in D1320 ~ D 1327 in sequence. 2. Special extension module ID for EH: Module Name Module ID (hex) Module Name Module ID (hex) DVP04AD-H H’0400 DVP01PU-H H’0110 DVP04DA-H H’0401 DVP01HC-H H’0120 DVP 04PT -H H’0402 DVP02HC-H H’0220 DVP04TC-H H’0403 DVP01DT-H H’0130 DVP06XA-H H’0604 DVP02DT-H H’0230 3. Special extension module ID for EH2 (EH3 can be connected to the special extension module of EH2): Module Name Module ID (hex) Module Name Module ID (hex) DVP04AD-H2 H’6400 DVP01HC-H2 H’6120 DVP04DA-H2 H’6401 DVP02HC-H2 H’6220 DVP 04PT -H2 H’6402 DVPDT02-H2 H’0230 DVP04TC-H2 H’6403 DVPCP02-H2 H’0240 DVP06",
+      "models": [
+        "EH2",
+        "EH3",
+        "SV2",
+        "ES2",
+        "EX2"
+      ],
+      "help_page": "582.html"
+    },
+    {
+      "addresses": "D1355~D1370, D1399, D1415~D1465, D1480~D1991",
+      "kind": "D",
+      "group": "PLC LINK",
+      "summary": "M1360~M1439, D1355~D1370, D1399, D1415~D1465, D1480~D1991 1. Special D and special M for ID1 ~ ID8 of the 16 stations in PLC LINK (M1353 = Off) for SA/SX/SC/EH2/SV/EH3/SV2: MASTER PLC SLAVE ID 1 SLAVE ID 2 SLAVE ID 3 SLAVE ID 4 SLAVE ID 5 SLAVE ID 6 SLAVE ID 7 SLAVE ID 8 Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in M1353 = Off: Disable 32 stations in the Link and the function of reading/writing more than 16 data (RST M1353); the No. of special D for storing the 16 read/written data. D1480 │ D1495 D1496 │ D1511 D1512 │ D1527 D1528 │ D1543 D1544 │ D1559 D1560 │ D1575 D1576 │ D1591 D1592 │ D1607 D",
+      "models": [
+        "SA/SX",
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "665.html"
+    },
+    {
+      "addresses": "D1355~D1370, D1399, D1415~D1465, D1480~D1991",
+      "kind": "D",
+      "group": "PLC LINK",
+      "summary": "M1360~M1439, D1355~D1370, D1399, D1415~D1465, D1480~D1991 1. PLC LINK supports COM2 (RS-485) with communication of up to 16 slaves and access of up to 50 words. (DVP-SE V1.6 can connect to up to 32 slaves, and read/write up to 100 words.) 2. Special D and special M corresponding to Slave ID1~ Slave ID8: (M1353 = OFF, access available for only 16 words) MASTER PLC SLAVE ID 1 SLAVE ID 2 SLAVE ID 3 SLAVE ID 4 SLAVE ID 5 SLAVE ID 6 SLAVE ID 7 SLAVE ID 8 Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Read out Write in Special D registers for storing the read/written 16 data (Auto-assigned) D1480 │ D1495 D1496 │ D1511 D",
+      "models": [
+        "SE",
+        "SV",
+        "ES2",
+        "EX2",
+        "SS2",
+        "SX2",
+        "SA2"
+      ],
+      "help_page": "663.html"
+    },
+    {
+      "addresses": "D1386~D1393",
+      "kind": "D",
+      "group": "Left-side High-speed Special Extenstion Module ID",
+      "summary": ". The ID of left-side special extension module, if any, connected to SV/SV2/EH2-L are stored in D1386 ~ D 1393 in sequence. 2. Left-side special extension module ID for SV/SV2/EH2-L: Module Name Module ID (hex) Module Name Module ID (hex) DVP04AD-SL H’4400 DVP01HC-SL H’4120 DVP04DA-SL H’4401 DVP02HC-SL H’4220 DVP 04PT -SL H’4402 DVPDNET-SL H’4131 DVP04TC-SL H’4403 DVPEN01-SL H'4050 DVP06XA-SL H’6404 DVPMDM-SL H’4040 DVP01PU-SL H’4110 DVPCOPM-SL H’4133 3. When left side modules are connected on SA2/SX2/SE, the ID of each I/O module will be stored in D1386~D 1393 in connection order. ID of each special module: Name ID (HEX) Name ID (HEX) DVP04AD-SL H’4480 DVP01HC-SL H’4120 DVP04DA-SL H’4441 DV",
+      "models": [
+        "SV",
+        "SV2",
+        "EH2",
+        "SA2",
+        "SX2",
+        "SE"
+      ],
+      "help_page": "563.html"
+    },
+    {
+      "addresses": "D9800~D9879",
+      "kind": "D",
+      "group": "Mapping Function of SA2/SX2/SE for Left-side High-speed Special Modules",
+      "summary": "D9879 1. Applicable models: SA2/SX2/SE 2. The default value of M 1182 in SA2 version 2.42/SX2 version 2.20 and below is Off. When M1182 is Off, the mapping function is enabled. 3. The default value of M 1182 in SA2 version 2.60/SX2 version 2.40 and above/SE is On. When M1182 is On, the mapping function is disabled.",
+      "models": [
+        "SA2",
+        "SX2",
+        "SE"
+      ],
+      "help_page": "622.html"
+    },
+    {
+      "addresses": "D9800~D9879, D9900~D9979",
+      "kind": "D",
+      "group": "Auto-mapping Function",
+      "summary": "D9800~D9879, D9900~D9979 1. Applicable models: DVP-ES, DVP-EX, DVP-SS, DVP-SA, DVP-SX, DVP-SC, DVP-EH2, DVP-SV, DVP-EH3, and DVP-SV2 2. The default value of M1182 is ON. When M1182 is OFF, the auto-mapping function is enabled. The analog-to-digital values/digital-to-analog values correspond to D9800~D9879. If the first lef-side module connected to EH3-L/SV2 is a communication module, the analog-to-digital values/digital-to-analog values correspond to D9810~. For example, if the modules connected to SV2 from left to right are 04DA-SL, EN01-SL, and 04AD-SL, and M1182 is OFF, D9820~D9823 will be assigned to CH1~CH 4 in the third left-side module 04DA-SL. 04DA-SL EN01-SL 04AD-SL SV2 e e e Third ",
+      "models": [
+        "SC",
+        "EH2",
+        "SV",
+        "EH3",
+        "SV2"
+      ],
+      "help_page": "572.html"
+    },
+    {
+      "addresses": "D9900~D9979",
+      "kind": "D",
+      "group": "Mapping Function for Right-side High-speed Special Modules",
+      "summary": "D9979 1. Applicable models: ES2/EX2/SS2/SA2/SX2/SE 2. The default value of M 1183 in ES2/ EX2 is Off. When M1183 is Off, the mapping function is enabled. 3. The default value of M 1183 in SA2/SX2/SS2/ SE is On. When M1183 is On, the mapping function is disabled.",
+      "models": [
+        "ES2",
+        "EX2",
+        "SS2",
+        "SA2",
+        "SX2",
+        "SE"
+      ],
+      "help_page": "623.html"
+    }
+  ]
+}

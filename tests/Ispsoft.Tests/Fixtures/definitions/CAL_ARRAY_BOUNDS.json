@@ -1,0 +1,93 @@
+{
+  "name": "CAL_ARRAY_BOUNDS",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOUND_ARR",
+      "type": "ARRAY [8] OF WORD",
+      "scope": "VAR_IN_OUT",
+      "initial": ""
+    },
+    {
+      "name": "SUM_OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "1"
+          ],
+          "outputs": [
+            "BOUND_ARR[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "1"
+          ],
+          "outputs": [
+            "BOUND_ARR[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ADD",
+          "api": 60,
+          "inputs": [
+            "BOUND_ARR[0]",
+            "BOUND_ARR[7]"
+          ],
+          "outputs": [
+            "SUM_OUT"
+          ]
+        }
+      ]
+    }
+  ]
+}

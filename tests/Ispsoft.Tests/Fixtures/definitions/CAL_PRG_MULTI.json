@@ -1,0 +1,354 @@
+{
+  "name": "MainProgram",
+  "kind": "prg",
+  "variables": [
+    {
+      "name": "RHCBT",
+      "type": "ResetHCounterByTimer",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "HSPDCBlock",
+      "type": "HighSpeedCounterBlock",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "LSPDBlock",
+      "type": "LineSpeedBlock",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "HmiTrgBlock",
+      "type": "HmiTriggerBlock",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "LWSPDBlock",
+      "type": "LowSpeedConterBlock",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "RLCBT",
+      "type": "ResetLCounterByTimer",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "LWPPDCntByTimer",
+      "type": "LowSpeedCounterByFilter",
+      "scope": "VAR",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "ldp",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CNT",
+          "api": 258,
+          "inputs": [
+            "C0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Filter Of Counters",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "nc",
+          "device": "M514"
+        },
+        {
+          "kind": "cmp",
+          "operator": ">",
+          "a": "D418",
+          "b": "0"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "M28"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "outbranch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "out",
+                  "device": "M1028"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "out",
+                  "device": "M0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M0"
+        }
+      ],
+      "out": [
+        {
+          "kind": "outbranch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "out",
+                  "device": "Y3"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "out",
+                  "device": "M1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "no",
+          "device": "M514"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "HighSpeedCounterBlock",
+          "instance": "HSPDCBlock"
+        }
+      ],
+      "out": []
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "no",
+          "device": "M514"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "ResetHCounterByTimer",
+          "instance": "RHCBT"
+        }
+      ],
+      "out": []
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "nc",
+          "device": "M514"
+        },
+        {
+          "kind": "nc",
+          "device": "M28"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "LowSpeedConterBlock",
+          "instance": "LWSPDBlock"
+        }
+      ],
+      "out": []
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "nc",
+          "device": "M514"
+        },
+        {
+          "kind": "no",
+          "device": "M28"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "LowSpeedCounterByFilter",
+          "instance": "LWPPDCntByTimer"
+        }
+      ],
+      "out": []
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "nc",
+          "device": "M514"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "ResetLCounterByTimer",
+          "instance": "RLCBT"
+        }
+      ],
+      "out": []
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "LineSpeedBlock",
+          "instance": "LSPDBlock"
+        }
+      ],
+      "out": []
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "no",
+          "device": "M1"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "HmiTriggerBlock",
+          "instance": "HmiTrgBlock"
+        }
+      ],
+      "out": []
+    },
+    {
+      "title": "",
+      "root": [],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "EI",
+          "api": 4
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "ldp",
+          "device": "M15"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+artifacts/
+publish/
+*.binlog
+
+# Toolkit build output (generated locally; the snapshot itself is tracked).
+content/toolkit/build/
+
+# Machine-local reference paths (see docs/11-reference-source.md). Never commit.
+reference.local.json
+*.local.json
+
+# Signing material and credentials — never commit private keys or certificates.
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.cer
+*.crt
+.env
+.env.*
+
+# Internal development notes and porting artifacts (not part of the project).
+internal/

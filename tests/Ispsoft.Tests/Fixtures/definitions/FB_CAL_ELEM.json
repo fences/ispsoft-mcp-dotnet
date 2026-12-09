@@ -1,0 +1,162 @@
+{
+  "name": "FB_CAL_ELEM",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "Enable",
+      "type": "BOOL",
+      "scope": "VAR_INPUT",
+      "comment": "Master enable for all networks",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Bo_Edge_Up",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "comment": "LDP edge output",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Bo_Edge_Down",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "comment": "LDF edge output",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Bo_Pulse_Rise",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "comment": "PLS pulse output",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Bo_Pulse_Fall",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "comment": "PLF pulse output",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Bo_Toggle",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "comment": "ALT toggle output",
+      "initial": "FALSE"
+    },
+    {
+      "name": "Bo_Inv_Out",
+      "type": "BOOL",
+      "scope": "VAR_OUTPUT",
+      "comment": "INV result output",
+      "initial": "FALSE"
+    }
+  ],
+  "networks": [
+    {
+      "title": "LDP",
+      "root": [
+        {
+          "kind": "ldp",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Bo_Edge_Up"
+        }
+      ]
+    },
+    {
+      "title": "LDF",
+      "root": [
+        {
+          "kind": "ldf",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Bo_Edge_Down"
+        }
+      ]
+    },
+    {
+      "title": "PLS",
+      "root": [
+        {
+          "kind": "no",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PLS",
+          "api": 250,
+          "outputs": [
+            "Bo_Pulse_Rise"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PLF",
+      "root": [
+        {
+          "kind": "no",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PLF",
+          "api": 261,
+          "outputs": [
+            "Bo_Pulse_Fall"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ALT",
+      "root": [
+        {
+          "kind": "no",
+          "device": "Enable"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ALT",
+          "api": 190,
+          "outputs": [
+            "Bo_Toggle"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "INV",
+      "root": [
+        {
+          "kind": "no",
+          "device": "Enable"
+        },
+        {
+          "kind": "inv"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Bo_Inv_Out"
+        }
+      ]
+    }
+  ]
+}

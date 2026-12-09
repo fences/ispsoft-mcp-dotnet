@@ -1,0 +1,48 @@
+# 07 — Testing
+
+The test suite is xUnit on `net48` and covers the core library, the stdio host,
+the plan lifecycle and the catalog gate.
+
+## Running
+
+```bat
+dotnet build -c Release
+dotnet test -c Release
+```
+
+The suite uses the bundled toolkit snapshot in `content/toolkit/`, which holds
+`catalog/ispsoft-3.22.json`, `calibration/`, `docs/` and `tools/`. The test host
+also checks the build output and accepts `ISPSOFT_TOOLKIT_ROOT` as an override.
+
+## What is covered
+
+| Area | Tests |
+|---|---|
+| Transport | Real stdio `initialize` + `ping` handshake against the built exe; BOM-free stdout |
+| Configuration | Environment/config precedence, path confinement, CLI output |
+| Decoding | ZipCrypto and raw-DEFLATE packages, CP1252 text, negative cases |
+| Encoding | Byte-identical `.src.txt` for the calibration set; package round-trip |
+| Definitions | Strict JSON parsing, schema/semantic validation, reserved names, device preflight |
+| Gate | Catalog/rules verdicts and stable issue codes, including negative fixtures |
+| Plans | `prepare_plan` → `build_plan` → `deliver_plan`, hashes, expiry, approvals, overwrite rules |
+| `.isp` reader | Project properties and POU inventory |
+| Safety | Shipped source does not spawn processes or use the network |
+
+## Fixtures
+
+- `tests/Ispsoft.Tests/Fixtures/definitions/` — JSON POU definitions checked in
+  with the repository.
+- `tests/Ispsoft.Tests/Fixtures/gate-expectations.json` — expected gate verdicts and
+  codes for the regression sources.
+- `tests/Ispsoft.Tests/Fixtures/negative/` — `.src.txt` inputs that must be
+  rejected.
+- Calibration `.src.txt`, `.FBU` and `.MPU` files are read from
+  `content/toolkit/calibration/` and are checked in with the repository. They
+  are golden outputs.
+
+When you change encoder, packer or gate behaviour, update the affected fixtures
+and add a regression test in the same change.
+
+`CAL_TMRCNT` is special: its nine instruction chains are built in memory by
+`RegressionRunner`, so there is no `CAL_TMRCNT.json` fixture. Only the decoded
+`.src.txt` export is read from `content/toolkit/calibration/`.

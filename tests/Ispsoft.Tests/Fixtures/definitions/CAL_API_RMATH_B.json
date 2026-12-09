@@ -1,0 +1,255 @@
+{
+  "name": "CAL_API_RMATH_B",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_A",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_B",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_DADDR",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DADDRP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DSUBR",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DSUBRP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DMULR",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DMULRP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DDIVR",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "R_DDIVRP",
+      "type": "REAL",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "DADDR 344",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DADDR",
+          "api": 344,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DADDR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DADDRP 345",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DADDRP",
+          "api": 345,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DADDRP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSUBR 346",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSUBR",
+          "api": 346,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DSUBR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSUBRP 347",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSUBRP",
+          "api": 347,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DSUBRP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DMULR 348",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMULR",
+          "api": 348,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DMULR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DMULRP 349",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMULRP",
+          "api": 349,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DMULRP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDIVR 350",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDIVR",
+          "api": 350,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DDIVR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDIVRP 351",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDIVRP",
+          "api": 351,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "R_DDIVRP"
+          ]
+        }
+      ]
+    }
+  ]
+}

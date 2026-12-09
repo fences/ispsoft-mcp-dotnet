@@ -1,0 +1,183 @@
+{
+  "name": "CAL_API_BIT_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "BOUT 251",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BOUT",
+          "api": 251,
+          "inputs": [
+            "D0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BSET 253",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BSET",
+          "api": 253,
+          "inputs": [
+            "D0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BRST 255",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BRST",
+          "api": 255,
+          "inputs": [
+            "D0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DBOUT 252",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBOUT",
+          "api": 252,
+          "inputs": [
+            "D10",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DBSET 254",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBSET",
+          "api": 254,
+          "inputs": [
+            "D10",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DBRST 256",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBRST",
+          "api": 256,
+          "inputs": [
+            "D10",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DELAY 362",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DELAY",
+          "api": 362,
+          "inputs": [
+            "100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DELAYP 363",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DELAYP",
+          "api": 363,
+          "inputs": [
+            "100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TWR 440",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TWR",
+          "api": 440,
+          "inputs": [
+            "D100"
+          ]
+        }
+      ]
+    }
+  ]
+}

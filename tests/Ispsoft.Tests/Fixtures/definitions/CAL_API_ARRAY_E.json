@@ -1,0 +1,100 @@
+{
+  "name": "CAL_API_ARRAY_E",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "TKY 200",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TKY",
+          "api": 200,
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "D700",
+            "M10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DTKY 201",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DTKY",
+          "api": 201,
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "D710",
+            "M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HKY 202",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "HKY",
+          "api": 202,
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "Y10",
+            "D720",
+            "M30"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DHKY 203",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DHKY",
+          "api": 203,
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "Y14",
+            "D722",
+            "M40"
+          ]
+        }
+      ]
+    }
+  ]
+}

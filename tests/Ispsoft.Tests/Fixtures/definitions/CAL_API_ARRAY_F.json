@@ -1,0 +1,52 @@
+{
+  "name": "CAL_API_ARRAY_F",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "HOUR 442",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "HOUR",
+          "api": 442,
+          "inputs": [
+            "1"
+          ],
+          "outputs": [
+            "D730",
+            "M50"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DHOUR 443",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DHOUR",
+          "api": 443,
+          "inputs": [
+            "1"
+          ],
+          "outputs": [
+            "D740",
+            "M51"
+          ]
+        }
+      ]
+    }
+  ]
+}

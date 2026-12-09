@@ -1,0 +1,315 @@
+{
+  "name": "CAL_API_SCALAR_B",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_IN",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_B",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_GRY",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_GRYP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DGRY",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DGRYP",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_GBIN",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_GBINP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DGBIN",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "D_DGBINP",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_DRAND",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "W_DRANDP",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "GRY 384",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "GRY",
+          "api": 384,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "W_GRY"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GRYP 385",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "GRYP",
+          "api": 385,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "W_GRYP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DGRY 386",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DGRY",
+          "api": 386,
+          "inputs": [
+            "D_IN"
+          ],
+          "outputs": [
+            "D_DGRY"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DGRYP 387",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DGRYP",
+          "api": 387,
+          "inputs": [
+            "D_IN"
+          ],
+          "outputs": [
+            "D_DGRYP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GBIN 388",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "GBIN",
+          "api": 388,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "W_GBIN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GBINP 389",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "GBINP",
+          "api": 389,
+          "inputs": [
+            "W_IN"
+          ],
+          "outputs": [
+            "W_GBINP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DGBIN 390",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DGBIN",
+          "api": 390,
+          "inputs": [
+            "D_IN"
+          ],
+          "outputs": [
+            "D_DGBIN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DGBINP 391",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DGBINP",
+          "api": 391,
+          "inputs": [
+            "D_IN"
+          ],
+          "outputs": [
+            "D_DGBINP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRAND 403",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRAND",
+          "api": 403,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_DRAND"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRANDP 404",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRANDP",
+          "api": 404,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_DRANDP"
+          ]
+        }
+      ]
+    }
+  ]
+}

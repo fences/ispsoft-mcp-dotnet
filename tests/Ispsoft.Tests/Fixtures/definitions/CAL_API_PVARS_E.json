@@ -1,0 +1,286 @@
+{
+  "name": "CAL_API_PVARS_E",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "SourceBit",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "ShiftArray",
+      "type": "ARRAY [16] OF BOOL",
+      "scope": "VAR_IN_OUT",
+      "initial": "FALSE"
+    },
+    {
+      "name": "WSource",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "WShiftArray",
+      "type": "ARRAY [16] OF WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "SourceData",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "StackArray",
+      "type": "ARRAY [512] OF WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "ReadData",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "ZRST_ARR",
+      "type": "ARRAY [8] OF DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "mean_in",
+      "type": "ARRAY [256] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "mean_out",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "dmean_in",
+      "type": "ARRAY [128] OF DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "dmean_out",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "SFTRP 117",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFTRP",
+          "api": 117,
+          "inputs": [
+            "SourceBit",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "ShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SFTLP 119",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFTLP",
+          "api": 119,
+          "inputs": [
+            "SourceBit",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "ShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WSFRP 121",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WSFRP",
+          "api": 121,
+          "inputs": [
+            "WSource",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "WShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WSFLP 123",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WSFLP",
+          "api": 123,
+          "inputs": [
+            "WSource",
+            "16",
+            "4"
+          ],
+          "outputs": [
+            "WShiftArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SFWRP 125",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFWRP",
+          "api": 125,
+          "inputs": [
+            "SourceData",
+            "100"
+          ],
+          "outputs": [
+            "StackArray"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SFRDP 127",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SFRDP",
+          "api": 127,
+          "inputs": [
+            "StackArray",
+            "102"
+          ],
+          "outputs": [
+            "ReadData"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ZRSTP 131",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZRSTP",
+          "api": 131,
+          "inputs": [
+            "ZRST_ARR[0]",
+            "ZRST_ARR[7]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MEANP 145",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MEANP",
+          "api": 145,
+          "inputs": [
+            "mean_in",
+            "10"
+          ],
+          "outputs": [
+            "mean_out"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DMEANP 147",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMEANP",
+          "api": 147,
+          "inputs": [
+            "dmean_in",
+            "10"
+          ],
+          "outputs": [
+            "dmean_out"
+          ]
+        }
+      ]
+    }
+  ]
+}

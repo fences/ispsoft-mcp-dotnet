@@ -1,0 +1,190 @@
+{
+  "name": "CAL_API_ES2C_B",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "INITC 487",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "INITC",
+          "api": 487,
+          "inputs": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ASDON 488",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ASDON",
+          "api": 488,
+          "inputs": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CASD 489",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CASD",
+          "api": 489,
+          "inputs": [
+            "1",
+            "100",
+            "100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDRVIC 491",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDRVIC",
+          "api": 491,
+          "inputs": [
+            "1",
+            "1000",
+            "1000"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDRVAC 493",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDRVAC",
+          "api": 493,
+          "inputs": [
+            "1",
+            "1000",
+            "1000"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PLSVC 494",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PLSVC",
+          "api": 494,
+          "inputs": [
+            "1",
+            "1000"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPLSVC 495",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPLSVC",
+          "api": 495,
+          "inputs": [
+            "1",
+            "1000"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ZRNC 496",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZRNC",
+          "api": 496,
+          "inputs": [
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DZRNC 551",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DZRNC",
+          "api": 551,
+          "inputs": [
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    }
+  ]
+}

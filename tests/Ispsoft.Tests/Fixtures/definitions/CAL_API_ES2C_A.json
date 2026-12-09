@@ -1,0 +1,152 @@
+{
+  "name": "CAL_API_ES2C_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "CANRS 497",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CANRS",
+          "api": 497,
+          "inputs": [
+            "0",
+            "D0",
+            "D10"
+          ],
+          "outputs": [
+            "D100",
+            "M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "COPWL 552",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "COPWL",
+          "api": 552,
+          "inputs": [
+            "0",
+            "D0",
+            "2"
+          ],
+          "outputs": [
+            "M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCOPWL 553",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCOPWL",
+          "api": 553,
+          "inputs": [
+            "0",
+            "D0",
+            "1"
+          ],
+          "outputs": [
+            "M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RSTD 554",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RSTD",
+          "api": 554,
+          "inputs": [
+            "1",
+            "0"
+          ],
+          "outputs": [
+            "M0",
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "EMER 555",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "EMER",
+          "api": 555,
+          "inputs": [
+            "1",
+            "D100",
+            "D110"
+          ],
+          "outputs": [
+            "M0",
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ZRNM 556",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZRNM",
+          "api": 556,
+          "inputs": [
+            "1",
+            "0"
+          ],
+          "outputs": [
+            "M0",
+            "M1"
+          ]
+        }
+      ]
+    }
+  ]
+}

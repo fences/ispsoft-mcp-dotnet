@@ -1,0 +1,29 @@
+{
+  "name": "CAL_API_INTERLEAVED_B",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "SEGL 207",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SEGL",
+          "api": 207,
+          "inputs": [
+            "D0",
+            "1"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    }
+  ]
+}

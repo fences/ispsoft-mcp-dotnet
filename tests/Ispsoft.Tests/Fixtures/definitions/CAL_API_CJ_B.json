@@ -1,0 +1,42 @@
+{
+  "name": "CAL_API_CJ_B",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "CJP P1",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CJP",
+          "api": 1,
+          "inputs": [
+            "P1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P1 label",
+      "label": "P1",
+      "modified": true,
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "M1"
+        }
+      ]
+    }
+  ]
+}

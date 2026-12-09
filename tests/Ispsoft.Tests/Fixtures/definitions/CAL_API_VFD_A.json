@@ -1,0 +1,109 @@
+{
+  "name": "CAL_API_VFD_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "FWD 272",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FWD",
+          "api": 272,
+          "inputs": [
+            "1",
+            "100",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "REV 273",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "REV",
+          "api": 273,
+          "inputs": [
+            "1",
+            "100",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "STOP 274",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "STOP",
+          "api": 274,
+          "inputs": [
+            "1",
+            "100",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RDST 275",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RDST",
+          "api": 275,
+          "inputs": [
+            "1",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RSTEF 276",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RSTEF",
+          "api": 276,
+          "inputs": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    }
+  ]
+}

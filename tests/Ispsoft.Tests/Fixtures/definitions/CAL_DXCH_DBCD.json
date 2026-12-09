@@ -1,0 +1,102 @@
+{
+  "name": "CAL_DXCH_DBCD",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "INPUT1",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "INPUT2",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DBCD_OUT",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "DBIN_PUT",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "DXCH",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DXCH",
+          "api": 46,
+          "inputs": [
+            "INPUT1",
+            "INPUT2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DBCD",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBCD",
+          "api": 50,
+          "inputs": [
+            "INPUT1"
+          ],
+          "outputs": [
+            "DBCD_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBIN",
+          "api": 54,
+          "inputs": [
+            "INPUT1"
+          ],
+          "outputs": [
+            "DBIN_PUT"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "name": "CAL_API_ARRAY_C",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "TWRP 441",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TWRP",
+          "api": 441,
+          "inputs": [
+            "D100"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TTMR 188",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TTMR",
+          "api": 188,
+          "inputs": [
+            "D200",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PR 210",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PR",
+          "api": 210,
+          "inputs": [
+            "D300"
+          ],
+          "outputs": [
+            "Y10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SPD 168",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SPD",
+          "api": 168,
+          "inputs": [
+            "X0",
+            "1000"
+          ],
+          "outputs": [
+            "D400"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GPWM 364",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "GPWM",
+          "api": 364,
+          "inputs": [
+            "D500",
+            "D502"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    }
+  ]
+}

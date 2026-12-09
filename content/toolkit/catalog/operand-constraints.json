@@ -1,0 +1,281 @@
+{
+  "source": "ISP_Instruction_ENG.chm + DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual (2018)",
+  "source_version": "3.20",
+  "note": "Per-operand numeric subranges for direct devices and constant values that the .api table does not capture. Device constraints apply to direct Program operands; constant constraints apply to numeric literals in Program (and future FB-safe instructions). Symbolic variables are not constrained by these entries.",
+  "constraints": {
+    "DCLLM": [
+      {
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          2
+        ],
+        "source": "ES2 manual 3-472; ISP_Instruction_ENG.chm#481.html",
+        "note": "DCLLM pulse output D supports only Y0 and Y2."
+      },
+      {
+        "role": "S1",
+        "device": "X",
+        "allowed": [
+          4,
+          6
+        ],
+        "source": "ES2 manual 3-472",
+        "note": "When S1 is an external input, X4 maps to Y0 and X6 maps to Y2 (interrupt pointers I40x/I60x)."
+      }
+    ],
+    "DICF": [
+      {
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          2
+        ],
+        "source": "ES2 manual 3-483; ISP_Instruction_ENG.chm#487.html",
+        "note": "DICF pulse output D supports only Y0 and Y2."
+      }
+    ],
+    "DICFP": [
+      {
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          2
+        ],
+        "source": "ES2 manual 3-483; ISP_Instruction_ENG.chm#487.html",
+        "note": "DICFP pulse output D supports only Y0 and Y2."
+      }
+    ],
+    "DPLSV": [
+      {
+        "role": "D1",
+        "device": "Y",
+        "allowed": [
+          0,
+          2
+        ],
+        "source": "ES2 manual 3-405",
+        "note": "DPLSV pulse output D1 supports only Y0 and Y2."
+      },
+      {
+        "role": "D2",
+        "device": "Y",
+        "allowed": [
+          1,
+          3
+        ],
+        "source": "ES2 manual 3-405",
+        "note": "DPLSV direction output D2 supports only Y1 and Y3."
+      }
+    ],
+    "DVSPO": [
+      {
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          2
+        ],
+        "source": "ES2 manual 3-479; ISP_Instruction_ENG.chm#480.html",
+        "note": "DVSPO pulse output D supports only Y0 and Y2."
+      }
+    ],
+    "IST": [
+      {
+        "role": "D1",
+        "device": "S",
+        "min": 20,
+        "max": 911,
+        "source": "ES2 programming manual 3-159 (API 60); ISP_Instruction_ENG.chm#476.html",
+        "note": "IST auto-mode step points are S20~S911 and D1 must be smaller than D2; S0~S9 are initial-state points and S10~S19 are reserved for zero-return."
+      },
+      {
+        "role": "D2",
+        "device": "S",
+        "min": 20,
+        "max": 911,
+        "source": "ES2 programming manual 3-159 (API 60); ISP_Instruction_ENG.chm#476.html",
+        "note": "IST auto-mode step points are S20~S911 and D1 must be smaller than D2; S0~S9 are initial-state points and S10~S19 are reserved for zero-return."
+      }
+    ],
+    "MEMW": [
+      {
+        "role": "S",
+        "device": "D",
+        "min": 2000,
+        "max": 9999,
+        "source": "206.html",
+        "note": "MEMW source must be in the file-register area D2000~D9999."
+      }
+    ],
+    "MEMWP": [
+      {
+        "role": "S",
+        "device": "D",
+        "min": 2000,
+        "max": 9999,
+        "source": "206.html",
+        "note": "MEMWP source must be in the file-register area D2000~D9999."
+      }
+    ],
+    "MEMR": [
+      {
+        "role": "D",
+        "device": "D",
+        "min": 2000,
+        "max": 9999,
+        "source": "205.html",
+        "note": "MEMR destination must be in the file-register area D2000~D9999 (D10 was rejected by ISPSoft on DVP-ES2, 2026-12-08)."
+      }
+    ],
+    "MEMRP": [
+      {
+        "role": "D",
+        "device": "D",
+        "min": 2000,
+        "max": 9999,
+        "source": "205.html",
+        "note": "MEMRP destination must be in the file-register area D2000~D9999."
+      }
+    ],
+    "BOUT": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "min": 0,
+        "max": 15,
+        "source": "ISP_Instruction_ENG.chm#494.html; ES2 manual 3-296",
+        "note": "BOUT bit index n is K0~K15 for the 16-bit instruction."
+      }
+    ],
+    "BSET": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "min": 0,
+        "max": 15,
+        "source": "ISP_Instruction_ENG.chm#495.html; ES2 manual 3-296",
+        "note": "BSET bit index n is K0~K15 for the 16-bit instruction."
+      }
+    ],
+    "BRST": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "min": 0,
+        "max": 15,
+        "source": "ISP_Instruction_ENG.chm#496.html; ES2 manual 3-296",
+        "note": "BRST bit index n is K0~K15 for the 16-bit instruction."
+      }
+    ],
+    "DBOUT": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "min": 0,
+        "max": 31,
+        "source": "ISP_Instruction_ENG.chm#494.html; ES2 manual 3-296",
+        "note": "DBOUT bit index n is K0~K31 for the 32-bit instruction."
+      }
+    ],
+    "DBSET": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "min": 0,
+        "max": 31,
+        "source": "ISP_Instruction_ENG.chm#495.html; ES2 manual 3-296",
+        "note": "DBSET bit index n is K0~K31 for the 32-bit instruction."
+      }
+    ],
+    "DBRST": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "min": 0,
+        "max": 31,
+        "source": "ISP_Instruction_ENG.chm#496.html; ES2 manual 3-296",
+        "note": "DBRST bit index n is K0~K31 for the 32-bit instruction."
+      }
+    ],
+    "DELAY": [
+      {
+        "role": "S",
+        "kind": "constant",
+        "min": 1,
+        "max": 1000,
+        "source": "ISP_Instruction_ENG.chm#201.html; ES2 manual 3-350 (K1~K1000, 0.1 ms)",
+        "note": "DELAY delay time S is K1~K1000; the time unit is 0.1 ms (or 5 us when M1148 is ON)."
+      }
+    ],
+    "DELAYP": [
+      {
+        "role": "S",
+        "kind": "constant",
+        "min": 1,
+        "max": 1000,
+        "source": "ISP_Instruction_ENG.chm#201.html; ES2 manual 3-350 (K1~K1000, 0.1 ms)",
+        "note": "DELAYP P-variant; same K1~K1000 delay time as DELAY."
+      }
+    ],
+    "FWD": [
+      {
+        "role": "S1",
+        "kind": "constant",
+        "min": 0,
+        "max": 255,
+        "source": "ES2 manual 3-295~3-297 (M1177 OFF: K0~K31; ON: K0~K255)",
+        "note": "Union range for S1. S2 is the VFD operation frequency (VFD-model dependent) and n is mode-dependent; both are documented but not constrained."
+      }
+    ],
+    "REV": [
+      {
+        "role": "S1",
+        "kind": "constant",
+        "min": 0,
+        "max": 255,
+        "source": "ES2 manual 3-295~3-297 (M1177 OFF: K0~K31; ON: K0~K255)",
+        "note": "Union range for S1. S2 is the VFD operation frequency (VFD-model dependent) and n is mode-dependent; both are documented but not constrained."
+      }
+    ],
+    "STOP": [
+      {
+        "role": "S1",
+        "kind": "constant",
+        "min": 0,
+        "max": 255,
+        "source": "ES2 manual 3-295~3-297 (M1177 OFF: K0~K31; ON: K0~K255)",
+        "note": "Union range for S1. S2 is the VFD operation frequency (VFD-model dependent) and n is mode-dependent; both are documented but not constrained."
+      }
+    ],
+    "RDST": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "ISP_Instruction_ENG.chm#393.html; ES2 manual 3-301 (K0~K3)",
+        "note": "n selects the VFD status: 0 frequency, 1 output frequency, 2 output current, 3 operation command."
+      }
+    ],
+    "RSTEF": [
+      {
+        "role": "n",
+        "kind": "constant",
+        "allowed": [
+          1,
+          2
+        ],
+        "source": "ISP_Instruction_ENG.chm#394.html; ES2 manual 3-305 (K1~K2)",
+        "note": "n=1 resets the VFD at the assigned address; n=2 resets all connected VFDs."
+      }
+    ]
+  }
+}

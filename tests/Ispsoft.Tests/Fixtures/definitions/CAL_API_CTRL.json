@@ -1,0 +1,96 @@
+{
+  "name": "CAL_API_CTRL",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "DI 5",
+      "root": [],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DI",
+          "api": 5
+        }
+      ]
+    },
+    {
+      "title": "WDT 6",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WDT",
+          "api": 6
+        }
+      ]
+    },
+    {
+      "title": "WDTP 7",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WDTP",
+          "api": 7
+        }
+      ]
+    },
+    {
+      "title": "FOR 8",
+      "root": [],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FOR",
+          "api": 8,
+          "inputs": [
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LOOP BODY",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "0"
+          ],
+          "outputs": [
+            "D0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "NEXT 9",
+      "root": [],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "NEXT",
+          "api": 9
+        }
+      ]
+    }
+  ]
+}

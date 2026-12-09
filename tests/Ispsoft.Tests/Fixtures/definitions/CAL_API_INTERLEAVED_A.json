@@ -1,0 +1,29 @@
+{
+  "name": "CAL_API_INTERLEAVED_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "MINV 458",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MINV",
+          "api": 458,
+          "inputs": [
+            "K4M0",
+            "16"
+          ],
+          "outputs": [
+            "K4Y0"
+          ]
+        }
+      ]
+    }
+  ]
+}

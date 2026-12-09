@@ -1,0 +1,28 @@
+{
+  "name": "CAL_API_ASC_C",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "ASC 209",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ASC",
+          "api": 209,
+          "inputs": [
+            "\"ABCDEFGH\""
+          ],
+          "outputs": [
+            "D100"
+          ]
+        }
+      ]
+    }
+  ]
+}

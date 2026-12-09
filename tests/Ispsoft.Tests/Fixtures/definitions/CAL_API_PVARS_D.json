@@ -1,0 +1,345 @@
+{
+  "name": "CAL_API_PVARS_D",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_A",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_D",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_D",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_ABS",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_ABS",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_SWP",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_SWP",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_ENC",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "B_D",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "B_DECO",
+      "type": "ARRAY [16] OF BOOL",
+      "scope": "VAR_IN_OUT",
+      "initial": "FALSE"
+    }
+  ],
+  "networks": [
+    {
+      "title": "SUMP 137",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SUMP",
+          "api": 137,
+          "inputs": [
+            "W_A"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSUMP 139",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSUMP",
+          "api": 139,
+          "inputs": [
+            "D_A"
+          ],
+          "outputs": [
+            "D_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BONP 141",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BONP",
+          "api": 141,
+          "inputs": [
+            "W_A",
+            "0"
+          ],
+          "outputs": [
+            "B_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DBONP 143",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBONP",
+          "api": 143,
+          "inputs": [
+            "D_A",
+            "0"
+          ],
+          "outputs": [
+            "B_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SQRP 152",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SQRP",
+          "api": 152,
+          "inputs": [
+            "W_A"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSQRP 154",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSQRP",
+          "api": 154,
+          "inputs": [
+            "D_A"
+          ],
+          "outputs": [
+            "D_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ALTP 191",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ALTP",
+          "api": 191,
+          "outputs": [
+            "B_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABSP 244",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ABSP",
+          "api": 244,
+          "inputs": [
+            "W_ABS"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DABSP 246",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DABSP",
+          "api": 246,
+          "inputs": [
+            "D_ABS"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SWAPP 367",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SWAPP",
+          "api": 367,
+          "inputs": [
+            "W_SWP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSWAPP 369",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSWAPP",
+          "api": 369,
+          "inputs": [
+            "D_SWP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DECOP 133",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DECOP",
+          "api": 133,
+          "inputs": [
+            "W_A",
+            "4"
+          ],
+          "outputs": [
+            "B_DECO"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ENCOP 135",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ENCOP",
+          "api": 135,
+          "inputs": [
+            "W_A",
+            "4"
+          ],
+          "outputs": [
+            "W_ENC"
+          ]
+        }
+      ]
+    }
+  ]
+}

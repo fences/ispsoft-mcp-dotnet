@@ -1,0 +1,72 @@
+{
+  "name": "CAL_API_TMR2",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "DCNT 259",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCNT",
+          "api": 259,
+          "inputs": [
+            "C200",
+            "1000"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ANS 148",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ANS",
+          "api": 148,
+          "inputs": [
+            "T0",
+            "1"
+          ],
+          "outputs": [
+            "S999"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "STMR 189",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "STMR",
+          "api": 189,
+          "inputs": [
+            "T0",
+            "100"
+          ],
+          "outputs": [
+            "M0"
+          ]
+        }
+      ]
+    }
+  ]
+}

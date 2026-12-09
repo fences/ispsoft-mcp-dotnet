@@ -1,0 +1,170 @@
+{
+  "name": "CAL_API_MATRIX_B",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "CMPTP 57",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CMPTP",
+          "api": 57,
+          "inputs": [
+            "D0",
+            "D1",
+            "4"
+          ],
+          "outputs": [
+            "K4M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCMPT 58",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCMPT",
+          "api": 58,
+          "inputs": [
+            "D0",
+            "D1",
+            "4"
+          ],
+          "outputs": [
+            "K8M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCMPTP 59",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCMPTP",
+          "api": 59,
+          "inputs": [
+            "D0",
+            "D1",
+            "4"
+          ],
+          "outputs": [
+            "K8M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MVM 196",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MVM",
+          "api": 196,
+          "inputs": [
+            "K4M0",
+            "K4M10"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MVMP 197",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MVMP",
+          "api": 197,
+          "inputs": [
+            "K4M0",
+            "K4M10"
+          ],
+          "outputs": [
+            "K4M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DMVM 198",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMVM",
+          "api": 198,
+          "inputs": [
+            "K8M0",
+            "K8M10"
+          ],
+          "outputs": [
+            "K8M20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DMVMP 199",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMVMP",
+          "api": 199,
+          "inputs": [
+            "K8M0",
+            "K8M10"
+          ],
+          "outputs": [
+            "K8M20"
+          ]
+        }
+      ]
+    }
+  ]
+}

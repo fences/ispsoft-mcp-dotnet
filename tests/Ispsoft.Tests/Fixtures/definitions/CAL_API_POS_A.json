@@ -1,0 +1,124 @@
+{
+  "name": "CAL_API_POS_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "DVSPO 419",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DVSPO",
+          "api": 419,
+          "inputs": [
+            "D100",
+            "1000",
+            "D102"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DICF 420",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DICF",
+          "api": 420,
+          "inputs": [
+            "D100",
+            "D102"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DICFP 421",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DICFP",
+          "api": 421,
+          "inputs": [
+            "D100",
+            "D102"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCLLM 485",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCLLM",
+          "api": 485,
+          "inputs": [
+            "X6",
+            "2000",
+            "D104"
+          ],
+          "outputs": [
+            "Y2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DZRN 412",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DZRN",
+          "api": 412,
+          "inputs": [
+            "1000",
+            "100",
+            "X1"
+          ],
+          "outputs": [
+            "Y2"
+          ]
+        }
+      ]
+    }
+  ]
+}

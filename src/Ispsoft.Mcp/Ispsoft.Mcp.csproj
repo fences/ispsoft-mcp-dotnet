@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Ispsoft.Mcp</RootNamespace>
+    <AssemblyName>Ispsoft.Mcp</AssemblyName>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- AnyCPU should run 64-bit on a 64-bit OS; the x86 publish sets Platform=x86. -->
+    <Prefer32Bit Condition="'$(Platform)' != 'x86'">false</Prefer32Bit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ispsoft.Core\Ispsoft.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Mcp\Tools\tool-definitions.json">
+      <LogicalName>tool-definitions.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!--
+    Link the local toolkit snapshot to the build output without duplicating it
+    in git. The snapshot lives at <repo>/content/toolkit and is intentionally
+    not tracked; the runtime also accepts ISPSOFT_TOOLKIT_ROOT.
+    Output layout: <bin>/content/toolkit/...
+  -->
+  <ItemGroup>
+    <Content Include="..\..\content\toolkit\**\*"
+             Link="content\toolkit\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

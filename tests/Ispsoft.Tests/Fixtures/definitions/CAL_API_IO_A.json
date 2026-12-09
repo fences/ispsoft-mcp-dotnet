@@ -1,0 +1,121 @@
+{
+  "name": "CAL_API_IO_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "REF 160",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "REF",
+          "api": 160,
+          "inputs": [
+            "X0",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "REFP 161",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "REFP",
+          "api": 161,
+          "inputs": [
+            "X0",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MTR 164",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MTR",
+          "api": 164,
+          "inputs": [
+            "X0",
+            "Y0",
+            "M0",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "IST 180",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "IST",
+          "api": 180,
+          "inputs": [
+            "X0",
+            "S20",
+            "S60"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ANR 149",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ANR",
+          "api": 149
+        }
+      ]
+    },
+    {
+      "title": "ANRP 150",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ANRP",
+          "api": 150
+        }
+      ]
+    }
+  ]
+}

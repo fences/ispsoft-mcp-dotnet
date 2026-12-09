@@ -1,0 +1,98 @@
+{
+  "name": "CAL_NESTED_PADDED_PRG",
+  "kind": "prg",
+  "enEno": false,
+  "version": "",
+  "variables": [
+    {
+      "name": "IN1",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "IN2",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "IN3",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "IN4",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "OUT1",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "modified": true,
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "branch",
+          "legs": [
+            {
+              "items": [
+                {
+                  "kind": "branch",
+                  "legs": [
+                    {
+                      "items": [
+                        {
+                          "kind": "no",
+                          "device": "IN1"
+                        }
+                      ]
+                    },
+                    {
+                      "items": [
+                        {
+                          "kind": "no",
+                          "device": "IN2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "no",
+                  "device": "IN4"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "kind": "no",
+                  "device": "IN3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "OUT1"
+        }
+      ]
+    }
+  ]
+}

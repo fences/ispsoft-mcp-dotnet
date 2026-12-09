@@ -1,0 +1,91 @@
+{
+  "name": "CAL_DCMP_DZCP",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "DW_IN_1",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DW_IN_2",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DCMP_Result",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "DZCP_Result",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "DW_IN_S",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "DCPM",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCMP",
+          "api": 22,
+          "inputs": [
+            "DW_IN_1",
+            "DW_IN_2"
+          ],
+          "outputs": [
+            "DCMP_Result"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DZCP",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DZCP",
+          "api": 26,
+          "inputs": [
+            "DW_IN_1",
+            "DW_IN_2",
+            "DW_IN_S"
+          ],
+          "outputs": [
+            "DZCP_Result"
+          ]
+        }
+      ]
+    }
+  ]
+}

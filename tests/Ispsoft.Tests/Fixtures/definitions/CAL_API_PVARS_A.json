@@ -1,0 +1,361 @@
+{
+  "name": "CAL_API_PVARS_A",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_A",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_S",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_S",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_B",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_B",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_D",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_D",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_X1",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_X2",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_X1",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_X2",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    }
+  ],
+  "networks": [
+    {
+      "title": "MOVP 29",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOVP",
+          "api": 29,
+          "inputs": [
+            "W_A"
+          ],
+          "outputs": [
+            "W_B"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DMOVP 31",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DMOVP",
+          "api": 31,
+          "inputs": [
+            "D_A"
+          ],
+          "outputs": [
+            "D_B"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SMOVP 33",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SMOVP",
+          "api": 33,
+          "inputs": [
+            "W_S",
+            "0",
+            "0",
+            "1"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CMLP 35",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CMLP",
+          "api": 35,
+          "inputs": [
+            "W_S"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DCMLP 37",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DCMLP",
+          "api": 37,
+          "inputs": [
+            "D_S"
+          ],
+          "outputs": [
+            "D_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BMOVP 39",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BMOVP",
+          "api": 39,
+          "inputs": [
+            "W_S",
+            "1"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "FMOVP 41",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FMOVP",
+          "api": 41,
+          "inputs": [
+            "W_S",
+            "1"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DFMOVP 43",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DFMOVP",
+          "api": 43,
+          "inputs": [
+            "D_S",
+            "1"
+          ],
+          "outputs": [
+            "D_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "XCHP 45",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "XCHP",
+          "api": 45,
+          "inputs": [
+            "W_X1",
+            "W_X2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DXCHP 47",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DXCHP",
+          "api": 47,
+          "inputs": [
+            "D_X1",
+            "D_X2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BCDP 49",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BCDP",
+          "api": 49,
+          "inputs": [
+            "W_S"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DBCDP 51",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBCDP",
+          "api": 51,
+          "inputs": [
+            "D_S"
+          ],
+          "outputs": [
+            "D_D"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BINP 53",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BINP",
+          "api": 53,
+          "inputs": [
+            "W_S"
+          ],
+          "outputs": [
+            "W_D"
+          ]
+        }
+      ]
+    }
+  ]
+}

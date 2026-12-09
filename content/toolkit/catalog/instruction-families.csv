@@ -1,0 +1,561 @@
+﻿Section,Category,API,Mnemonic_16bit,Mnemonic_32bit,PULSE,Function,ES2/EX2,SS2,SA2,SE,SX2,STEPS_16bit,STEPS_32bit
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,00,CJ,-,V,Conditional jump,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,01,CALL,-,V,Call subroutine,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,02,SRET,-,-,Subroutine return,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,03,IRET,-,-,Interrupt return,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,04,EI,-,-,Enable interrupt,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,05,DI,-,-,Disable interrupt,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,06,FEND,-,-,The end of the main program (First end),V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,07,WDT,-,V,Watchdog timer refresh,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,08,FOR,-,-,Start of a For-Next Loop,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Loop Control,09,NEXT,-,-,End of a For-Next Loop,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,10,CMP,DCMP,V,Compare,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,11,ZCP,DZCP,V,Zone compare,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,12,MOV,DMOV,V,Move,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,13,SMOV,-,V,Shift move,V,V,V,V,V,11,-
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,14,CML,DCML,V,Complement,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,15,BMOV,-,V,Block move,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,16,FMOV,DFMOV,V,Fill move,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,17,XCH,DXCH,V,Exchange,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,18,BCD,DBCD,V,Convert BIN to BCD,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Transmission Comparison,19,BIN,DBIN,V,Convert BCD to BIN,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,20,ADD,DADD,V,Addition,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,21,SUB,DSUB,V,Subtraction,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,22,MUL,DMUL,V,Multiplication,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,23,DIV,DDIV,V,Division,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,24,INC,DINC,V,Increment,V,V,V,V,V,3,5
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,25,DEC,DDEC,V,Decrement,V,V,V,V,V,3,5
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,26,WAND,DAND,V,Logical Word AND,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,27,WOR,DOR,V,Logical Word OR,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,28,WXOR,DXOR,V,Logical XOR,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,29,NEG,DNEG,V,2's Complement (Negation),V,V,V,V,V,3,5
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,114,MUL16,MUL32,V,16-bit/32-bit Binary Multiplication,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Four Arithmetic Operations,115,DIV16,DIV32,V,16-bit/32-bit Binary Division,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,30,ROR,DROR,V,Rotate right,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,31,ROL,DROL,V,Rotate left,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,32,RCR,DRCR,V,Rotate right with carry,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,33,RCL,DRCL,V,Rotate left with carry,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,34,SFTR,-,V,Bit shift right,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,35,SFTL,-,V,Bit shift left,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,36,WSFR,-,V,Word shift right,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,37,WSFL,-,V,Word shift left,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,38,SFWR,-,V,Shift register write,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Rotation and Displacement,39,SFRD,-,V,Shift register read,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,40,ZRST,-,V,Zone reset,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,41,DECO,-,V,Decode,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,42,ENCO,-,V,Encode,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,43,SUM,DSUM,V,Sum of Active bits,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,44,BON,DBON,V,Check specified bit status,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,45,MEAN,DMEAN,V,Mean,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,46,ANS,-,-,Timed Annunciator Set,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,47,ANR,-,V,Annunciator Reset,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,48,SQR,DSQR,V,Square Root,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Data Processing,49,FLT,DFLT,V,Floating point,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,50,REF,-,V,Refresh,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,51,REFF,-,V,Refresh and filter adjust,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,52,MTR,-,-,Input Matrix,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,53,-,DHSCS,-,High speed counter SET,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,54,-,DHSCR,-,High speed counter RESET,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,55,-,DHSZ,-,High speed zone compare,V,V,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,56,SPD,-,-,Speed detection,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,57,PLSY,DPLSY,-,Pulse output,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,58,PWM,-,-,Pulse width modulation,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),High Speed Processing,59,PLSR,DPLSR,-,Pulse ramp,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,60,IST,-,-,Initial state,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,61,SER,DSER,V,Search a data stack,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,62,ABSD,DABSD,-,Absolute drum sequencer,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,63,INCD,-,-,Incremental drum sequencer,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,64,TTMR,-,-,Teaching timer,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,65,STMR,-,-,Special timer,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,66,ALT,-,V,Alternate state,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,67,RAMP,DRAMP,-,Ramp variable value,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,68,DTM,-,V,Data transform and move,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,69,SORT,DSORT,-,Data sort,V,V,V,V,V,11,21
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,315,XCMP,-,-,Setting up to compare the inputs of multiple work stations,-,-,V,V,V,11,-
+3.6 Numerical List of Instructions (classified according to the function),Handy Instructions,316,YOUT,-,-,Comparing the outputs of multiple work stations,-,-,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,70,TKY,DTKY,-,10-key input,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,71,HKY,DHKY,-,Hexadecimal key input,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,72,DSW,-,-,DIP Switch,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,73,SEGD,-,V,7-segment decoder,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,74,SEGL,-,-,7-segment with latch,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,75,ARWS,-,-,Arrow switch,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,76,ASC,-,-,ASCII code conversion,V,V,V,V,V,11,-
+3.6 Numerical List of Instructions (classified according to the function),External I/O Display,77,PR,-,-,Print (ASCII code output),V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,78,FROM,DFROM,V,Read CR data from special modules,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,79,TO,DTO,V,Write CR data into special modules,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,80,RS,-,-,Serial communication,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,81,PRUN,DPRUN,V,Parallel run,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,82,ASCII,-,V,Convert HEX to ASCII,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,83,HEX,-,V,Convert ASCII to HEX,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,84,CCD,-,V,Check code,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,85,VRRD,-,V,Volume read,-,-,V,-,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,86,VRSC,-,V,Volume scale read,-,-,V,-,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,87,ABS,DABS,V,Absolute value,V,V,V,V,V,3,5
+3.6 Numerical List of Instructions (classified according to the function),Serial I/O,88,PID,DPID,-,PID control,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,89,PLS,-,-,Rising-edge output,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,90,LDP,-,-,Rising-edge detection operation,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,91,LDF,-,-,Falling-edge detection operation,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,92,ANDP,-,-,Rising-edge series connection,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,93,ANDF,-,-,Falling-edge series connection,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,94,ORP,-,-,Rising-edge parallel connection,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,95,ORF,-,-,Falling-edge parallel connection,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,96,TMR,-,-,Timer,V,V,V,V,V,4,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,97,CNT,DCNT,-,Counter,V,V,V,V,V,4,6
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,98,INV,-,-,Inverse operation,V,V,V,V,V,1,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,99,PLF,-,-,Falling-edge output,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Basic Instructions,258,ATMR,-,-,Contact type timer,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,100,MODRD,-,-,Read Modbus data,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,101,MODWR,-,-,Write Modbus Data,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,102,FWD,-,-,Forward Operation of VFD,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,103,REV,-,-,Reverse Operation of VFD,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,104,STOP,-,-,Stop VFD,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,105,RDST,-,-,Read VFD Status,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,106,RSTEF,-,-,Reset Abnormal VFD,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,107,LRC,-,V,LRC checksum,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,108,CRC,-,V,CRC checksum,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,150,MODRW,-,-,MODBUS Read/ Write,V,V,V,V,V,11,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,206,ASDRW,-,-,ASDA servo drive R/W,-,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,113,ETHRW,-,-,Ethernet communication,ES2- E,-,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,337,ETHRS,-,-,Self-defined Ethernet communication Command,ES2- E,-,V,V,V,13,-
+3.6 Numerical List of Instructions (classified according to the function),Communication Instructions,295,DMVRW,-,-,DMV Communication Command,-,V,-,-,-,9,-
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,110,-,DECMP,V,Floating point compare,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,111,-,DEZCP,V,Floating point zone compare,V,V,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,112,,DMOVR,V,Move floating point data,V,V,V,V,V,,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,116,-,DRAD,V,Degree  Radian,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,117,-,DDEG,V,Radian  Degree,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,118,-,DEBCD,V,Float to scientific conversion,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,119,-,DEBIN,V,Scientific to float conversion,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,120,-,DEADD,V,Floating point addition,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,121,-,DESUB,V,Floating point subtraction,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,122,-,DEMUL,V,Floating point multiplication,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,123,-,DEDIV,V,Floating point division,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,124,-,DEXP,V,Float exponent operation,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,125,-,DLN,V,Float natural logarithm operation,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,126,-,DLOG,V,Float logarithm operation,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,127,-,DESQR,V,Floating point square root,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,128,-,DPOW,V,Floating point power operation,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,129,INT,DINT,V,Float to integer,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,130,-,DSIN,V,Sine,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,131,-,DCOS,V,Cosine,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,132,-,DTAN,V,Tangent,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,133,-,DASIN,V,Arc Sine,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,134,-,DACOS,V,Arc Cosine,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,135,-,DATAN,V,Arc Tangent,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,172,-,DADDR,V,Floating point addition,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,173,-,DSUBR,V,Floating point subtraction,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,174,-,DMULR,V,Floating point multiplication,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Floating Point Operation,175,-,DDIVR,V,Floating point division,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,143,DELAY,-,V,Delay,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,144,GPWM,-,-,General PWM output,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,145,FTC,-,,Fuzzy Temperature Control,V3.22,,V2.66,,V2.66,7,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,147,SWAP,DSWAP,V,Byte swap,V,V,V,V,V,3,5
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,148,MEMR,-,V,Reading the data from the file register,V,-,V,-,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,149,MEMW,-,V,Writing the data into the file register,V,-,V,-,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,154,RAND,DRAND,V,Random number,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,168,MVM,DMVM,V,Mask and combine designated Bits,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,176,MMOV,-,V,16-bit→32-bit Conversion,V,V,V,V,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,177,GPS,-,-,GPS data receiving,V,V,V,-,V,5,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,178,-,DSPA,-,Solar cell positioning,V,V,V,-,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,179,WSUM,DWSUM,V,Sum of multiple devices,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,202,SCAL,-,V,Proportional value calculation,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,203,SCLP,DSCLP,V,Parameter proportional value calculation,V,V,V,V,V,9,13
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,205,CMPT,DCMPT,V,Compare table,V,V,V,V,V,9,17
+3.6 Numerical List of Instructions (classified according to the function),Additional Instruction,207,CSFO,-,-,Catch speed and proportional output,V,V,V,-,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,155,-,DABSR,-,Absolute position read,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,156,-,DZRN,-,Zero return,V,V,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,157,-,DPLSV,,Adjustable speed pulse output,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,158,-,DDRVI,-,Relative position control,V,V,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,159,-,DDRVA,-,Absolute position control,V,V,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,191,-,DPPMR,-,2-Axis Relative Point to Point Motion,V,-,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,192,-,DPPMA,-,2-Axis Absolute Point to Point Motion,V,-,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,193,-,DCIMR,-,2-Axis Relative Position Arc Interpolation,V,-,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,194,-,DCIMA,-,2-Axis Absolute Position Arc Interpolation,V,-,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,195,-,DPTPO,-,Single-Axis pulse output by table,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,197,-,DCLLM,-,Close loop position control,V,V,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,198,-,DVSPO,-,Variable speed pulse output,V,V,V,V,V,-,17
+3.6 Numerical List of Instructions (classified according to the function),Positioning Control,199,-,DICF,V,Immediately change frequency,V,V,V,V,V,-,13
+3.6 Numerical List of Instructions (classified according to the function),Real Time Calendar,160,TCMP,-,V,Time compare,V,V,V,V,V,11,-
+3.6 Numerical List of Instructions (classified according to the function),Real Time Calendar,161,TZCP,-,V,Time Zone Compare,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Real Time Calendar,162,TADD,-,V,Time addition,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Real Time Calendar,163,TSUB,-,V,Time subtraction,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Real Time Calendar,166,TRD,-,V,Time read,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Real Time Calendar,167,TWR,-,V,Time write,V,V,V,V,V,3,-
+3.6 Numerical List of Instructions (classified according to the function),Real Time Calendar,169,HOUR,DHOUR,-,Hour meter,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Gray Code,170,GRY,DGRY,V,BIN → Gray Code,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Gray Code,171,GBIN,DGBIN,V,Gray Code → BIN,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,180,MAND,-,V,Matrix AND,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,181,MOR,-,V,Matrix OR,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,182,MXOR,-,V,Matrix XOR,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,183,MXNR,-,V,Matrix XNR,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,184,MINV,-,V,Matrix inverse,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,185,MCMP,-,V,Matrix compare,V,V,V,V,V,9,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,186,MBRD,-,V,Matrix bit read,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,187,MBWR,-,V,Matrix bit write,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,188,MBS,-,V,Matrix bit shift,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,189,MBR,-,V,Matrix bit rotate,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Matrix Operation,190,MBC,-,V,Matrix bit status count,V,V,V,V,V,7,-
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,215,LD&,DLD&,-,S & S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,216,LD|,DLD|,-,S | S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,217,LD^,DLD^,-,S ^ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,218,AND&,DAND&,-,S & S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,219,AND|,DAND|,-,S | S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,220,AND^,DAND^,-,S ^ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,221,OR&,DOR&,-,S & S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,222,OR|,DOR|,-,S | S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Logic Operation,223,OR^,DOR^,-,S ^ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,224,LD=,DLD=,-,S = S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,225,LD>,DLD>,-,S > S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,226,LD<,DLD<,-,S < S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,228,LD<>,DLD<>,-,S ≠ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,229,LD<=,DLD<=,-,S ≦ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,230,LD>=,DLD>=,-,S ≧ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,232,AND=,DAND=,-,S = S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,233,AND>,DAND>,-,S > S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,234,AND<,DAND<,-,S < S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,236,AND<>,DAND<>,-,S ≠ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,237,AND<=,DAND<=,-,S ≦ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,238,AND>=,DAND>=,-,S ≧ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,240,OR=,DOR=,-,S = S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,241,OR>,DOR>,-,S > S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,242,OR<,DOR<,-,S < S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,244,OR<>,DOR<>,-,S ≠ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,245,OR<=,DOR<=,-,S ≦ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,246,OR>=,DOR>=,-,S ≧ S 1 2,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,296,LDZ>,DLDZ>,-,| S - S | > | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,297,LDZ>=,DLDZ>=,-,| S - S | ≧ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,298,LDZ<,DLDZ<,-,| S - S | < | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,299,LDZ<=,DLDZ<=,-,| S - S | ≦ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,300,LDZ=,DLDZ=,-,| S - S | = | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,301,LDZ<>,DLDZ<>,-,| S - S | ≠ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,302,ANDZ>,DANDZ>,-,| S - S | > | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,303,ANDZ>=,DANDZ>=,-,| S - S | ≧ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,304,ANDZ<,DANDZ<,-,| S - S | < | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,305,ANDZ<=,DANDZ<=,-,| S - S | ≦ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,306,ANDZ=,DANDZ=,-,| S - S | = | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,307,ANDZ<>,DANDZ<>,-,| S - S | ≠ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,308,ORZ>,DORZ>,-,| S - S | > | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,309,ORZ>=,DORZ>=,-,| S - S | ≧ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,310,ORZ<,DORZ<,-,| S - S | < | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,311,ORZ<=,DORZ<=,-,| S - S | ≦ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,312,ORZ=,DORZ=,-,| S - S | = | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Contact Type Comparison,313,ORZ<>,DORZ<>,-,| S - S | ≠ | S | 1 2 3,V,V,V,V,V,7,13
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,266,BOUT,DBOUT,-,Output specified bit of a word,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,267,BSET,DBSET,-,Set ON specified bit of a word,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,268,BRST,DBRST,-,Reset specified bit of a word,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,269,BLD,DBLD,-,Load NO contact by specified bit,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,270,BLDI,DBLDI,-,Load NC contact by specified bit,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,271,BAND,DBAND,-,Connect NO contact in series by specified bit,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,272,BANI,DBANI,-,Connect NC contact in series by specified bit,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,273,BOR,DBOR,-,Connect NO contact in parallel by specified bit,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Specific Bit Control,274,BORI,DBORI,-,Connect NC contact in parallel by specified bit,V,V,V,V,V,5,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,275,-,FLD=,-,S = S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,276,-,FLD>,-,S > S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,277,-,FLD<,-,S < S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,278,-,FLD<>,-,S ≠ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,279,-,FLD<=,-,S ≦ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,280,-,FLD>=,-,S ≧ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,280,-,FAND=,-,S = S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,282,-,FAND>,-,S > S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,283,-,FAND<,-,S < S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,284,-,FAND<>,-,S ≠ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,285,-,FAND<=,-,S ≦ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,286,-,FAND>=,-,S ≧ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,287,-,FOR=,-,S = S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,288,-,FOR>,-,S > S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,289,-,FOR<,-,S < S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,290,-,FOR<>,-,S ≠ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,291,-,FOR<=,-,S ≦ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Floating-Point Contact Type Comparison,292,-,FOR>=,-,S ≧ S 1 2,V,V,V,V,V,-,9
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,328,INITC,-,-,Initializing the servos for CANopen communication,V,-,-,-,-,3,-
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,329,ASDON,-,-,Servo-ON and servo-OFF,V,-,-,-,-,5,-
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,330,CASD,-,-,Setting the acceleration time and deceleration time for a servo,V,-,-,-,-,7,-
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,331,-,DDRVIC,-,Servo relative position control,V,-,-,-,-,-,13
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,332,-,DDRVAC,-,Servo absolute position control,V,-,-,-,-,-,13
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,333,PLSVC,DPLSVC,-,Servo speed control,V,-,-,-,-,5,9
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,334,ZRNC,DZRNC,-,Homing,V,-,-,-,-,7,13
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,335,COPWL,DCOPWL,-,Writing and reading CANopen communication data,V,-,-,-,-,9,17
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,336,RSTD,-,-,Sending Reset or NMT command,V,-,-,-,-,9,-
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,338,EMER,-,-,Reading Emergency message,V,-,-,-,-,11,-
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,339,ZRNM,-,-,Setting the homing mode for Delta servo drive,V,-,-,-,-,9,-
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,340,CANRS,-,-,User-defined CAN communication sending and receiving,V,-,-,-,-,11,-
+3.6 Numerical List of Instructions (classified according to the function),Delta Special CANopen Communication Instructions,342,COPRW,-,-,Writing and reading CANopen communication data,V,-,-,-,-,13,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),87,ABS,DABS,V,Absolute value,V,V,V,V,V,3,5
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),62,ABSD,DABSD,-,Absolute drum sequencer,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),20,ADD,DADD,V,Addition,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),66,ALT,-,V,Alternate state,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),218,AND&,DAND&,-,S & S 1 2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),220,AND^,DAND^,-,S ^ S 1 2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),219,AND|,DAND|,-,S1 | S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),234,AND<,DAND<,-,S1 < S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),237,AND<=,DAND<=,-,S1 ≦ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),236,AND<>,DAND<>,-,S1 ≠ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),232,AND=,DAND=,-,S1 = S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),233,AND>,DAND>,-,S1 > S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),238,AND>=,DAND>=,-,S1 ≧ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),93,ANDF,-,-,Falling-edge series connection,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),92,ANDP,-,-,Rising-edge series connection,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),302,ANDZ>,DANDZ>,-,| S - S | > | S | 1 2 3,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),303,ANDZ>=,DANDZ>=,-,| S - S | ≧ | S | 1 2 3,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),304,ANDZ<,DANDZ<,-,| S - S | < | S | 1 2 3,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),305,ANDZ<=,DANDZ<=,-,| S - S | ≦ | S | 1 2 3,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),306,ANDZ=,DANDZ=,-,| S - S | = | S | 1 2 3,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),307,ANDZ<>,DANDZ<>,-,| S - S | ≠ | S | 1 2 3,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),47,ANR,-,V,Annunciator Reset,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),46,ANS,-,-,Timed Annunciator Set,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),75,ARWS,-,-,Arrow switch,-,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),76,ASC,-,-,ASCII code conversion,-,V,V,V,V,11,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),82,ASCII,-,V,Convert HEX to ASCII,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),329,ASDON,-,-,Servo-ON and servo-OFF,ES2-C,-,-,-,-,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),206,ASDRW,-,-,ASDA servo drive R/W,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),258,ATMR,-,-,Contact type timer,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),271,BAND,DBAND,-,Connect NO contact in series by specified bit,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),272,BANI,DBANI,-,Connect NC contact in series by specified bit,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),18,BCD,DBCD,V,Convert BIN to BCD,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),19,BIN,DBIN,V,Convert BCD to BIN,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),269,BLD,DBLD,-,Load NO contact by specified bit,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),270,BLDI,DBLDI,-,Load NC contact by specified bit,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),15,BMOV,-,V,Block move,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),44,BON,DBON,V,Check specified bit status,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),273,BOR,DBOR,-,Connect NO contact in parallel by specified bit,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),274,BORI,DBORI,-,Connect NC contact in parallel by specified bit,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),266,BOUT,DBOUT,-,Output specified bit of a word,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),268,BRST,DBRST,-,Reset specified bit of a word,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),267,BSET,DBSET,-,Set ON specified bit of a word,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),01,CALL,-,V,Call subroutine,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),340,CANRS,-,-,User-defined CAN communication sending and receiving,ES2-C,-,-,-,-,11,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),330,CASD,-,-,Setting the acceleration time and deceleration time for a servo,ES2-C,-,-,-,-,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),84,CCD,-,V,Check code,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),00,CJ,-,V,Conditional jump,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),14,CML,DCML,V,Complement,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),10,CMP,DCMP,V,Compare,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),205,CMPT,DCMPT,V,Compare table,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),97,CNT,DCNT,-,Counter,V,V,V,V,V,4,6
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),342,COPRW,-,-,Writing and reading CANopen communication data,ES2-C,-,-,-,-,13,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),335,COPWL,DCOPWL,-,Writing multiple CANopen parameter values,ES2-C,-,-,-,-,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),108,CRC,-,V,CRC checksum,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),207,CSFO,-,-,Catch speed and proportional output,V,V,V,-,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),25,DEC,DDEC,V,Decrement,V,V,V,V,V,3,5
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),41,DECO,-,V,Decode,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),143,DELAY,-,V,Delay,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),05,DI,-,-,Disable interrupt,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),23,DIV,DDIV,V,Division,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),115,DIV16,DIV32,V,16-bit/32-bit Binary Division,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),295,DMVRW,-,-,DMV Communication Command,-,V,-,-,-,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),72,DSW,-,-,DIP Switch,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),68,DTM,-,V,Data transform and move,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),04,EI,-,-,Enable interrupt,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),338,EMER,-,-,Reading Emergency message,ES2-C,-,-,-,-,11,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),42,ENCO,-,V,Encode,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),113,ETHRW,,-,Ethernet communication,ES2-E,-,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),337,ETHRS,-,-,Self-defined Ethernet communication Command,ES2-E,-,V,V,V,13,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),06,FEND,-,-,The end of the main program (First end),V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),49,FLT,DFLT,V,Floating point,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),16,FMOV,DFMOV,V,Fill move,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),08,FOR,-,-,Start of a For-Next Loop,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),78,FROM,DFROM,V,Read CR data from special modules,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),145,FTC,-,-,Fuzzy Temperature Control,V3.22,-,V2.66,-,V2.66,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),102,FWD,-,-,Forward Operation of VFD,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),171,GBIN,DGBIN,V,Gray Code → BIN,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),177,GPS,-,-,GPS data receiving,V,V,V,-,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),144,GPWM,-,-,General PWM output,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),170,GRY,DGRY,V,BIN → Gray Code,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),83,HEX,-,V,Convert ASCII to HEX,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),71,HKY,DHKY,-,Hexadecimal key input,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),169,HOUR,DHOUR,-,Hour meter,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),24,INC,DINC,V,Increment,V,V,V,V,V,3,5
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),63,INCD,-,-,Incremental drum sequencer,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),328,INITC,-,-,Initializing the servos for CANopen communication,ES2-C,-,-,-,-,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),129,INT,DINT,V,Float to integer,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),98,INV,-,-,Inverse operation,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),03,IRET,-,-,Interrupt return,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),60,IST,-,-,Initial state,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),215,LD&,DLD&,-,S1 & S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),217,LD^,DLD^,-,S1 ^ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),216,LD|,DLD|,-,S1 | S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),226,LD<,DLD<,-,S1 < S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),229,LD<=,DLD<=,-,S1 ≦ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),228,LD<>,DLD<>,-,S1 ≠ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),224,LD=,DLD=,-,S1 = S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),225,LD>,DLD>,-,S1 > S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),230,LD>=,DLD>=,-,S1 ≧ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),91,LDF,-,-,Falling-edge detection operation,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),90,LDP,-,-,Rising-edge detection operation,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),296,LDZ>,DLDZ>,-,| S1 - S2 | ＞ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),297,LDZ>=,DLDZ>=,-,| S1 - S2 | ≧ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),298,LDZ<,DLDZ<,-,| S1 - S2 | ＜ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),299,LDZ<=,DLDZ<=,-,| S1 - S2 | ≦ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),300,LDZ=,DLDZ=,-,| S1 - S2 | ＝ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),301,LDZ<>,DLDZ<>,-,| S1 - S2 | ≠ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),107,LRC,-,V,LRC checksum,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),180,MAND,-,V,Matrix AND,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),190,MBC,-,V,Matrix bit status count,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),189,MBR,-,V,Matrix bit rotate,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),186,MBRD,-,V,Matrix bit read,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),188,MBS,-,V,Matrix bit shift,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),187,MBWR,-,V,Matrix bit write,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),185,MCMP,-,V,Matrix compare,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),45,MEAN,DMEAN,V,Mean,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),148,MEMR,,V,Reading the data from the file register,V,-,V,-,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),149,MEMW,,V,Writing the data into the file register,V,-,V,-,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),184,MINV,-,V,Matrix inverse,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),176,MMOV,-,V,16-bit→32-bit Conversion,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),100,MODRD,-,-,Read Modbus data,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),150,MODRW,-,-,MODBUS Read/ Write,V,V,V,V,V,11,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),101,MODWR,-,-,Write Modbus Data,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),181,MOR,-,V,Matrix OR,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),12,MOV,DMOV,V,Move,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),52,MTR,-,-,Input Matrix,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),22,MUL,DMUL,V,Multiplication,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),114,MUL16,MUL32,V,16-bit/32-bit Binary Multiplication,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),168,MVM,DMVM,V,Mask and combine designated Bits,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),183,MXNR,-,V,Matrix XNR,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),182,MXOR,-,V,Matrix XOR,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),29,NEG,DNEG,V,2's Complement (Negation),V,V,V,V,V,3,5
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),09,NEXT,-,-,End of a For-Next Loop,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),221,OR&,DOR&,-,S1 & S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),223,OR^,DOR^,-,S1 ^ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),222,OR|,DOR|,-,S1 | S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),242,OR<,DOR<,-,S1 < S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),245,OR<=,DOR<=,-,S1 ≦ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),244,OR<>,DOR<>,-,S1 ≠ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),240,OR=,DOR=,-,S1 = S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),241,OR>,DOR>,-,S1 > S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),246,OR>=,DOR>=,-,S1 ≧ S2,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),95,ORF,-,-,Falling-edge parallel connection,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),94,ORP,-,-,Rising-edge parallel connection,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),308,ORZ>,DORZ>,-,| S1 - S2 | ＞ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),309,ORZ>=,DORZ>=,-,| S1 - S2 | ≧ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),310,ORZ<,DORZ<,-,| S1 - S2 | ＜ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),311,ORZ<=,DORZ<=,-,| S1 - S2 | ≦ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),312,ORZ=,DORZ=,-,| S1 - S2 | ＝ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),313,ORZ<>,DORZ<>,-,| S1 - S2 | ≠ | S3 |,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),88,PID,DPID,-,PID control,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),99,PLF,-,-,Falling-edge output,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),89,PLS,-,-,Rising-edge output,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),59,PLSR,DPLSR,-,Pulse ramp,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),333,PLSVC,DPLSVC,-,Servo speed control,ES2-C,-,-,-,-,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),57,PLSY,DPLSY,-,Pulse output,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),77,PR,-,-,Print (ASCII code output),V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),81,PRUN,DPRUN,V,Parallel run,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),58,PWM,-,-,Pulse width modulation,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),67,RAMP,DRAMP,-,Ramp variable value,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),154,RAND,DRAND,V,Random number,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),33,RCL,DRCL,V,Rotate left with carry,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),32,RCR,DRCR,V,Rotate right with carry,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),105,RDST,-,-,Read VFD Status,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),50,REF,-,V,Refresh,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),51,REFF,-,V,Refresh and filter adjust,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),103,REV,-,-,Reverse Operation of VFD,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),31,ROL,DROL,V,Rotate left,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),30,ROR,DROR,V,Rotate right,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),80,RS,-,-,Serial communication,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),336,RSTD,-,-,Sending Reset or NMT command,ES2-C,-,-,-,-,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),106,RSTEF,-,-,Reset Abnormal VFD,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),202,SCAL,-,V,Proportional value calculation,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),203,SCLP,DSCLP,V,Parameter proportional value calculation,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),73,SEGD,-,V,7-segment decoder,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),74,SEGL,-,-,7-segment with latch,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),61,SER,DSER,V,Search a data stack,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),39,SFRD,-,V,Shift register read,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),35,SFTL,-,V,Bit shift left,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),34,SFTR,-,V,Bit shift right,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),38,SFWR,-,V,Shift register write,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),13,SMOV,-,V,Shift move,V,V,V,V,V,11,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),69,SORT,DSORT,-,Data sort,V,V,V,V,V,11,21
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),56,SPD,-,-,Speed detection,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),48,SQR,DSQR,V,Square Root,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),02,SRET,-,-,Subroutine return,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),65,STMR,-,-,Special timer,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),104,STOP,-,-,Stop VFD,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),21,SUB,DSUB,V,Subtraction,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),43,SUM,DSUM,V,Sum of Active bits,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),147,SWAP,DSWAP,V,Byte swap,V,V,V,V,V,3,5
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),162,TADD,-,V,Time addition,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),160,TCMP,-,V,Time compare,V,V,V,V,V,11,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),70,TKY,DTKY,-,10-key input,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),96,TMR,-,-,Timer,V,V,V,V,V,4,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),79,TO,DTO,V,Write CR data into special modules,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),166,TRD,-,V,Time read,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),163,TSUB,-,V,Time subtraction,V,V,V,V,V,7,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),64,TTMR,-,-,Teaching timer,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),167,TWR,-,V,Time write,V,V,V,V,V,3,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),161,TZCP,-,V,Time Zone Compare,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),85,VRRD,-,V,Volume read,-,-,V,-,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),86,VRSC,-,V,Volume scale read,-,-,V,-,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),26,WAND,DAND,V,Logical Word AND,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),07,WDT,-,V,Watchdog timer refresh,V,V,V,V,V,1,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),27,WOR,DOR,V,Logical Word OR,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),37,WSFL,-,V,Word shift left,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),36,WSFR,-,V,Word shift right,V,V,V,V,V,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),179,WSUM,DWSUM,V,Sum of multiple devices,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),28,WXOR,DXOR,V,Logical XOR,V,V,V,V,V,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),17,XCH,DXCH,V,Exchange,V,V,V,V,V,5,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),315,XCMP,-,-,Setup for comparing the inputs of multiple work stations,ES2-C,-,-,-,-,11,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),316,YOUT,-,-,Comparing the outputs of multiple work stations,ES2-C,-,-,-,-,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),11,ZCP,DZCP,V,Zone compare,V,V,V,V,V,9,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),334,ZRNC,DZRNC,-,Homing,ES2-C,-,-,-,-,7,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),339,ZRNM,-,-,Setting the homing mode for Delta servo drive,ES2-C,-,-,-,-,9,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),40,ZRST,-,V,Zone reset,V,V,V,V,V,5,-
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),155,-,DABSR,-,Absolute position read,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),134,-,DACOS,V,Arc Cosine,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),172,-,DADDR,V,Floating point addition,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),133,-,DASIN,V,Arc Cosine,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),135,-,DATAN,V,Arc Tangent,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),194,-,DCIMA,-,2-Axis Absolute Position Arc Interpolation,V,-,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),193,-,DCIMR,-,2-Axis Relative Position Arc Interpolation,V,-,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),197,-,DCLLM,-,Close loop position control,V,V,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),131,-,DCOS,V,Cosine,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),117,-,DDEG,V,Radian → Degree,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),175,-,DDIVR,V,Floating point division,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),159,-,DDRVA,-,Absolute position control,V,V,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),332,-,DDRVAC,-,Servo absolute position control,ES2-C,-,-,-,-,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),158,-,DDRVI,-,Relative position control,V,V,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),331,-,DDRVIC,-,Servo relative position control,ES2-C,-,-,-,-,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),120,-,DEADD,V,Floating point addition,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),118,-,DEBCD,V,Float to scientific conversion,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),119,-,DEBIN,V,Scientific to float conversion,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),110,-,DECMP,V,Floating point compare,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),123,-,DEDIV,V,Floating point division,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),122,-,DEMUL,V,Floating point multiplication,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),127,-,DESQR,V,Floating point square root,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),121,-,DESUB,V,Floating point subtraction,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),124,-,DEXP,V,Float exponent operation,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),111,-,DEZCP,V,Floating point zone compare,V,V,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),54,-,DHSCR,-,High speed counter RESET,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),53,-,DHSCS,-,High speed counter SET,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),55,-,DHSZ,-,High speed zone compare,V,V,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),199,-,DICF,V,Immediately change frequency,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),125,-,DLN,V,Float natural logarithm operation,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),126,-,DLOG,V,Float logarithm operation,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),112,-,DMOVR,V,Move floating point data,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),174,-,DMULR,V,Floating point multiplication,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),157,-,DPLSV,-,Adjustable speed pulse output,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),128,-,DPOW,V,Floating point power operation,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),192,-,DPPMA,-,2-Axis Absolute Point to Point Motion,V,-,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),191,-,DPPMR,-,2-Axis Relative Point to Point Motion,V,-,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),195,-,DPTPO,-,Single-Axis pulse output by table,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),116,-,DRAD,V,Degree → Radian,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),130,-,DSIN,V,Sine,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),178,-,DSPA,-,Solar cell positioning,V,V,V,-,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),173,-,DSUBR,V,Floating point subtraction,V,V,V,V,V,-,13
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),132,-,DTAN,V,Tangent,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),198,-,DVSPO,-,Variable speed pulse output,V,V,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),156,-,DZRN,-,Zero return,V,V,V,V,V,-,17
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),283,-,FAND<,-,S1 < S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),285,-,FAND<=,-,S1 ≦ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),284,-,FAND<>,-,S1 ≠ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),280,-,FAND=,-,S1 = S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),282,-,FAND>,-,S1 > S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),286,-,FAND>=,-,S1 ≧ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),277,-,FLD<,-,S1 < S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),279,-,FLD<=,-,S1 ≦ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),278,-,FLD<>,-,S1 ≠ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),275,-,FLD=,-,S1 = S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),276,-,FLD>,-,S1 > S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),280,-,FLD>=,-,S1 ≧ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),289,-,FOR<,-,S1 < S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),291,-,FOR<=,-,S1 ≦ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),290,-,FOR<>,-,S1 ≠ S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),287,-,FOR=,-,S1 = S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),288,-,FOR>,-,S1 > S2,V,V,V,V,V,-,9
+3.7 Numerical List of Instructions (in alphabetic order),3.7 Numerical List of Instructions (in alphabetic order),292,-,FOR>=,-,S1 ≧ S2,V,V,V,V,V,-,9

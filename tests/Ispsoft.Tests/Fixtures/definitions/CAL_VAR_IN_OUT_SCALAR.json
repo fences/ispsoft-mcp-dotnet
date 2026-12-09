@@ -1,0 +1,67 @@
+{
+  "name": "CAL_VAR_IN_OUT_SCALAR",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "VALUE",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT",
+      "initial": ""
+    },
+    {
+      "name": "OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "INC",
+          "api": 76,
+          "outputs": [
+            "VALUE"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "VALUE"
+          ],
+          "outputs": [
+            "OUT"
+          ]
+        }
+      ]
+    }
+  ]
+}

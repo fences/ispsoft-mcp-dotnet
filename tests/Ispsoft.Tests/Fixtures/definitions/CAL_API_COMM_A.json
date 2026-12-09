@@ -1,0 +1,180 @@
+{
+  "name": "CAL_API_COMM_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "TO 224",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TO",
+          "api": 224,
+          "inputs": [
+            "0",
+            "0",
+            "D0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TOP 225",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TOP",
+          "api": 225,
+          "inputs": [
+            "0",
+            "0",
+            "D0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DTO 226",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DTO",
+          "api": 226,
+          "inputs": [
+            "0",
+            "0",
+            "D0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DTOP 227",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DTOP",
+          "api": 227,
+          "inputs": [
+            "0",
+            "0",
+            "D0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MODRD 270",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MODRD",
+          "api": 270,
+          "inputs": [
+            "1",
+            "1",
+            "D0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MODWR 271",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MODWR",
+          "api": 271,
+          "inputs": [
+            "1",
+            "1",
+            "D0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PRUN 229",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PRUN",
+          "api": 229,
+          "inputs": [
+            "K4M0"
+          ],
+          "outputs": [
+            "K4M10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PRUNP 230",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PRUNP",
+          "api": 230,
+          "inputs": [
+            "K4M0"
+          ],
+          "outputs": [
+            "K4M10"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "name": "CAL_API_ROT_A",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_RORP",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_ROLP",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DROR",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DRORP",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DROL",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DROLP",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    }
+  ],
+  "networks": [
+    {
+      "title": "RORP 101",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RORP",
+          "api": 101,
+          "inputs": [
+            "W_RORP",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DROR 102",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DROR",
+          "api": 102,
+          "inputs": [
+            "D_DROR",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRORP 103",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRORP",
+          "api": 103,
+          "inputs": [
+            "D_DRORP",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ROLP 105",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ROLP",
+          "api": 105,
+          "inputs": [
+            "W_ROLP",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DROL 106",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DROL",
+          "api": 106,
+          "inputs": [
+            "D_DROL",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DROLP 107",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DROLP",
+          "api": 107,
+          "inputs": [
+            "D_DROLP",
+            "3"
+          ]
+        }
+      ]
+    }
+  ]
+}

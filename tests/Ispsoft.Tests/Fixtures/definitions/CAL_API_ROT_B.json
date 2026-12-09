@@ -1,0 +1,213 @@
+{
+  "name": "CAL_API_ROT_B",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_RCR",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_RCRP",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_RCL",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_RCLP",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DRCR",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DRCRP",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DRCL",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_DRCLP",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    }
+  ],
+  "networks": [
+    {
+      "title": "RCR 108",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RCR",
+          "api": 108,
+          "inputs": [
+            "W_RCR",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RCRP 109",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RCRP",
+          "api": 109,
+          "inputs": [
+            "W_RCRP",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRCR 110",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRCR",
+          "api": 110,
+          "inputs": [
+            "D_DRCR",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRCRP 111",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRCRP",
+          "api": 111,
+          "inputs": [
+            "D_DRCRP",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RCL 112",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RCL",
+          "api": 112,
+          "inputs": [
+            "W_RCL",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RCLP 113",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "RCLP",
+          "api": 113,
+          "inputs": [
+            "W_RCLP",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRCL 114",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRCL",
+          "api": 114,
+          "inputs": [
+            "D_DRCL",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DRCLP 115",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DRCLP",
+          "api": 115,
+          "inputs": [
+            "D_DRCLP",
+            "5"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "name": "CAL_API_ARRAY_A",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_A",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_B",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "R_C",
+      "type": "REAL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_B",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_C",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_TIME",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_LO",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_HI",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_CUR",
+      "type": "ARRAY [3] OF WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "BOOL_DECMP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOOL_DECMPP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOOL_DEZCP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOOL_DEZCPP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOOL_TCMP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOOL_TCMPP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOOL_TZCP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "BOOL_TZCPP",
+      "type": "ARRAY [3] OF BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    }
+  ],
+  "networks": [
+    {
+      "title": "DECMP 290",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DECMP",
+          "api": 290,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "BOOL_DECMP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DECMPP 291",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DECMPP",
+          "api": 291,
+          "inputs": [
+            "R_A",
+            "R_B"
+          ],
+          "outputs": [
+            "BOOL_DECMPP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEZCP 292",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEZCP",
+          "api": 292,
+          "inputs": [
+            "R_A",
+            "R_B",
+            "R_C"
+          ],
+          "outputs": [
+            "BOOL_DEZCP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DEZCPP 293",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DEZCPP",
+          "api": 293,
+          "inputs": [
+            "R_A",
+            "R_B",
+            "R_C"
+          ],
+          "outputs": [
+            "BOOL_DEZCPP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TCMP 430",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TCMP",
+          "api": 430,
+          "inputs": [
+            "W_A",
+            "W_B",
+            "W_C",
+            "W_TIME"
+          ],
+          "outputs": [
+            "BOOL_TCMP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TCMPP 431",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TCMPP",
+          "api": 431,
+          "inputs": [
+            "W_A",
+            "W_B",
+            "W_C",
+            "W_TIME"
+          ],
+          "outputs": [
+            "BOOL_TCMPP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TZCP 432",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TZCP",
+          "api": 432,
+          "inputs": [
+            "W_LO",
+            "W_HI",
+            "W_CUR"
+          ],
+          "outputs": [
+            "BOOL_TZCP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TZCPP 433",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "TZCPP",
+          "api": 433,
+          "inputs": [
+            "W_LO",
+            "W_HI",
+            "W_CUR"
+          ],
+          "outputs": [
+            "BOOL_TZCPP"
+          ]
+        }
+      ]
+    }
+  ]
+}

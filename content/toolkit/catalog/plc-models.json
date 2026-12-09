@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "source": "ISPSoft 3.20 MPU header 0x10 exports (user-provided 2026-10-30)",
+  "captured_at": "2026-10-30",
+  "note": "Header code identifies the project series; it is not instruction calibration. Firmware is unknown because no real PLC was available.",
+  "groups": {
+    "ES/EX/SS": {
+      "models": [
+        "DVP-EX",
+        "DVP-ES/EC",
+        "DVP-SS"
+      ]
+    },
+    "SA/SX/SC": {
+      "models": [
+        "DVP-SA",
+        "DVP-SX",
+        "DVP-SC"
+      ]
+    },
+    "EH2/SV": {
+      "models": [
+        "DVP-EH2",
+        "DVP-SV",
+        "DVP-EH2-L"
+      ]
+    },
+    "EH3/SV2": {
+      "models": [
+        "DVP-EH3",
+        "DVP-SV2",
+        "DVP-EH3-L"
+      ]
+    },
+    "ES2/EX2": {
+      "models": [
+        "DVP-ES2",
+        "DVP-EX2",
+        "DVP-ES2-E"
+      ]
+    },
+    "SS2": {
+      "models": [
+        "DVP-SS2"
+      ]
+    },
+    "SA2/SX2": {
+      "models": [
+        "DVP-SA2",
+        "DVP-SX2"
+      ]
+    },
+    "SE": {
+      "models": [
+        "DVP-SE",
+        "DVP-SE2"
+      ]
+    }
+  },
+  "models": {
+    "DVP-EX": {
+      "code": 3,
+      "group": "ES/EX/SS",
+      "aliases": [
+        "EX"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/EX.MPU"
+    },
+    "DVP-ES/EC": {
+      "code": 4,
+      "group": "ES/EX/SS",
+      "aliases": [
+        "ES",
+        "EC",
+        "ES_EC",
+        "ES/EC"
+      ],
+      "confidence": "ambiguous",
+      "fixture": "calibration/model-codes/ES_EC.MPU",
+      "note": "Combined ES/EC label in the 3.20 header; not confirmed to mean DVP-ES alone."
+    },
+    "DVP-SS": {
+      "code": 6,
+      "group": "ES/EX/SS",
+      "aliases": [
+        "SS"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SS.MPU"
+    },
+    "DVP-ES2": {
+      "code": 8,
+      "group": "ES2/EX2",
+      "aliases": [
+        "ES2",
+        "ES2-C",
+        "ES2C",
+        "DVP-ES2-C",
+        "DVP-ES2C"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/ES2.MPU",
+      "note": "ES2-C is an ES2 variant with CANopen support. ISPSoft 3.25 has no separate ES2-C model, and the 2026-12-08 import compiled the CANopen set on DVP-ES2."
+    },
+    "DVP-EX2": {
+      "code": 9,
+      "group": "ES2/EX2",
+      "aliases": [
+        "EX2"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/EX2.MPU"
+    },
+    "DVP-SA": {
+      "code": 12,
+      "group": "SA/SX/SC",
+      "aliases": [
+        "SA"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SA.MPU"
+    },
+    "DVP-EC3-8K": {
+      "code": 13,
+      "group": null,
+      "aliases": [
+        "EC3-8K",
+        "EC38K"
+      ],
+      "confidence": "confirmed-name",
+      "fixture": "calibration/model-codes/EC38K.MPU",
+      "note": "The sample is DVP-EC3-8K only. Other EC3 variants need separate evidence."
+    },
+    "DVP-SX": {
+      "code": 14,
+      "group": "SA/SX/SC",
+      "aliases": [
+        "SX"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SX.MPU"
+    },
+    "DVP-SS2": {
+      "code": 15,
+      "group": "SS2",
+      "aliases": [
+        "SS2"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SS2.MPU"
+    },
+    "DVP-SX2": {
+      "code": 16,
+      "group": "SA2/SX2",
+      "aliases": [
+        "SX2"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SX2.MPU"
+    },
+    "DVP-SA2": {
+      "code": 17,
+      "group": "SA2/SX2",
+      "aliases": [
+        "SA2"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SA2.MPU"
+    },
+    "DVP-MC": {
+      "code": 18,
+      "group": null,
+      "aliases": [
+        "MC"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/MC.MPU",
+      "note": "Motion-controller profile; no DVP device-range group in the 3.20 CHM page."
+    },
+    "DVP-SE": {
+      "code": 19,
+      "group": "SE",
+      "aliases": [
+        "SE"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SE.MPU"
+    },
+    "DVP-EH": {
+      "code": 20,
+      "group": null,
+      "aliases": [
+        "EH"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/EH.MPU",
+      "note": "First-generation EH; the 3.20 CHM device-range page has no EH-only group."
+    },
+    "DVP-EH2": {
+      "code": 21,
+      "group": "EH2/SV",
+      "aliases": [
+        "EH2"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/EH2.MPU"
+    },
+    "DVP-SC": {
+      "code": 22,
+      "group": "SA/SX/SC",
+      "aliases": [
+        "SC"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SC.MPU"
+    },
+    "DVP-SV": {
+      "code": 23,
+      "group": "EH2/SV",
+      "aliases": [
+        "SV"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SV.MPU"
+    },
+    "DVP-EH2-L": {
+      "code": 24,
+      "group": "EH2/SV",
+      "aliases": [
+        "EH2L",
+        "EH2-L"
+      ],
+      "confidence": "provisional",
+      "fixture": "calibration/model-codes/EH2L.MPU"
+    },
+    "DVP-EH3": {
+      "code": 25,
+      "group": "EH3/SV2",
+      "aliases": [
+        "EH3"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/EH3.MPU"
+    },
+    "DVP-SV2": {
+      "code": 26,
+      "group": "EH3/SV2",
+      "aliases": [
+        "SV2"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/SV2.MPU"
+    },
+    "DVP-EH3-L": {
+      "code": 27,
+      "group": "EH3/SV2",
+      "aliases": [
+        "EH3L",
+        "EH3-L"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/EH3L.MPU"
+    },
+    "DVP-ES2-E": {
+      "code": 29,
+      "group": "ES2/EX2",
+      "aliases": [
+        "ES2E",
+        "ES2-E"
+      ],
+      "confidence": "confirmed",
+      "fixture": "calibration/model-codes/ES2E.MPU"
+    },
+    "DVP-SE2": {
+      "code": 50,
+      "group": "SE",
+      "aliases": [
+        "SE2"
+      ],
+      "confidence": "provisional",
+      "fixture": "calibration/model-codes/SE2.MPU"
+    }
+  },
+  "unresolved": [
+    "DVP-ES3",
+    "DVP-ES3-TEC",
+    "DVP-EX3",
+    "DVP-SX3",
+    "DVP-SV3"
+  ]
+}

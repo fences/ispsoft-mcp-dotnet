@@ -1,0 +1,125 @@
+{
+  "name": "CAL_MUL_DIV",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "WI_IN1",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "WI_IN2",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DIV16_OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "MUL16_OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    },
+    {
+      "name": "DW_IN1",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DW_IN2",
+      "type": "DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "MUL32_OUT",
+      "type": "DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": "0"
+    }
+  ],
+  "networks": [
+    {
+      "title": "DIV16",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DIV16",
+          "api": 16,
+          "inputs": [
+            "WI_IN1",
+            "WI_IN2"
+          ],
+          "outputs": [
+            "DIV16_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MUL16",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MUL16",
+          "api": 12,
+          "inputs": [
+            "WI_IN1",
+            "WI_IN2"
+          ],
+          "outputs": [
+            "MUL16_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MUL32",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MUL32",
+          "api": 14,
+          "inputs": [
+            "DW_IN1",
+            "DW_IN2"
+          ],
+          "outputs": [
+            "MUL32_OUT"
+          ]
+        }
+      ]
+    }
+  ]
+}

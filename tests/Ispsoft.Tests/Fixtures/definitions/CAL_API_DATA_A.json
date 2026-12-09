@@ -1,0 +1,190 @@
+{
+  "name": "CAL_API_DATA_A",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "WSUM 500",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WSUM",
+          "api": 500,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WSUMP 501",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WSUMP",
+          "api": 501,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DWSUM 502",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DWSUM",
+          "api": 502,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DWSUMP 503",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DWSUMP",
+          "api": 503,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LRC 277",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "LRC",
+          "api": 277,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LRCP 278",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "LRCP",
+          "api": 278,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CRC 279",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CRC",
+          "api": 279,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CRCP 280",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CRCP",
+          "api": 280,
+          "inputs": [
+            "D0",
+            "4"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    }
+  ]
+}

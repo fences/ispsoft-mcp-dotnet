@@ -1,0 +1,44 @@
+{
+  "name": "CAL_API_INTERLEAVED_I",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "REFF 162",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "REFF",
+          "api": 162,
+          "inputs": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "REFFP 163",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "REFFP",
+          "api": 163,
+          "inputs": [
+            "1"
+          ]
+        }
+      ]
+    }
+  ]
+}

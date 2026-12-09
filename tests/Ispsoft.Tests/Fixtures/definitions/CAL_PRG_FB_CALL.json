@@ -1,0 +1,55 @@
+{
+  "name": "Prog0",
+  "kind": "prg",
+  "variables": [
+    {
+      "name": "FB_MOTOR_YD0",
+      "type": "FB_MOTOR_YD",
+      "scope": "VAR",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "modified": true,
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        },
+        {
+          "kind": "fbcall",
+          "symbol": "FB_MOTOR_YD",
+          "instance": "FB_MOTOR_YD0",
+          "inputs": [
+            "X0",
+            "X1",
+            "X2",
+            "X3",
+            "X4",
+            "X5",
+            "M1013",
+            "3",
+            "3",
+            "3"
+          ],
+          "outputs": [
+            "Y0",
+            "Y1",
+            "Y2",
+            "Y3",
+            "Y4",
+            "D10"
+          ]
+        }
+      ],
+      "out": [
+        {
+          "kind": "out",
+          "device": "Y0"
+        }
+      ]
+    }
+  ]
+}

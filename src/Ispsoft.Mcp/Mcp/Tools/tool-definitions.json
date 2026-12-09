@@ -1,0 +1,311 @@
+[
+  {
+    "name": "health",
+    "title": "Health & readiness",
+    "description": "Report the server, toolkit, runtime, catalog and plan-store status. Call this first after configuration changes.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "catalog",
+    "title": "Catalog lookup",
+    "description": "Read the verified ISPSoft catalog index, or one full instruction entry with instruction=NAME. This is the only source of truth for TYPE, SYMB, API_NUM and verified status. The index includes target_cpu, family_columns, family_blocked and family_unrecorded from catalog/instruction-families.csv; do not use instructions listed in family_blocked for the configured target CPU.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "instruction": { "type": "string", "description": "Optional mnemonic, for example MOV or SFTR." },
+        "targetCpu": { "type": "string", "description": "Optional exact model override for this call, for example DVP-SX2." }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "help",
+    "title": "Instruction help",
+    "description": "Look up CHM-derived operand metadata (data types, device ranges, constants, help page) for an instruction. Documentation only; catalog remains the source of truth for encoding.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "instruction": { "type": "string" },
+        "role": { "type": "string", "description": "Optional operand role, for example S1 or D." }
+      },
+      "required": ["instruction"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "device_range",
+    "title": "Device range lookup",
+    "description": "Look up the documented X/Y/M/S/D/T/C range and timer/counter band for the configured target CPU, or the covered span of a Kn bit-device combination such as K4Y0 (K1..K8 groups of four bits). Use it before choosing T/C or global device addresses.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "device": { "type": "string", "description": "For example T200, C235, X17, M1012, D100 or K4Y0." },
+        "targetCpu": { "type": "string", "description": "Optional exact model override for this call." }
+      },
+      "required": ["device"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "special_register",
+    "title": "Special register lookup",
+    "description": "Look up a Delta special M/D register by address or name, including curated timing/scope and CHM notes for the configured target CPU. Special registers are global and cannot be used inside an FB.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": { "type": "string", "description": "For example M1000, M1012, D1000, RTC." },
+        "targetCpu": { "type": "string" }
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "read_doc",
+    "title": "Read toolkit document",
+    "description": "Read one toolkit document (AGENTS.md, README.md, tools/README.md, calibration/README.md, docs/01..08, docs/20, docs/21). Large documents return a table of contents first; pass section or offset/limit for one part.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "For example \"00\", \"docs/07-FBU-VIEWER.md\", \"AGENTS.md\"." },
+        "section": { "type": "string" },
+        "offset": { "type": "number" },
+        "limit": { "type": "number" }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "decode_package",
+    "title": "Decode ISPSoft package",
+    "description": "Decode an existing .FBU/.MPU/.FCU/.CLU and return a summary of POU properties, variables and networks. Set includeText=true to include the decoded source.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "includeText": { "type": "boolean" }
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "decode_isp",
+    "title": "Decode ISPSoft project",
+    "description": "Decode an unprotected Delta ISPSoft .isp/.bak project container and return its properties and POU inventory. Use pou=NAME to read one POU, or includeText=true for the whole project source; large text supports offset/limit. Read-only; never writes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string", "description": "Absolute or workspace-relative .isp/.bak path." },
+        "pou": { "type": "string", "description": "Optional POU name; return that POU's source instead of the whole project." },
+        "includeText": { "type": "boolean", "description": "Return the decoded project source (default false)." },
+        "offset": { "type": "number", "description": "Start character offset for the returned text." },
+        "limit": { "type": "number", "description": "Maximum characters to return (default 200000, max 500000)." }
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "list_definitions",
+    "title": "List POU definitions",
+    "description": "List existing POU definitions in the shared work fbs/ and prgs/ folders. Read-only; definitions may come from earlier sessions and are references, not verified code.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "read_definition",
+    "title": "Read POU definition",
+    "description": "Read an existing fbs/<NAME>.json or prgs/<NAME>.json definition with provenance. Read-only; never builds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["fb", "prg"] }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "read_build_output",
+    "title": "Read generated source",
+    "description": "Read the generated <NAME>.src.txt. Pass planId to read the staging output of a built plan; otherwise the configured final output folder is used.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "planId": { "type": "string" }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "validate_definition",
+    "title": "Validate JSON definition",
+    "description": "Validate JSON definition content (schema + reserved-name checks) without writing it. For a Program it also runs the device-range/special-register preflight. This is not a full build; build_plan runs the catalog gate.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "Complete JSON POU definition text (pou-definition.schema.json)." },
+        "name": { "type": "string", "description": "POU name for reserved-name checks." },
+        "kind": { "type": "string", "enum": ["fb", "prg"] },
+        "targetCpu": { "type": "string", "description": "Optional exact model override for the Program device preflight." }
+      },
+      "required": ["content"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "validate_source",
+    "title": "Validate ladder source",
+    "description": "Run the catalog/rules gate on generated .src text. This is the same gate used after a build; use it to debug gate violations without writing a package.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "srcText": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["fb", "prg"] },
+        "strictFbInterfaces": { "type": "boolean" },
+        "targetCpu": { "type": "string", "description": "Optional exact model override for the instruction-family checks." },
+        "fbInterfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "inputs": { "type": "array", "items": { "type": "object" } },
+              "outputs": { "type": "array", "items": { "type": "object" } }
+            },
+            "required": ["name", "inputs", "outputs"]
+          }
+        }
+      },
+      "required": ["srcText"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "run_regression",
+    "title": "Run regression suite",
+    "description": "Run the toolkit encoder and instruction regression tests. Read-only but can take several minutes.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "prepare_plan",
+    "title": "Prepare build plan",
+    "description": "Validate and write a JSON POU definition to the work fbs/prgs folder, then return a one-time planId and planHash. This does not build. Call build_plan with the planId and hash. Requires ISPSOFT_MODE=write and an existing definition overwrite approval when the file changes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["fb", "prg"] },
+        "content": { "type": "string", "description": "Complete JSON POU definition text (pou-definition.schema.json)." },
+        "targetCpu": {
+          "type": "string",
+          "description": "Exact CPU model for this plan (for example DVP-SS2 or DVP-SX2). Required when the server target is \"auto\"."
+        },
+        "reason": { "type": "string" },
+        "overwrite": { "type": "boolean", "description": "Replace an existing definition with different content." },
+        "devicePlan": {
+          "type": "array",
+          "description": "Required for a Program: every device address or Kn token the definition uses, with its symbol/purpose. A bit-device combination such as K4Y0 is one entry and covers the devices it spans.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "address": { "type": "string", "description": "For example M650, D320, T2, or K4Y0." },
+              "symbol": { "type": "string" },
+              "purpose": { "type": "string" }
+            },
+            "required": ["address"]
+          }
+        },
+        "fbInterfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "inputs": { "type": "array", "items": { "type": "object" } },
+              "outputs": { "type": "array", "items": { "type": "object" } }
+            },
+            "required": ["name", "inputs", "outputs"]
+          }
+        }
+      },
+      "required": ["name", "kind", "content"],
+      "additionalProperties": false
+    },
+    "annotations": { "destructiveHint": true, "idempotentHint": false }
+  },
+  {
+    "name": "build_plan",
+    "title": "Build and verify plan",
+    "description": "Build one prepared plan with the encoder (round-trip verified) and the catalog gate. The output goes to a staging folder inside the work root; nothing is copied to the final output folder. Requires a valid planId and the same planHash.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "planId": { "type": "string" },
+        "expectHash": { "type": "string", "description": "The planHash returned by prepare_plan." },
+        "template": { "type": "string" }
+      },
+      "required": ["planId"],
+      "additionalProperties": false
+    },
+    "annotations": { "destructiveHint": true, "idempotentHint": false }
+  },
+  {
+    "name": "deliver_plan",
+    "title": "Deliver build artifacts",
+    "description": "Copy the two verified artifacts of a built plan to the final output folder. Requires approve=true, a valid planId and the matching planHash. This is the only tool that writes the final .FBU/.MPU and .src.txt.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "planId": { "type": "string" },
+        "expectHash": { "type": "string" },
+        "approve": { "type": "boolean", "description": "Must be true. The client should also require an approval prompt for this tool." },
+        "overwrite": { "type": "boolean", "description": "Replace existing output files with different hashes." }
+      },
+      "required": ["planId", "approve"],
+      "additionalProperties": false
+    },
+    "annotations": { "destructiveHint": true, "idempotentHint": false }
+  },
+  {
+    "name": "plan_status",
+    "title": "Plan status",
+    "description": "Return the status of one planId or list recent plans.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "planId": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "discard_plan",
+    "title": "Discard plan",
+    "description": "Delete a plan record and its staging directory. This does not delete the definition in fbs/prgs or any delivered output.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "planId": { "type": "string" } },
+      "required": ["planId"],
+      "additionalProperties": false
+    },
+    "annotations": { "destructiveHint": true, "idempotentHint": true }
+  }
+]

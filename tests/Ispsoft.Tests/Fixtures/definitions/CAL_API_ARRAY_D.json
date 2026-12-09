@@ -1,0 +1,78 @@
+{
+  "name": "CAL_API_ARRAY_D",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "PID 247",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PID",
+          "api": 247,
+          "inputs": [
+            "D600",
+            "D601",
+            "D610"
+          ],
+          "outputs": [
+            "D630"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPID 248",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPID",
+          "api": 248,
+          "inputs": [
+            "D640",
+            "D642",
+            "D650"
+          ],
+          "outputs": [
+            "D672"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DHSZ 167",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DHSZ",
+          "api": 167,
+          "inputs": [
+            "1000",
+            "2000",
+            "C200"
+          ],
+          "outputs": [
+            "M0"
+          ]
+        }
+      ]
+    }
+  ]
+}

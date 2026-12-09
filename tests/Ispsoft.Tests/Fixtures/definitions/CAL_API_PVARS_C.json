@@ -1,0 +1,295 @@
+{
+  "name": "CAL_API_PVARS_C",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "RUN",
+      "type": "BOOL",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_A",
+      "type": "WORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "D_A",
+      "type": "DWORD",
+      "scope": "VAR_INPUT"
+    },
+    {
+      "name": "W_B",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_B",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "W_C",
+      "type": "WORD",
+      "scope": "VAR_IN_OUT"
+    },
+    {
+      "name": "D_C",
+      "type": "DWORD",
+      "scope": "VAR_IN_OUT"
+    }
+  ],
+  "networks": [
+    {
+      "title": "INCP 77",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "INCP",
+          "api": 77,
+          "inputs": [
+            "W_B"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DINCP 79",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DINCP",
+          "api": 79,
+          "inputs": [
+            "D_B"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DECP 81",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DECP",
+          "api": 81,
+          "inputs": [
+            "W_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDECP 83",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDECP",
+          "api": 83,
+          "inputs": [
+            "D_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WANDP 85",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WANDP",
+          "api": 85,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DANDP 87",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DANDP",
+          "api": 87,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "D_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WORP 89",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WORP",
+          "api": 89,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DORP 91",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DORP",
+          "api": 91,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "D_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WXORP 93",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "WXORP",
+          "api": 93,
+          "inputs": [
+            "W_A",
+            "W_B"
+          ],
+          "outputs": [
+            "W_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DXORP 95",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DXORP",
+          "api": 95,
+          "inputs": [
+            "D_A",
+            "D_B"
+          ],
+          "outputs": [
+            "D_C"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "NEGP 97",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "NEGP",
+          "api": 97,
+          "inputs": [
+            "W_B"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DNEGP 99",
+      "root": [
+        {
+          "kind": "no",
+          "device": "RUN"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DNEGP",
+          "api": 99,
+          "inputs": [
+            "D_B"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "name": "CAL_API_DATA_B",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "GPS 405",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "GPS",
+          "api": 405,
+          "inputs": [
+            "D0"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DSPA 406",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DSPA",
+          "api": 406,
+          "inputs": [
+            "D0"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CSFO 422",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CSFO",
+          "api": 422,
+          "inputs": [
+            "X0",
+            "D0"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "COPRW 499",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "COPRW",
+          "api": 499,
+          "inputs": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "D0"
+          ],
+          "outputs": [
+            "M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ASDRW 281",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ASDRW",
+          "api": 281,
+          "inputs": [
+            "D0",
+            "1"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MEMW 374",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MEMW",
+          "api": 374,
+          "inputs": [
+            "D2000",
+            "10",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MEMWP 375",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MEMWP",
+          "api": 375,
+          "inputs": [
+            "D2000",
+            "10",
+            "4"
+          ]
+        }
+      ]
+    }
+  ]
+}

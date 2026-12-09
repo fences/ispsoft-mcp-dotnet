@@ -1,0 +1,207 @@
+{
+  "name": "CAL_KN_OPERANDS",
+  "kind": "prg",
+  "enEno": false,
+  "version": "",
+  "networks": [
+    {
+      "title": "KNX_SRC_BIN_8",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BIN",
+          "api": 52,
+          "inputs": [
+            "K2X0"
+          ],
+          "outputs": [
+            "D0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNY_DST_BCD_16",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BCD",
+          "api": 48,
+          "inputs": [
+            "D0"
+          ],
+          "outputs": [
+            "K4Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNM_SRC_MOV_8",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "K2M0"
+          ],
+          "outputs": [
+            "D1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNY_DST_MOV_8",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "MOV",
+          "api": 28,
+          "inputs": [
+            "D1"
+          ],
+          "outputs": [
+            "K2Y20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNX_KNM_CML_4",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CML",
+          "api": 34,
+          "inputs": [
+            "K1X0"
+          ],
+          "outputs": [
+            "K1M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNY_SRC_CML_4",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "CML",
+          "api": 34,
+          "inputs": [
+            "K1Y14"
+          ],
+          "outputs": [
+            "D2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BMOV_KN_3NIB",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BMOV",
+          "api": 38,
+          "inputs": [
+            "K1M10",
+            "3"
+          ],
+          "outputs": [
+            "K1Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNM_SRC_32   ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBIN",
+          "api": 54,
+          "inputs": [
+            "K8M32"
+          ],
+          "outputs": [
+            "D10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNM_DST_32  ",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DBCD",
+          "api": 50,
+          "inputs": [
+            "D10"
+          ],
+          "outputs": [
+            "K8M64"
+          ]
+        }
+      ]
+    }
+  ]
+}

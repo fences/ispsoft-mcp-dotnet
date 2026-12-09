@@ -1,0 +1,190 @@
+{
+  "name": "CAL_API_COMM_B",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "DHSCS 165",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DHSCS",
+          "api": 165,
+          "inputs": [
+            "1000",
+            "C200"
+          ],
+          "outputs": [
+            "M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DHSCR 166",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DHSCR",
+          "api": 166,
+          "inputs": [
+            "1000",
+            "C200"
+          ],
+          "outputs": [
+            "M0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PWM 171",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PWM",
+          "api": 171,
+          "inputs": [
+            "1000",
+            "500"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PLSR 172",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "PLSR",
+          "api": 172,
+          "inputs": [
+            "1000",
+            "500",
+            "100"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPLSR 173",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPLSR",
+          "api": 173,
+          "inputs": [
+            "1000",
+            "500",
+            "100"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPLSY 170",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPLSY",
+          "api": 170,
+          "inputs": [
+            "1000",
+            "500"
+          ],
+          "outputs": [
+            "Y0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPRUN 231",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPRUN",
+          "api": 231,
+          "inputs": [
+            "K4M0"
+          ],
+          "outputs": [
+            "K4M10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPRUNP 232",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPRUNP",
+          "api": 232,
+          "inputs": [
+            "K4M0"
+          ],
+          "outputs": [
+            "K4M10"
+          ]
+        }
+      ]
+    }
+  ]
+}

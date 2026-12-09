@@ -1,0 +1,100 @@
+{
+  "name": "CAL_API_POS_B",
+  "kind": "prg",
+  "networks": [
+    {
+      "title": "DDRVA 418",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDRVA",
+          "api": 418,
+          "inputs": [
+            "20000",
+            "2000"
+          ],
+          "outputs": [
+            "Y0",
+            "Y1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DDRVI 416",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DDRVI",
+          "api": 416,
+          "inputs": [
+            "20000",
+            "2000"
+          ],
+          "outputs": [
+            "Y2",
+            "Y3"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DPLSV 414",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DPLSV",
+          "api": 414,
+          "inputs": [
+            "20000"
+          ],
+          "outputs": [
+            "Y0",
+            "Y1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DABSR 410",
+      "root": [
+        {
+          "kind": "no",
+          "device": "M1000"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DABSR",
+          "api": 410,
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "Y4",
+            "D200"
+          ]
+        }
+      ]
+    }
+  ]
+}

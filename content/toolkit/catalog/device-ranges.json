@@ -1,0 +1,714 @@
+{
+  "source": "ISP_Instruction_ENG.chm#654.html",
+  "source_version": "3.20",
+  "note": "Documentation-derived device totals only; FB instance memory mapping is project-specific. Cross-checked for ES2/EX2, SS2, SA2/SX2 and SE against the 2018 DVP programming manual.",
+  "series": {
+    "ES/EX/SS": {
+      "models": [
+        "DVP-EX",
+        "DVP-ES/EC",
+        "DVP-SS"
+      ],
+      "D": 600,
+      "ranges": {
+        "X": "X0~X177 (octal)",
+        "Y": "Y0~Y177 (octal)",
+        "M": "M0~M1279",
+        "S": "S0~S127",
+        "T": "T0~T127",
+        "C": "C0~C127, C235~C254",
+        "D": "D0~D599, D1000~D1311"
+      },
+      "notes": [
+        "Device totals from the 3.20 CHM Device Range page, table ES/EX/SS."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T63",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T64~T126",
+          "resolution_ms": 100,
+          "note": "Becomes 10 ms when M1028 is ON."
+        },
+        {
+          "range": "T127",
+          "resolution_ms": 1
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C127",
+          "bits": 16,
+          "direction": "up",
+          "note": "C112~C127 are latched."
+        },
+        {
+          "range": "C235~C238",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 1 input."
+        },
+        {
+          "range": "C241~C242",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 1 input."
+        },
+        {
+          "range": "C244",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 1 input."
+        },
+        {
+          "range": "C246~C247",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 2 inputs."
+        },
+        {
+          "range": "C249",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 2 inputs."
+        },
+        {
+          "range": "C251~C252",
+          "bits": 32,
+          "high_speed": true,
+          "note": "2-phase 2 inputs."
+        },
+        {
+          "range": "C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "2-phase 2 inputs."
+        }
+      ],
+      "bands_source": "ISP_Instruction_ENG.chm Device Range (654.html)"
+    },
+    "SA/SX/SC": {
+      "models": [
+        "DVP-SA",
+        "DVP-SX",
+        "DVP-SC"
+      ],
+      "D": 5000,
+      "ranges": {
+        "X": "X0~X177 (octal)",
+        "Y": "Y0~Y177 (octal)",
+        "M": "M0~M4095",
+        "S": "S0~S1023",
+        "T": "T0~T255",
+        "C": "C0~C255",
+        "D": "D0~D9999"
+      },
+      "notes": [
+        "SX v3.0+ supports 10,000 D. SC has extra high-speed counters.",
+        "DVP-SC has its own counter bands; see model_overrides."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T199",
+          "resolution_ms": 100,
+          "note": "T192~T199 are reserved for subroutines."
+        },
+        {
+          "range": "T200~T239",
+          "resolution_ms": 10
+        },
+        {
+          "range": "T240~T245",
+          "resolution_ms": 10,
+          "accumulative": true
+        },
+        {
+          "range": "T246~T249",
+          "resolution_ms": 1,
+          "accumulative": true
+        },
+        {
+          "range": "T250~T255",
+          "resolution_ms": 100,
+          "accumulative": true
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C199",
+          "bits": 16,
+          "direction": "up",
+          "note": "C96~C199 are latched."
+        },
+        {
+          "range": "C200~C234",
+          "bits": 32,
+          "direction": "up/down",
+          "note": "C216~C234 are latched."
+        },
+        {
+          "range": "C235~C244",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 1 input."
+        },
+        {
+          "range": "C246~C249",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 2 inputs."
+        },
+        {
+          "range": "C251~C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "2-phase 2 inputs."
+        }
+      ],
+      "bands_source": "ISP_Instruction_ENG.chm Device Range (654.html)",
+      "model_overrides": {
+        "DVP-SC": {
+          "counter_bands": [
+            {
+              "range": "C0~C199",
+              "bits": 16,
+              "direction": "up",
+              "note": "C96~C199 are latched."
+            },
+            {
+              "range": "C200~C234",
+              "bits": 32,
+              "direction": "up/down",
+              "note": "C216~C234 are latched."
+            },
+            {
+              "range": "C235~C245",
+              "bits": 32,
+              "high_speed": true,
+              "note": "1-phase 1 input."
+            },
+            {
+              "range": "C246~C250",
+              "bits": 32,
+              "high_speed": true,
+              "note": "1-phase 2 inputs."
+            },
+            {
+              "range": "C251~C255",
+              "bits": 32,
+              "high_speed": true,
+              "note": "2-phase 2 inputs."
+            }
+          ],
+          "notes": [
+            "DVP-SC high-speed counters extend to C245, C250 and C255 (19 points)."
+          ]
+        }
+      }
+    },
+    "EH2/SV": {
+      "models": [
+        "DVP-EH2",
+        "DVP-SV",
+        "DVP-EH2-L"
+      ],
+      "D": 10000,
+      "ranges": {
+        "X": "X0~X377 (octal)",
+        "Y": "Y0~Y377 (octal)",
+        "M": "M0~M4095",
+        "S": "S0~S1023",
+        "T": "T0~T255",
+        "C": "C0~C254",
+        "D": "D0~D9999"
+      },
+      "notes": [
+        "Device totals from the 3.20 CHM Device Range page, table EH2/SV."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T199",
+          "resolution_ms": 100,
+          "note": "T192~T199 are reserved for subroutines."
+        },
+        {
+          "range": "T200~T239",
+          "resolution_ms": 10
+        },
+        {
+          "range": "T240~T245",
+          "resolution_ms": 10,
+          "accumulative": true
+        },
+        {
+          "range": "T246~T249",
+          "resolution_ms": 1,
+          "accumulative": true
+        },
+        {
+          "range": "T250~T255",
+          "resolution_ms": 100,
+          "accumulative": true
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C199",
+          "bits": 16,
+          "direction": "up",
+          "note": "C100~C199 are latched."
+        },
+        {
+          "range": "C200~C234",
+          "bits": 32,
+          "direction": "up/down",
+          "note": "C220~C234 are latched."
+        },
+        {
+          "range": "C235~C244",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 1 input."
+        },
+        {
+          "range": "C246~C249",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 2 inputs."
+        },
+        {
+          "range": "C251~C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "2-phase 2 inputs."
+        }
+      ],
+      "bands_source": "ISP_Instruction_ENG.chm Device Range (654.html)"
+    },
+    "EH3/SV2": {
+      "models": [
+        "DVP-EH3",
+        "DVP-SV2",
+        "DVP-EH3-L"
+      ],
+      "D": 12000,
+      "ranges": {
+        "X": "X0~X377 (octal)",
+        "Y": "Y0~Y377 (octal)",
+        "M": "M0~M4095",
+        "S": "S0~S1023",
+        "T": "T0~T255",
+        "C": "C0~C254",
+        "D": "D0~D11999"
+      },
+      "notes": [
+        "Device totals from the 3.20 CHM Device Range page, table EH3/SV2."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T199",
+          "resolution_ms": 100,
+          "note": "T192~T199 are reserved for subroutines."
+        },
+        {
+          "range": "T200~T239",
+          "resolution_ms": 10
+        },
+        {
+          "range": "T240~T245",
+          "resolution_ms": 10,
+          "accumulative": true
+        },
+        {
+          "range": "T246~T249",
+          "resolution_ms": 1,
+          "accumulative": true
+        },
+        {
+          "range": "T250~T255",
+          "resolution_ms": 100,
+          "accumulative": true
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C199",
+          "bits": 16,
+          "direction": "up",
+          "note": "C100~C199 are latched."
+        },
+        {
+          "range": "C200~C234",
+          "bits": 32,
+          "direction": "up/down",
+          "note": "C220~C234 are latched."
+        },
+        {
+          "range": "C235~C244",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 1 input."
+        },
+        {
+          "range": "C246~C249",
+          "bits": 32,
+          "high_speed": true,
+          "note": "1-phase 2 inputs."
+        },
+        {
+          "range": "C251~C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "2-phase 2 inputs."
+        }
+      ],
+      "bands_source": "ISP_Instruction_ENG.chm Device Range (654.html)"
+    },
+    "ES2/EX2": {
+      "models": [
+        "DVP-ES2",
+        "DVP-EX2",
+        "DVP-ES2-E"
+      ],
+      "D": 10000,
+      "ranges": {
+        "X": "X0~X377 (octal)",
+        "Y": "Y0~Y377 (octal)",
+        "M": "M0~M4095",
+        "S": "S0~S1023",
+        "T": "T0~T255",
+        "C": "C0~C254",
+        "D": "D0~D9999"
+      },
+      "notes": [
+        "Cross-checked against the DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual memory map."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T63",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T64~T126",
+          "resolution_ms": 100,
+          "note": "Becomes 10 ms when M1028 is ON."
+        },
+        {
+          "range": "T128~T183",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T184~T199",
+          "resolution_ms": 100,
+          "note": "Reserved for subroutines."
+        },
+        {
+          "range": "T200~T239",
+          "resolution_ms": 10,
+          "note": "Becomes 1 ms when M1038 is ON."
+        },
+        {
+          "range": "T240~T245",
+          "resolution_ms": 10,
+          "accumulative": true
+        },
+        {
+          "range": "T127",
+          "resolution_ms": 1
+        },
+        {
+          "range": "T246~T249",
+          "resolution_ms": 1,
+          "accumulative": true
+        },
+        {
+          "range": "T250~T255",
+          "resolution_ms": 100,
+          "accumulative": true
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C199",
+          "bits": 16,
+          "direction": "up",
+          "note": "C112~C127 are latched."
+        },
+        {
+          "range": "C200~C231",
+          "bits": 32,
+          "direction": "up/down",
+          "note": "C224~C231 are latched."
+        },
+        {
+          "range": "C232~C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "C232~C234 are software 2-phase; C235~C254 are hardware high-speed."
+        }
+      ],
+      "bands_source": "2018 programming manual 2.1 ES2/EX2 memory map (PDF page 33)"
+    },
+    "SS2": {
+      "models": [
+        "DVP-SS2"
+      ],
+      "D": 5000,
+      "ranges": {
+        "X": "X0~X377 (octal)",
+        "Y": "Y0~Y377 (octal)",
+        "M": "M0~M4095",
+        "S": "S0~S1023",
+        "T": "T0~T255",
+        "C": "C0~C254",
+        "D": "D0~D4999"
+      },
+      "notes": [
+        "Cross-checked against the 2018 programming manual memory map."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T63",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T64~T126",
+          "resolution_ms": 100,
+          "note": "Becomes 10 ms when M1028 is ON."
+        },
+        {
+          "range": "T128~T183",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T184~T199",
+          "resolution_ms": 100,
+          "note": "Reserved for subroutines."
+        },
+        {
+          "range": "T200~T239",
+          "resolution_ms": 10,
+          "note": "Becomes 1 ms when M1038 is ON."
+        },
+        {
+          "range": "T240~T245",
+          "resolution_ms": 10,
+          "accumulative": true
+        },
+        {
+          "range": "T127",
+          "resolution_ms": 1
+        },
+        {
+          "range": "T246~T249",
+          "resolution_ms": 1,
+          "accumulative": true
+        },
+        {
+          "range": "T250~T255",
+          "resolution_ms": 100,
+          "accumulative": true
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C199",
+          "bits": 16,
+          "direction": "up",
+          "note": "C112~C127 are latched."
+        },
+        {
+          "range": "C200~C232",
+          "bits": 32,
+          "direction": "up/down",
+          "note": "C224~C232 are latched."
+        },
+        {
+          "range": "C233~C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "C233~C234 are software 2-phase; C235~C254 are hardware high-speed."
+        }
+      ],
+      "bands_source": "2018 programming manual 2.2 SS2 memory map (PDF page 35)"
+    },
+    "SA2/SX2": {
+      "models": [
+        "DVP-SA2",
+        "DVP-SX2"
+      ],
+      "D": 10000,
+      "ranges": {
+        "X": "X0~X377 (octal)",
+        "Y": "Y0~Y377 (octal)",
+        "M": "M0~M4095",
+        "S": "S0~S1023",
+        "T": "T0~T255",
+        "C": "C0~C254",
+        "D": "D0~D9799"
+      },
+      "notes": [
+        "Cross-checked against the 2018 programming manual memory map.",
+        "The 3.20 CHM table lists 10,000 D words (the previous snapshot had 5,000)."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T63",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T64~T126",
+          "resolution_ms": 100,
+          "note": "Becomes 10 ms when M1028 is ON."
+        },
+        {
+          "range": "T128~T183",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T184~T199",
+          "resolution_ms": 100,
+          "note": "Reserved for subroutines."
+        },
+        {
+          "range": "T200~T239",
+          "resolution_ms": 10,
+          "note": "Becomes 1 ms when M1038 is ON."
+        },
+        {
+          "range": "T240~T245",
+          "resolution_ms": 10,
+          "accumulative": true
+        },
+        {
+          "range": "T127",
+          "resolution_ms": 1
+        },
+        {
+          "range": "T246~T249",
+          "resolution_ms": 1,
+          "accumulative": true
+        },
+        {
+          "range": "T250~T255",
+          "resolution_ms": 100,
+          "accumulative": true
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C199",
+          "bits": 16,
+          "direction": "up",
+          "note": "C112~C127 are latched."
+        },
+        {
+          "range": "C200~C232",
+          "bits": 32,
+          "direction": "up/down",
+          "note": "C224~C232 are latched."
+        },
+        {
+          "range": "C233~C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "C233~C234 are software 2-phase; C235~C254 are hardware high-speed."
+        }
+      ],
+      "bands_source": "2018 programming manual 2.3 SA2/SX2 memory map (PDF page 37)"
+    },
+    "SE": {
+      "models": [
+        "DVP-SE",
+        "DVP-SE2"
+      ],
+      "D": 12000,
+      "ranges": {
+        "X": "X0~X377 (octal)",
+        "Y": "Y0~Y377 (octal)",
+        "M": "M0~M4095",
+        "S": "S0~S1023",
+        "T": "T0~T255",
+        "C": "C0~C254",
+        "D": "D0~D11999"
+      },
+      "notes": [
+        "Cross-checked against the 2018 programming manual memory map.",
+        "C232, C249 and C250 are not listed as counters in the SE memory map."
+      ],
+      "timer_bands": [
+        {
+          "range": "T0~T63",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T64~T126",
+          "resolution_ms": 100,
+          "note": "Becomes 10 ms when M1028 is ON."
+        },
+        {
+          "range": "T128~T183",
+          "resolution_ms": 100
+        },
+        {
+          "range": "T184~T199",
+          "resolution_ms": 100,
+          "note": "Reserved for subroutines."
+        },
+        {
+          "range": "T200~T239",
+          "resolution_ms": 10,
+          "note": "Becomes 1 ms when M1038 is ON."
+        },
+        {
+          "range": "T240~T245",
+          "resolution_ms": 10,
+          "accumulative": true
+        },
+        {
+          "range": "T127",
+          "resolution_ms": 1
+        },
+        {
+          "range": "T246~T249",
+          "resolution_ms": 1,
+          "accumulative": true
+        },
+        {
+          "range": "T250~T255",
+          "resolution_ms": 100,
+          "accumulative": true
+        }
+      ],
+      "counter_bands": [
+        {
+          "range": "C0~C199",
+          "bits": 16,
+          "direction": "up",
+          "note": "C112~C127 are latched."
+        },
+        {
+          "range": "C200~C231",
+          "bits": 32,
+          "direction": "up/down",
+          "note": "C224~C231 are latched."
+        },
+        {
+          "range": "C233~C248",
+          "bits": 32,
+          "high_speed": true,
+          "note": "C233~C234 are software 2-phase; C235~C248 are hardware 1-phase 2-input."
+        },
+        {
+          "range": "C251~C254",
+          "bits": 32,
+          "high_speed": true,
+          "note": "2-phase 2 inputs."
+        }
+      ],
+      "bands_source": "2018 programming manual 2.4 SE memory map (PDF page 39)"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "name": "CAL_RANGE_V2",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "SI_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "SMOV_OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "SF_IN",
+      "type": "WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "FMOV_OUT",
+      "type": "WORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "DFMOV_IN",
+      "type": "ARRAY [3] OF DWORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DFMOV_OUT",
+      "type": "ARRAY [3] OF DWORD",
+      "scope": "VAR_OUTPUT",
+      "initial": ""
+    },
+    {
+      "name": "ZRST_IN_ADDRESS_ARR",
+      "type": "ARRAY [8] OF DWORD",
+      "scope": "VAR_IN_OUT",
+      "initial": ""
+    },
+    {
+      "name": "ZRST_SCALAR_START",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": ""
+    },
+    {
+      "name": "ZRST_SCALAR_END",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "SMOV",
+          "api": 32,
+          "inputs": [
+            "SI_IN",
+            "1",
+            "3",
+            "2"
+          ],
+          "outputs": [
+            "SMOV_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "FMOV",
+          "api": 40,
+          "inputs": [
+            "SF_IN",
+            "1"
+          ],
+          "outputs": [
+            "FMOV_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "DFMOV",
+          "api": 42,
+          "inputs": [
+            "DFMOV_IN",
+            "3"
+          ],
+          "outputs": [
+            "DFMOV_OUT"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZRST",
+          "api": 130,
+          "inputs": [
+            "ZRST_IN_ADDRESS_ARR[0]",
+            "ZRST_IN_ADDRESS_ARR[7]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "ZRST",
+          "api": 130,
+          "inputs": [
+            "ZRST_SCALAR_START",
+            "ZRST_SCALAR_END"
+          ]
+        }
+      ]
+    }
+  ]
+}

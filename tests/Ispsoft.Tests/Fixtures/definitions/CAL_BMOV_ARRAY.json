@@ -1,0 +1,78 @@
+{
+  "name": "CAL_BMOV_ARRAY",
+  "kind": "fb",
+  "variables": [
+    {
+      "name": "ENABLE",
+      "type": "BOOL",
+      "scope": "VAR",
+      "initial": "FALSE"
+    },
+    {
+      "name": "SOURCE",
+      "type": "ARRAY [4] OF WORD",
+      "scope": "VAR_INPUT",
+      "initial": ""
+    },
+    {
+      "name": "DEST",
+      "type": "ARRAY [4] OF WORD",
+      "scope": "VAR_IN_OUT",
+      "initial": ""
+    },
+    {
+      "name": "COUNT",
+      "type": "WORD",
+      "scope": "VAR",
+      "initial": ""
+    }
+  ],
+  "networks": [
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BMOV",
+          "api": 38,
+          "inputs": [
+            "SOURCE",
+            "4"
+          ],
+          "outputs": [
+            "DEST[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "",
+      "root": [
+        {
+          "kind": "no",
+          "device": "ENABLE"
+        }
+      ],
+      "out": [
+        {
+          "kind": "inst",
+          "symbol": "BMOV",
+          "api": 38,
+          "inputs": [
+            "SOURCE",
+            "COUNT"
+          ],
+          "outputs": [
+            "DEST[1]"
+          ]
+        }
+      ]
+    }
+  ]
+}
