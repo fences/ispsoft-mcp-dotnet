@@ -711,7 +711,7 @@ validate_definition → prepare_plan → build_plan → deliver_plan(approve=tru
 ## نمونهٔ پروژه: ایستگاه انتقال آب (DVP-SX2)
 
 <div dir="rtl" align="right">
-
+```text
 این پرامپت را کامل به کلاینت MCP بدهید. سرور ابتدا طراحی منطق و نقشهٔ I/O را
 برمی‌گرداند و بعد از تأیید شما، هر دو POU را با چرخهٔ
 `validate_definition → validate_source → prepare_plan → build_plan → deliver_plan(approve=true)`
@@ -766,7 +766,7 @@ validate_definition → prepare_plan → build_plan → deliver_plan(approve=tru
 `PRG_MAIN.MPU` + `PRG_MAIN.src.txt`، همراه با هش بسته و متن `src`. اگر عنصری
 در کاتالوگ تأیید نشده باشد یا رفتارش روشن نباشد، سرور حدس نمی‌زند و متوقف
 می‌شود.
-
+```
 </div>
 
 ## خطاهای رایج
