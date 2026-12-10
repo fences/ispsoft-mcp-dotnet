@@ -341,6 +341,58 @@ A typical build conversation follows the lifecycle:
 
 The server never writes the final output path on its own; delivery is limited to the configured `outputDir`.
 
+## Example project: two-pump water transfer station (DVP-SX2)
+
+This is a complete prompt you can hand to an MCP client. The server first
+returns the ladder design and I/O map for approval; after you confirm, it runs
+the `validate_definition → validate_source → prepare_plan → build_plan → deliver_plan(approve=true)`
+lifecycle, with a `devicePlan` and the FB pin interface where required.
+
+```text
+I want a two-pump water transfer station (one duty pump, one standby) for a Delta PLC with a DVP-SX2 CPU.
+
+Inputs:
+X0 = low-level float (NO; ON means the water level is low)
+X1 = high-level float (NO; ON means the tank is full)
+X2 = pump 1 overload (NC; ON means healthy)
+X3 = pump 2 overload (NC; ON means healthy)
+X4 = shared flow switch (NO; ON means water is flowing)
+X5 = alarm acknowledge/reset pushbutton (NO)
+X6 = very-low / dry-run float (NO; ON means a dry-run risk)
+
+Outputs:
+Y0 = pump 1 contactor
+Y1 = pump 2 contactor
+Y2 = alarm horn/lamp
+
+Expected behaviour:
+1) When the low level is active and the high level is not, start the duty pump and run it until the high level is reached.
+2) Swap the pump duty after every stop (pumps 1 and 2 take turns) and never run both pumps at the same time.
+3) If the running pump overloads, or water flow is not established within 3 seconds after start:
+   - stop that pump immediately;
+   - if the low level is still active, start the standby pump automatically;
+   - latch the alarm until the acknowledge button is pressed and the fault is cleared.
+4) If the very-low float is active, stop both pumps immediately and latch the alarm.
+5) After acknowledging the alarm, do not re-activate it while the fault is still present, and prevent the faulty pump from restarting until the fault is cleared.
+
+Structure:
+- Put the base logic for each pump (hold-in, stop, fault, latch and reset) in a function block named FB_PUMP; the FB must use only pins and internal variables and must not contain global device addresses.
+- Put timers, duty counting/swapping, I/O addresses and the two FB instances in the PRG_MAIN program.
+- Treat NC inputs as fail-safe (a broken wire is a fault) and state that in the logic description.
+
+Rules:
+- Use only instructions, API numbers and addresses verified by this server's catalog; if something is missing from the catalog or its safety behaviour is unclear, do not guess and ask me.
+- Before writing, explain the logic design and I/O map in a few lines and get my approval.
+- For the program, list every address/token used in devicePlan and provide the FB interface when calling it.
+- Workflow: validate_definition → validate_source → prepare_plan → build_plan → deliver_plan with approve=true.
+- Deliver exactly two files per POU: the FBU/MPU package and the src.txt file, together with the package hash and the src text.
+```
+
+Expected output is two POUs: `FB_PUMP.FBU` + `FB_PUMP.src.txt` and
+`PRG_MAIN.MPU` + `PRG_MAIN.src.txt`, with the package hash and `src` text. If an
+instruction is not verified or its behaviour is unclear, the server stops instead
+of guessing.
+
 ## Tools
 
 22 tools are exposed: 18 read-only and 4 mutating.
@@ -663,45 +715,54 @@ validate_definition → prepare_plan → build_plan → deliver_plan(approve=tru
 `validate_definition → validate_source → prepare_plan → build_plan → deliver_plan(approve=true)`
 می‌سازد؛ برای برنامه `devicePlan` و برای فراخوانی FB نیز اینترفیس پین‌ها را می‌دهد.
 
-```text
+<div dir="rtl" align="right">
+
+**پرامپت:**
+
 یک ایستگاه انتقال آب با دو پمپ (یکی در حال کار، یکی رزرو) برای PLC دلتا با CPU DVP-SX2 می‌خواهم.
 
-ورودی‌ها:
-X0 = شناور سطح پایین (NO؛ ON یعنی آب کم است)
-X1 = شناور سطح بالا (NO؛ ON یعنی مخزن پر است)
-X2 = اورلود پمپ ۱ (NC؛ ON یعنی سالم)
-X3 = اورلود پمپ ۲ (NC؛ ON یعنی سالم)
-X4 = فلوسوییچ مشترک (NO؛ ON یعنی جریان آب برقرار است)
-X5 = شاسی تأیید/ریست آلارم (NO)
-X6 = شناور سطح بسیار پایین/خشک‌کار (NO؛ ON یعنی خطر خشک کار کردن)
+**ورودی‌ها:**
 
-خروجی‌ها:
-Y0 = کنتاکتور پمپ ۱
-Y1 = کنتاکتور پمپ ۲
-Y2 = چراغ آژیر آلارم
+- X0 = شناور سطح پایین (NO؛ ON یعنی آب کم است)
+- X1 = شناور سطح بالا (NO؛ ON یعنی مخزن پر است)
+- X2 = اورلود پمپ ۱ (NC؛ ON یعنی سالم)
+- X3 = اورلود پمپ ۲ (NC؛ ON یعنی سالم)
+- X4 = فلوسوییچ مشترک (NO؛ ON یعنی جریان آب برقرار است)
+- X5 = شاسی تأیید/ریست آلارم (NO)
+- X6 = شناور سطح بسیار پایین/خشک‌کار (NO؛ ON یعنی خطر خشک کار کردن)
 
-رفتار مورد انتظار:
-1) وقتی سطح پایین فعال شد و سطح بالا فعال نیست، پمپ نوبت شروع کند و تا رسیدن به سطح بالا کار کند.
-2) نوبت پمپ‌ها بعد از هر توقف عوض شود (پمپ ۱ و ۲ به‌ترتیب جای هم کار کنند) و هرگز هر دو پمپ هم‌زمان روشن نشوند.
-3) اگر پمپ در حال کار اورلود کند یا حداکثر ۳ ثانیه بعد از استارت جریان آب برقرار نشود:
+**خروجی‌ها:**
+
+- Y0 = کنتاکتور پمپ ۱
+- Y1 = کنتاکتور پمپ ۲
+- Y2 = چراغ آژیر آلارم
+
+**رفتار مورد انتظار:**
+
+1. وقتی سطح پایین فعال شد و سطح بالا فعال نیست، پمپ نوبت شروع کند و تا رسیدن به سطح بالا کار کند.
+2. نوبت پمپ‌ها بعد از هر توقف عوض شود (پمپ ۱ و ۲ به‌ترتیب جای هم کار کنند) و هرگز هر دو پمپ هم‌زمان روشن نشوند.
+3. اگر پمپ در حال کار اورلود کند یا حداکثر ۳ ثانیه بعد از استارت جریان آب برقرار نشود:
    - همان پمپ فوراً خاموش شود،
    - پمپ رزرو (اگر سطح پایین هنوز فعال است) به‌صورت خودکار جای آن را بگیرد،
    - آلارم latch شود و تا زدن شاسی تأیید و رفع خطا باقی بماند.
-4) اگر شناور سطح بسیار پایین فعال شد، هر دو پمپ فوراً خاموش شوند و آلارم latch شود.
-5) بعد از تأیید آلارم، اگر خطا هنوز برقرار است آلارم دوباره فعال نشود تا خطا رفع شود؛ و از شروع مجدد پمپ معیوب تا رفع خطا جلوگیری شود.
+4. اگر شناور سطح بسیار پایین فعال شد، هر دو پمپ فوراً خاموش شوند و آلارم latch شود.
+5. بعد از تأیید آلارم، اگر خطا هنوز برقرار است آلارم دوباره فعال نشود تا خطا رفع شود؛ و از شروع مجدد پمپ معیوب تا رفع خطا جلوگیری شود.
 
-ساختار:
+**ساختار:**
+
 - منطق پایهٔ هر پمپ (خودنگهدار، توقف، خطا، latch و reset) داخل یک فانکشن بلاک به نام FB_PUMP باشد؛ FB فقط با پین‌ها و متغیرهای داخلی کار کند و هیچ آدرس گلوبالی نداشته باشد.
 - تایمرها، شمارش/تغییر نوبت، آدرس‌های I/O و اتصال دو نمونهٔ FB در برنامهٔ PRG_MAIN باشد.
 - ورودی‌های NC را به‌صورت fail-safe در نظر بگیر (قطع سیم = خطا) و همین را در توضیح منطق مشخص کن.
 
-قواعد کار:
+**قواعد کار:**
+
 - فقط از دستورها، API و آدرس‌هایی استفاده کن که در کاتالوگ همین سرور تأیید شده‌اند؛ اگر چیزی در کاتالوگ نبود یا در مورد رفتار ایمنی ابهام داشتی، حدس نزن و از من بپرس.
 - قبل از نوشتن، طراحی منطق و نقشهٔ I/O را در چند خط توضیح بده و تأیید بگیر.
 - برای برنامه، همهٔ آدرس‌ها/توکن‌های استفاده‌شده را در devicePlan فهرست کن و هنگام فراخوانی FB، اینترفیس آن را هم بده.
 - مسیر کار: validate_definition → validate_source → prepare_plan → build_plan → deliver_plan با approve=true.
 - برای هر POU دقیقاً دو فایل تحویل بده: بستهٔ FBU/MPU و فایل src.txt، همراه با هش بسته و متن src.
-```
+
+</div>
 
 خروجی مورد انتظار دو POU است: `FB_PUMP.FBU` + `FB_PUMP.src.txt` و
 `PRG_MAIN.MPU` + `PRG_MAIN.src.txt`، همراه با هش بسته و متن `src`. اگر عنصری
