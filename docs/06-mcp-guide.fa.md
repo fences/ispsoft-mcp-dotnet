@@ -397,15 +397,19 @@ sequenceDiagram
     },
     {
       "title": "fb call",
-      "root": [ { "kind": "no", "device": "Y0" } ],
-      "out": [
+      "root": [
+        { "kind": "no", "device": "Y0" },
         { "kind": "fbcall", "symbol": "FB_MOTOR", "instance": "MOTOR1",
           "inputs": ["Y0"], "outputs": ["M10"] }
-      ]
+      ],
+      "out": []
     }
   ]
 }
 ```
+
+زنجیرهٔ فراخوانی FB در `root` می‌ماند (اینجا `out` خالی است). اگر ENO لازم
+دارید، فراخوانی را در `root` نگه دارید و کویل ENO را در `out` بگذارید.
 
 ### گام ۳ — اعتبارسنجی (اختیاری ولی توصیه‌شده)
 

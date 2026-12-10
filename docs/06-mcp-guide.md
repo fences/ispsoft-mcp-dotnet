@@ -404,15 +404,19 @@ And for a bit combination:
     },
     {
       "title": "fb call",
-      "root": [ { "kind": "no", "device": "Y0" } ],
-      "out": [
+      "root": [
+        { "kind": "no", "device": "Y0" },
         { "kind": "fbcall", "symbol": "FB_MOTOR", "instance": "MOTOR1",
           "inputs": ["Y0"], "outputs": ["M10"] }
-      ]
+      ],
+      "out": []
     }
   ]
 }
 ```
+
+The FB call chain stays in `root` (with an empty `out` here). If you need ENO,
+keep the call in `root` and put the ENO coil in `out`.
 
 ### Step 3 — validate (optional but recommended)
 

@@ -123,7 +123,7 @@ namespace Ispsoft.Mcp
         }
 
         /// <summary>
-        /// Informational version from the shared Directory.Build.props (1.2.0).
+        /// Informational version from the shared Directory.Build.props (1.2.1).
         /// Any "+source" metadata is stripped so --version matches the reference.
         /// </summary>
         private static string GetVersion()

@@ -27,6 +27,9 @@
 - فراخوانی FB با `TYPE=8` انجام می‌شود:
   `TYPE=11` (پین‌های ورودی) + `TYPE=8` با `SYMB=<FB type>` و
   `DEV_NAME=<instance>` و `API_NUM=-1` + `TYPE=12` (پین‌های خروجی) + `TYPE=7`.
+- این زنجیره همیشه در `ROOTLINK` قرار می‌گیرد؛ `OUTLINK` یا خالی می‌ماند یا فقط
+  کویل ENO را نگه می‌دارد. قرار دادن `TYPE=8` در `OUTLINK` با کد
+  `fb-call-in-outlink` رد می‌شود.
 - هر instance باید در `LOCAL_VAR` با `New-FbVar <INSTANCE> <FB_TYPE> 'VAR' ''`
   اعلان شود.
 - اگر Program فقط از FBهای همین بسته استفاده می‌کند، اول FBها را بساز و بعد

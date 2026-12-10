@@ -146,6 +146,11 @@ server target, not a per-definition build target.
 instruction families, operand constraints, documented API metadata and the
 curated special-register map. It is no longer a reduced gate.
 
+Both `validate_source` (with `kind="prg"`) and `build_plan` reject a Program
+that places an `fbcall` chain in `OUTLINK` (`fb-call-in-outlink`);
+`validate_definition` reports the same mistake as `fb-call-in-out`. An FB call
+is a series element and belongs in `root`.
+
 Argument coercion: `kind` defaults to `fb` when absent and not required; boolean
 arguments accept `true`/`false` (and string equivalents where documented).
 

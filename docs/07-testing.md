@@ -25,7 +25,7 @@ override.
 | Encoding | Byte-identical `.src.txt` for the calibration set; package round-trip |
 | Definitions | Strict JSON parsing, aggregated issues with `pointer`/`expected`/`allowed`/`suggestion`, reserved names, device preflight, `emitSource` preview |
 | Documentation | Toolkit copies of `docs/22-definition-format.md` and `schema/pou-definition.schema.json` match the canonical files; every read_doc path exists |
-| Gate | Catalog/rules verdicts and stable issue codes, including negative fixtures; `validate_source` uses the full build gate |
+| Gate | Catalog/rules verdicts and stable issue codes, including negative fixtures; `validate_source` uses the full build gate; a Program `fbcall` in `out` is rejected (`fb-call-in-outlink` / `fb-call-in-out`) while root placement passes |
 | Health | `docs` and `definitionSchema` availability are reported |
 | Plans | `prepare_plan` → `build_plan` → `deliver_plan`, hashes, expiry, approvals, overwrite rules |
 | `.isp` reader | Project properties and POU inventory; bounded inflate (`isp-too-large`); lazy POU slices; `analyze_pou` structure |
@@ -43,6 +43,8 @@ override.
   codes for the regression sources.
 - `tests/Ispsoft.Tests/Fixtures/negative/` — `.src.txt` inputs that must be
   rejected.
+- `tests/Ispsoft.Tests/Fixtures/positive/` — `.src.txt` inputs that must pass
+  the gate (for example an FB call placed in `root`).
 - Calibration `.src.txt`, `.FBU` and `.MPU` files are read from
   `content/toolkit/calibration/` and are checked in with the repository. They
   are golden outputs.

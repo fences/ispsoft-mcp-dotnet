@@ -305,6 +305,25 @@ namespace Ispsoft.Tests
         }
 
         [Fact]
+        public void ProgramFbCallMustBeInRoot()
+        {
+            var variables = new JArray(Variable("I1", "FB_X", "VAR"));
+            var inOut = new JArray(Network("out",
+                "[{\"kind\":\"no\",\"device\":\"M1000\"}]",
+                "[{\"kind\":\"fbcall\",\"symbol\":\"FB_X\",\"instance\":\"I1\"}]"));
+            AssertValidationCode(Definition("P", "prg", variables, inOut), "fb-call-in-out");
+
+            var inRoot = new JArray(Network("root",
+                "[{\"kind\":\"no\",\"device\":\"M1000\"},{\"kind\":\"fbcall\",\"symbol\":\"FB_X\",\"instance\":\"I1\"}]",
+                "[]"));
+            var parsed = DefinitionJson.Parse(Definition("P", "prg", variables, inRoot));
+            Assert.True(parsed.Ok);
+            var report = DefinitionValidator.Validate(parsed.Definition);
+            Assert.True(report.Ok,
+                string.Join("; ", report.Errors.Select(issue => issue.Code + ": " + issue.Message)));
+        }
+
+        [Fact]
         public void VariableSemanticCodesAreStable()
         {
             var duplicate = new JArray(Variable("A", "BOOL", "VAR"), Variable("A", "BOOL", "VAR"));

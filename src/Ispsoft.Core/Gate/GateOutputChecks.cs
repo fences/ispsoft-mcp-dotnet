@@ -54,6 +54,37 @@ namespace Ispsoft.Core.Gate
             }
         }
 
+        // An FB call (TYPE=8) is a series element. ISPSoft draws the output
+        // column as a dangling branch when the chain lives in OUTLINK, so a
+        // Program must keep the call in ROOTLINK and use OUTLINK only for a
+        // coil/ENO or a terminal instruction chain.
+        private static void CheckOutputPlacement(
+            ParsedNetwork network,
+            bool isProgram,
+            List<GateViolation> violations)
+        {
+            if (!isProgram)
+            {
+                return;
+            }
+            foreach (var node in network.Out)
+            {
+                if (node.Type != 8)
+                {
+                    continue;
+                }
+                violations.Add(new GateViolation
+                {
+                    Code = "fb-call-in-outlink",
+                    Message = "Network " + NetworkLabel(network) +
+                              " places an FB call chain in OUTLINK; an FB call is a series element and belongs in ROOTLINK. " +
+                              "Move the fbcall node to root and leave out empty, or put an ENO coil in out.",
+                    NetworkId = network.Id
+                });
+                return;
+            }
+        }
+
         private static void CheckDefinitionText(
             string text,
             string pouName,

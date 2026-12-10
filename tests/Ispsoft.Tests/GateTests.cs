@@ -35,6 +35,7 @@ namespace Ispsoft.Tests
                 ["array-index.src.txt"] = "array-index",
                 ["reserved-name.src.txt"] = "reserved-name",
                 ["comment-ascii.src.txt"] = "comment-ascii",
+                ["fb-call-in-outlink.src.txt"] = "fb-call-in-outlink",
                 ["instruction-family.src.txt"] = "instruction-family-unsupported"
             };
 
@@ -120,6 +121,19 @@ namespace Ispsoft.Tests
             Assert.True((bool)payload["ok"] == false, payload.ToString());
             var codes = ((JArray)payload["violations"]).Select(item => (string)item["code"]).ToList();
             Assert.Contains("instruction-family-unsupported", codes);
+        }
+
+        [Fact]
+        public void ProgramFbCallInRootPassesGate()
+        {
+            var text = File.ReadAllText(Path.Combine(FixturesDir(), "positive", "fb-call-in-root.src.txt"));
+            var parsed = PouParser.Parse(text);
+            var options = FullOptions(text, "DVP-SS2");
+            options.ExpectedName = parsed.Name;
+            options.Kind = "prg";
+            var gate = CatalogGate.Run(options);
+            Assert.True(gate.Ok,
+                string.Join("; ", gate.Violations.Select(violation => violation.Code + ": " + violation.Message)));
         }
 
         [Fact]

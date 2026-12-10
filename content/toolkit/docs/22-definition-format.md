@@ -106,6 +106,11 @@ Note: `cmp`, `inst`, `fbcall` are single JSON objects but expand to a 4-node
 chain in the source text. An empty operand group becomes a bare `TYPE=11` /
 `TYPE=12` node (no `VAR_NODE_S/E` block).
 
+`fbcall` is a series element, not an output: put it in `root`. `out` holds
+output elements (a coil, an `outbranch`, or a terminal `inst` chain such as
+`TMR`/`CNT`/`EI`). To use ENO, keep the call in `root` and put the ENO coil in
+`out`; otherwise `out` may stay empty.
+
 ### Convenience instruction helpers
 
 The ISPSoft ladder helper API (`LdMov`, `LdAdd`, `LdTmr`, ...) maps directly to
@@ -168,9 +173,10 @@ implements it as static data, never as executable code.
       "out":  [ { "kind": "inst", "symbol": "TMR", "api": 257,
                   "inputs": ["T0", "K10"], "outputs": [] } ] },
     { "title": "fb call",
-      "root": [ { "kind": "no", "device": "M0" } ],
-      "out":  [ { "kind": "fbcall", "symbol": "FB_JACK", "instance": "JACK1",
-                  "inputs": [], "outputs": [] } ] }
+      "root": [ { "kind": "no", "device": "M0" },
+                { "kind": "fbcall", "symbol": "FB_JACK", "instance": "JACK1",
+                  "inputs": [], "outputs": [] } ],
+      "out":  [ { "kind": "out", "device": "Y0" } ] }
   ]
 }
 ```
@@ -187,7 +193,9 @@ argument to `prepare_plan` (one entry per address/Kn token, see
 - bad `name` (pattern/length/reserved);
 - duplicate variables, invalid identifiers, unknown scope, non-ASCII comments;
 - `device` on an FB variable, or on a non-`VAR` scope;
-- empty definitions, malformed node shapes.
+- empty definitions, malformed node shapes;
+- a Program that places an `fbcall` in `out` (FB calls are series elements and
+  belong in `root`).
 
 Semantic checks that need the catalog (instructions, operand ranges, families,
 timers in FB, etc.) belong to the **gate** (`validate_source` / `build_plan`), not
@@ -259,6 +267,10 @@ The stable codes are:
 | `non-cp1252` | A title/label cannot be encoded in the package code page. |
 | `reserved-name` | POU or variable name is reserved. |
 | `kind-mismatch` | Tool `kind` differs from the definition `kind`. |
+| `fb-call-in-out` | A Program places an `fbcall` node in `out`; move it to `root`. |
+
+The catalog gate additionally reports `fb-call-in-outlink` when a Program's
+generated `OUTLINK` contains an `fbcall` chain.
 
 The preflight adds `device-out-of-range` and
 `special-register-model-mismatch`; unverified special-register addresses are

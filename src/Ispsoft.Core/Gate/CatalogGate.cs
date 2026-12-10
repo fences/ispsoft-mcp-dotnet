@@ -395,6 +395,7 @@ namespace Ispsoft.Core.Gate
                 {
                     CheckOutputs(network, violations);
                 }
+                CheckOutputPlacement(network, isProgram, violations);
                 CheckChainOperandCounts(network, allowedInstructions, allowedComparisons, violations);
                 CheckDestination(network, allowedInstructions, declared, violations, warnings, isProgram);
                 CheckSource(network, allowedInstructions, declared, violations, isProgram);

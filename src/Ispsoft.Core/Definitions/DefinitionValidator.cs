@@ -244,10 +244,45 @@ namespace Ispsoft.Core.Definitions
                         expected: "at least one coil or instruction",
                         suggestion: "Add an out node such as a coil or instruction."));
                 }
+                if (definition.Kind == "prg" && ContainsFbCall(output))
+                {
+                    report.Errors.Add(new DefinitionIssue("fb-call-in-out",
+                        "Program network '" + (network.Title ?? string.Empty) +
+                        "' places an FB call in out. An FB call is a series element and belongs in root.",
+                        path + ".out",
+                        expected: "fbcall in root",
+                        suggestion: "Move the fbcall node to root; use out only for a coil/ENO or a terminal instruction chain."));
+                }
 
                 ValidateNodes(root, path + ".root", report);
                 ValidateNodes(output, path + ".out", report);
             }
+        }
+
+        private static bool ContainsFbCall(IEnumerable<PouNode> nodes)
+        {
+            foreach (var node in nodes ?? Enumerable.Empty<PouNode>())
+            {
+                if (node == null)
+                {
+                    continue;
+                }
+                if (node.Kind == PouNode.FbCall)
+                {
+                    return true;
+                }
+                if (node.Kind == PouNode.Branch || node.Kind == PouNode.OutBranch)
+                {
+                    foreach (var leg in node.Legs ?? new List<PouLeg>())
+                    {
+                        if (leg != null && ContainsFbCall(leg.Items))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
         }
 
         private static void ValidateNodes(IEnumerable<PouNode> nodes, string path, ValidationReport report)
