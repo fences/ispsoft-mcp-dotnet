@@ -503,6 +503,20 @@ namespace Ispsoft.Tests
             Assert.Contains("SHA-256:", detail);
             Assert.Contains("\"name\": \"CAL_API_ARRAY_A\"", detail);
 
+            var summaryResult = ReadDefinitionTool.Handle(state,
+                JObject.Parse("{\"name\":\"TEST\",\"detail\":\"summary\"}"));
+            var summary = Payload(summaryResult);
+            Assert.DoesNotContain("\"name\": \"CAL_API_ARRAY_A\"", (string)summary["detail"]);
+            Assert.Equal(0, (int)summary["definition"]["returnedChars"]);
+            Assert.True((int)summary["definition"]["networks"] > 0);
+            Assert.Equal(summaryResult.Content[0].Text.Length, (int)summaryResult.Meta["chars"]);
+
+            var paged = Payload(ReadDefinitionTool.Handle(state,
+                JObject.Parse("{\"name\":\"TEST\",\"maxChars\":10}")));
+            Assert.Equal(10, (int)paged["definition"]["returnedChars"]);
+            Assert.True((bool)paged["definition"]["truncated"]);
+            Assert.Equal(10, (int)paged["definition"]["nextOffset"]);
+
             var missing = ReadDefinitionTool.Handle(state, JObject.Parse("{\"name\":\"MISSING\"}"));
             Assert.True(missing.IsError);
         }

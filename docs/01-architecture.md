@@ -47,6 +47,7 @@ unit-testable without stdio.
 |---|---|
 | `Mcp/JsonRpcServer` | Dispatch `initialize`, `ping`, `tools/list`, `tools/call`, `resources/*`, `logging/setLevel`; serialize mutating calls. |
 | `Mcp/StdioTransport` | Read lines from stdin, write JSON lines to stdout, log errors to stderr. |
+| `Mcp/ResourceRegistry` | Allowlisted `ispsoft://` resources over the toolkit snapshot; read-only and `PathGuard`-checked. |
 | `Config` | Load env + `--config` JSON, resolve paths, enforce `IsInside`, expose defaults. |
 | `Plans` | Plan records, TTL, hash binding, approval file, cross-process lock. |
 | `Definitions` | Parse/validate JSON POU definition into the internal model; reserved-name checks; device preflight. |
@@ -109,3 +110,16 @@ only tool that writes `config.outputDir`, and it copies exactly two files.
 - A fresh state object per prepare/build call (no "written this turn" leaks).
 - Plan records: JSON files under `ISPSOFT_WORK_ROOT/mcp-plans`.
 - Build artifacts: files under the plan's staging directory.
+
+## Large .isp projects
+
+- The project is inflated once, bounded by
+  `ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES`; the decoder does not keep the raw
+  inflated bytes.
+- Each POU stores `(SourceStart, SourceLength)` into the single decoded string
+  instead of a per-POU copy.
+- `decode_isp` pages the inventory (`pousOffset`/`pousLimit`) and the source
+  (`offset`/`limit`) and reports `nextOffset`.
+- `analyze_pou` returns a structural summary (variables, networks, instructions,
+  devices) so analysis does not require the raw text.
+- Large text results carry `_meta.chars` so a client can budget context.

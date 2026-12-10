@@ -83,6 +83,15 @@ namespace Ispsoft.Tests
                     ["id"] = 6,
                     ["method"] = "tools/call",
                     ["params"] = new JObject { ["name"] = "nope", ["arguments"] = new JObject() }
+                }.ToString(Formatting.None),
+                new JObject { ["jsonrpc"] = "2.0", ["id"] = 7, ["method"] = "resources/list" }
+                    .ToString(Formatting.None),
+                new JObject
+                {
+                    ["jsonrpc"] = "2.0",
+                    ["id"] = 8,
+                    ["method"] = "resources/read",
+                    ["params"] = new JObject { ["uri"] = "ispsoft://docs/22-definition-format.md" }
                 }.ToString(Formatting.None)
             };
 
@@ -95,7 +104,7 @@ namespace Ispsoft.Tests
             Assert.DoesNotContain("[ispsoft-mcp]", result.StdoutText);
 
             var lines = result.StdoutText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
-            Assert.Equal(6, lines.Length);
+            Assert.Equal(8, lines.Length);
             var responses = lines.Select(JObject.Parse).ToList();
 
             var instructions = (string)responses[0]["result"]["instructions"];
@@ -106,13 +115,14 @@ namespace Ispsoft.Tests
             Assert.Contains("user's language", instructions);
 
             var tools = (JArray)responses[1]["result"]["tools"];
-            Assert.Equal(19, tools.Count);
+            Assert.Equal(22, tools.Count);
             Assert.Equal(new[]
             {
-                "health", "catalog", "help", "device_range", "special_register", "read_doc",
-                "decode_package", "decode_isp", "list_definitions", "read_definition",
-                "read_build_output", "validate_definition", "validate_source", "run_regression",
-                "prepare_plan", "build_plan", "deliver_plan", "plan_status", "discard_plan"
+                "health", "catalog", "search_catalog", "help", "device_range", "special_register",
+                "read_doc", "search_docs", "decode_package", "decode_isp", "analyze_pou",
+                "list_definitions", "read_definition", "read_build_output", "validate_definition",
+                "validate_source", "run_regression", "prepare_plan", "build_plan", "deliver_plan",
+                "plan_status", "discard_plan"
             }, tools.Select(tool => (string)tool["name"]).ToArray());
 
             foreach (var tool in tools)
@@ -157,6 +167,16 @@ namespace Ispsoft.Tests
 
             Assert.Equal(-32602, (int)responses[5]["error"]["code"]);
             Assert.Equal("Unknown tool: nope", (string)responses[5]["error"]["message"]);
+
+            var resources = (JArray)responses[6]["result"]["resources"];
+            Assert.NotEmpty(resources);
+            Assert.Contains(resources, item => (string)item["uri"] == "ispsoft://docs/22-definition-format.md");
+            Assert.Contains(resources, item => (string)item["uri"] == "ispsoft://catalog/ispsoft-3.22.json");
+
+            var contents = (JArray)responses[7]["result"]["contents"];
+            Assert.Single(contents);
+            Assert.Equal("ispsoft://docs/22-definition-format.md", (string)contents[0]["uri"]);
+            Assert.Contains("definition", ((string)contents[0]["text"]).ToLowerInvariant());
         }
 
         [Fact]
@@ -172,7 +192,7 @@ namespace Ispsoft.Tests
             Assert.Equal("ispsoft-mcp", (string)healthReport["server"]["name"]);
             Assert.Contains("4.8", (string)healthReport["runtime"]["framework"]);
             Assert.Equal(398, (int)healthReport["catalog"]["instructions"]);
-            Assert.Equal(23, (int)healthReport["operand_constraints"]["count"]);
+            Assert.Equal(73, (int)healthReport["operand_constraints"]["count"]);
             Assert.Equal(23, ((JArray)healthReport["targets"]).Count);
 
             var doctor = TestProcess.Run(new[] { "--doctor" }, null, environment);
@@ -189,7 +209,7 @@ namespace Ispsoft.Tests
             var version = TestProcess.Run(new[] { "--version" }, null, environment);
             Assert.Equal(0, version.ExitCode);
             Assert.Equal((byte)'i', version.StdoutBytes[0]);
-            Assert.Equal("ispsoft-mcp 1.1.0", version.StdoutText.Trim());
+            Assert.Equal("ispsoft-mcp 1.2.0", version.StdoutText.Trim());
         }
     }
 }

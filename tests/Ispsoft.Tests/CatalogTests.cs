@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using Ispsoft.Core;
+using Ispsoft.Core.Plans;
 using Ispsoft.Mcp;
 using Ispsoft.Mcp.Tools;
 using Newtonsoft.Json.Linq;
@@ -70,7 +71,7 @@ namespace Ispsoft.Tests
             Assert.Equal(new[] { "SS2" }, detail["family_columns"].ToObject<string[]>());
             Assert.False((bool)detail["family_ambiguous_group"]);
             Assert.NotNull(detail["operand_constraint_source"]);
-            Assert.Equal(23, ((JArray)detail["constrained_instructions"]).Count);
+            Assert.Equal(73, ((JArray)detail["constrained_instructions"]).Count);
             Assert.Equal(398, ((JObject)detail["instructions"]).Count);
             Assert.Equal("1", (string)detail["element_mnemonics"]["LD"]["node_type"]);
             Assert.Equal("LdNo", (string)detail["element_mnemonics"]["LD"]["wrapper"]);
@@ -306,6 +307,64 @@ namespace Ispsoft.Tests
             Assert.True((bool)payload["ok"]);
             Assert.Equal(0, (int)payload["count"]);
             Assert.Empty((JArray)payload["plans"]);
+        }
+
+        [Fact]
+        public void ListDefinitionsRespectsLimit()
+        {
+            var config = TestEnv.CreateConfig();
+            Directory.CreateDirectory(Path.Combine(config.WorkRoot, "fbs"));
+            File.WriteAllText(Path.Combine(config.WorkRoot, "fbs", "One.json"),
+                "{\"name\":\"One\",\"kind\":\"fb\",\"networks\":[]}");
+            File.WriteAllText(Path.Combine(config.WorkRoot, "fbs", "Two.json"),
+                "{\"name\":\"Two\",\"kind\":\"fb\",\"networks\":[]}");
+            var state = new RuntimeState(config);
+
+            var payload = Payload(ListDefinitionsTool.Handle(state,
+                new JObject { ["limit"] = 1 }));
+            Assert.Equal(2, (int)payload["count"]);
+            Assert.Equal(1, (int)payload["returned"]);
+            Assert.True((bool)payload["truncated"]);
+            Assert.Single((JArray)payload["definitions"]);
+        }
+
+        [Fact]
+        public void PlanStatusRespectsLimit()
+        {
+            var config = TestEnv.CreateConfig();
+            for (var index = 1; index <= 3; index++)
+            {
+                PlanStore.Create(config, "hash" + index, "PLAN_" + index, "fb",
+                    Path.Combine(config.WorkRoot, "fbs", "PLAN_" + index + ".json"),
+                    "DVP-ES2", null, new JArray(), new JArray());
+            }
+            var state = new RuntimeState(config);
+
+            var payload = Payload(PlanStatusTool.Handle(state,
+                new JObject { ["limit"] = 2 }));
+            Assert.Equal(3, (int)payload["count"]);
+            Assert.Equal(2, (int)payload["returned"]);
+            Assert.True((bool)payload["truncated"]);
+            Assert.Equal(2, ((JArray)payload["plans"]).Count);
+        }
+
+        [Fact]
+        public void HealthSummaryOmitsDiagnosticsAndFullKeepsThem()
+        {
+            var state = NewState();
+
+            var summary = Payload(HealthTool.Handle(state, new JObject()));
+            Assert.Equal("summary", (string)summary["detailMode"]);
+            Assert.Null(summary["paths"]);
+            Assert.Null(summary["targets"]);
+            Assert.NotNull(summary["target"]);
+            Assert.NotNull(summary["templates"]);
+            Assert.True((bool)summary["docs"]["ok"]);
+
+            var full = Payload(HealthTool.Handle(state, new JObject { ["detail"] = "full" }));
+            Assert.NotNull(full["paths"]);
+            Assert.NotNull(full["targets"]);
+            Assert.Null(full["detailMode"]);
         }
     }
 }

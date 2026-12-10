@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using Ispsoft.Core.Ispsoft;
 using Ispsoft.Core.Util;
 using Newtonsoft.Json.Linq;
 
@@ -87,6 +88,9 @@ namespace Ispsoft.Core.Config
                 RequestTimeoutMs = NumberEnv("ISPSOFT_REQUEST_TIMEOUT_MS", PositiveNumber(file["requestTimeoutMs"], 240000)),
                 MaxAttachmentKB = NumberEnv("ISPSOFT_MAX_ATTACHMENT_KB", 2000),
                 MaxDefinitionBytes = NumberEnv("ISPSOFT_MAX_DEFINITION_BYTES", 512 * 1024),
+                MaxIspUncompressedBytes = NumberEnv("ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES",
+                    PositiveNumber(file["maxIspUncompressedBytes"],
+                        IspProjectDecoder.DefaultMaxUncompressedBytes)),
                 PlanTtlMs = NumberEnv("ISPSOFT_PLAN_TTL_MS", 30 * 60 * 1000),
                 ApprovalTtlMs = NumberEnv("ISPSOFT_APPROVAL_TTL_MS", 30 * 60 * 1000),
                 LockTimeoutMs = NumberEnv("ISPSOFT_LOCK_TIMEOUT_MS", 15000),
@@ -128,6 +132,7 @@ namespace Ispsoft.Core.Config
                 ["targetCpu"] = config.TargetCpu,
                 ["targetFirmware"] = config.TargetFirmware,
                 ["allowOutsideReads"] = config.AllowOutsideReads,
+                ["maxIspUncompressedBytes"] = config.MaxIspUncompressedBytes,
                 ["requestTimeoutMs"] = config.RequestTimeoutMs,
                 ["planTtlMs"] = config.PlanTtlMs,
                 ["approvalTtlMs"] = config.ApprovalTtlMs,

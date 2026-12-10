@@ -7,7 +7,7 @@ using Newtonsoft.Json.Linq;
 namespace Ispsoft.Mcp.Tools
 {
     /// <summary>
-    /// Builds the 18 tool definitions from the embedded contract and maps each
+    /// Builds the 22 tool definitions from the embedded contract and maps each
     /// name to its handler. Tools that are not implemented yet return a
     /// structured not-implemented result (never a protocol error).
     /// </summary>
@@ -56,9 +56,11 @@ namespace Ispsoft.Mcp.Tools
             switch (name)
             {
                 case "health":
-                    return args => HealthTool.Handle(state);
+                    return args => HealthTool.Handle(state, args);
                 case "catalog":
                     return args => CatalogTool.Handle(state, args);
+                case "search_catalog":
+                    return args => SearchCatalogTool.Handle(state, args);
                 case "help":
                     return args => HelpTool.Handle(state, args);
                 case "device_range":
@@ -67,12 +69,16 @@ namespace Ispsoft.Mcp.Tools
                     return args => SpecialRegisterTool.Handle(state, args);
                 case "read_doc":
                     return args => ReadDocTool.Handle(state, args);
+                case "search_docs":
+                    return args => SearchDocsTool.Handle(state, args);
                 case "decode_package":
                     return args => DecodePackageTool.Handle(state, args);
                 case "decode_isp":
                     return args => DecodeIspTool.Handle(state, args);
+                case "analyze_pou":
+                    return args => AnalyzePouTool.Handle(state, args);
                 case "list_definitions":
-                    return args => ListDefinitionsTool.Handle(state);
+                    return args => ListDefinitionsTool.Handle(state, args);
                 case "read_definition":
                     return args => ReadDefinitionTool.Handle(state, args);
                 case "validate_definition":

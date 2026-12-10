@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Ispsoft.Core;
 using Ispsoft.Core.Definitions;
+using Ispsoft.Core.Model;
 using Newtonsoft.Json.Linq;
 
 namespace Ispsoft.Mcp.Tools
@@ -26,13 +28,15 @@ namespace Ispsoft.Mcp.Tools
             if (rawName.Length == 0)
             {
                 return ToolOutcome.Failure("No definition to read",
-                    "Pass a POU name, or create one first.").ToResult();
+                    "Pass a POU name, or create one first.",
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             var requestedKind = ToolArgs.StringArg(args, "kind").Trim().ToLowerInvariant();
             if (requestedKind.Length > 0 && requestedKind != "fb" && requestedKind != "prg")
             {
-                return ToolOutcome.Failure("Invalid POU kind", "Use \"fb\" or \"prg\".").ToResult();
+                return ToolOutcome.Failure("Invalid POU kind", "Use \"fb\" or \"prg\".",
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             var located = FindDefinition(state, rawName, requestedKind);
@@ -40,7 +44,9 @@ namespace Ispsoft.Mcp.Tools
             {
                 return ToolOutcome.Failure(
                     rawName + ".json does not exist in fbs/ or prgs/",
-                    "Use list_definitions to inspect the work definition folders.").ToResult();
+                    "Use list_definitions to inspect the work definition folders.",
+                    hint: "The work store may be empty; prepare a definition first.",
+                    code: ToolErrorCodes.NotFound).ToResult();
             }
 
             byte[] bytes;
@@ -71,10 +77,22 @@ namespace Ispsoft.Mcp.Tools
             }
 
             var text = raw;
+            PouDefinition model = null;
             var parse = DefinitionJson.Parse(raw);
             if (parse.Ok)
             {
-                text = DefinitionJson.Serialize(parse.Definition);
+                model = parse.Definition;
+                text = DefinitionJson.Serialize(model);
+            }
+
+            var detailMode = ToolArgs.StringArg(args, "detail").Trim().ToLowerInvariant();
+            if (detailMode.Length > 0 && detailMode != "full" && detailMode != "summary")
+            {
+                return ToolOutcome.Failure(
+                    "Invalid detail mode: \"" + detailMode + "\"",
+                    "Use detail=\"summary\" for metadata only or detail=\"full\" for the definition text.",
+                    hint: "summary omits the JSON text; full (the default) includes it.",
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             var folder = located.Kind == "prg" ? "prgs" : "fbs";
@@ -88,12 +106,104 @@ namespace Ispsoft.Mcp.Tools
                 "SHA-256: " + hash,
                 "Warning: this is a shared-library reference. It is not the user's project POU unless they approved this read."
             });
-            var detail = (header + "\n\n" + text).Length > MaxModelChars
-                ? (header + "\n\n" + text).Substring(0, MaxModelChars)
-                : header + "\n\n" + text;
-            var summary = "Read " + folder + "/" + rawName + ".json (" +
-                          CountLines(text) + " lines, " + source + ")";
-            return ToolOutcome.Success(summary, detail).ToResult();
+
+            var definitionInfo = new JObject
+            {
+                ["name"] = rawName,
+                ["kind"] = located.Kind,
+                ["folder"] = folder,
+                ["path"] = located.File,
+                ["bytes"] = bytes.Length,
+                ["modified"] = modified,
+                ["sha256"] = hash,
+                ["lines"] = CountLines(text),
+                ["totalChars"] = text.Length,
+                ["parseOk"] = parse.Ok
+            };
+
+            string detail;
+            if (detailMode == "summary")
+            {
+                detail = header;
+                definitionInfo["offset"] = 0;
+                definitionInfo["returnedChars"] = 0;
+                definitionInfo["truncated"] = false;
+                if (model != null)
+                {
+                    definitionInfo["variables"] = (model.Variables ?? new List<PouVariable>()).Count;
+                    definitionInfo["networks"] = (model.Networks ?? new List<PouNetwork>()).Count;
+                    var titles = new JArray();
+                    var networks = model.Networks ?? new List<PouNetwork>();
+                    for (var index = 0; index < networks.Count && index < SummaryTitleLimit; index++)
+                    {
+                        titles.Add(networks[index].Title ?? string.Empty);
+                    }
+                    definitionInfo["networkTitles"] = titles;
+                    definitionInfo["titlesTruncated"] = networks.Count > SummaryTitleLimit;
+                }
+            }
+            else
+            {
+                var offset = OffsetArg(args);
+                var maxChars = MaxCharsArg(args);
+                var slice = Slice(text, offset, maxChars, out var truncated);
+                detail = header + "\n\n" + slice;
+                definitionInfo["offset"] = offset;
+                definitionInfo["returnedChars"] = slice.Length;
+                definitionInfo["truncated"] = truncated;
+                definitionInfo["nextOffset"] = truncated
+                    ? (JToken)(offset + slice.Length)
+                    : JValue.CreateNull();
+            }
+
+            var payload = new JObject
+            {
+                ["ok"] = true,
+                ["code"] = "ok",
+                ["summary"] = "Read " + folder + "/" + rawName + ".json (" +
+                              CountLines(text) + " lines, " + source + ")",
+                ["detail"] = detail,
+                ["definition"] = definitionInfo
+            };
+            return Protocol.TextResult(payload);
+        }
+
+        private const int SummaryTitleLimit = 20;
+
+        private static int OffsetArg(JObject args)
+        {
+            var value = ToolArgs.NumberArg(args, "offset");
+            if (!value.HasValue || double.IsNaN(value.Value) || value.Value <= 0)
+            {
+                return 0;
+            }
+            return value.Value > int.MaxValue ? int.MaxValue : (int)value.Value;
+        }
+
+        private static int MaxCharsArg(JObject args)
+        {
+            var value = ToolArgs.NumberArg(args, "maxChars");
+            if (!value.HasValue || double.IsNaN(value.Value))
+            {
+                return MaxModelChars;
+            }
+            return (int)Math.Min(MaxTextLimit, Math.Max(1, value.Value));
+        }
+
+        private const int MaxTextLimit = 500000;
+
+        private static string Slice(string text, int offset, int limit, out bool truncated)
+        {
+            text = text ?? string.Empty;
+            if (offset >= text.Length)
+            {
+                truncated = false;
+                return string.Empty;
+            }
+            var available = text.Length - offset;
+            var take = Math.Min(limit, available);
+            truncated = take < available;
+            return text.Substring(offset, take);
         }
 
         private sealed class LocatedDefinition

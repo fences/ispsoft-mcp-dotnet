@@ -13,7 +13,14 @@ namespace Ispsoft.Mcp.Tools
     /// <summary>List JSON work definitions (fbs/ and prgs/) with a compact summary.</summary>
     public static class ListDefinitionsTool
     {
+        private const int DefaultLimit = 200;
+
         public static McpToolResult Handle(RuntimeState state)
+        {
+            return Handle(state, new JObject());
+        }
+
+        public static McpToolResult Handle(RuntimeState state, JObject args)
         {
             var groups = new[]
             {
@@ -22,7 +29,6 @@ namespace Ispsoft.Mcp.Tools
             };
 
             var definitions = new JArray();
-            var lines = new List<string>();
             foreach (var group in groups)
             {
                 if (!Directory.Exists(group.Dir))
@@ -39,7 +45,6 @@ namespace Ispsoft.Mcp.Tools
                         var name = Path.GetFileNameWithoutExtension(file);
                         var entry = Describe(group.Kind, group.Label, name, file);
                         definitions.Add(entry);
-                        lines.Add(SummaryLine(entry));
                     }
                 }
                 catch
@@ -47,6 +52,12 @@ namespace Ispsoft.Mcp.Tools
                     // the folder may not exist yet or may be unreadable
                 }
             }
+
+            var limitArg = ToolArgs.NumberArg(args, "limit");
+            var limit = limitArg.HasValue
+                ? (int)Math.Min(1000, Math.Max(1, limitArg.Value))
+                : DefaultLimit;
+            var page = definitions.Take(limit).ToList();
 
             var summary = definitions.Count == 0
                 ? "No POU definitions yet"
@@ -56,9 +67,14 @@ namespace Ispsoft.Mcp.Tools
                 ["ok"] = true,
                 ["code"] = "ok",
                 ["summary"] = summary,
-                ["detail"] = definitions.Count == 0 ? "fbs/ and prgs/ are empty." : string.Join("\n", lines),
+                ["detail"] = definitions.Count == 0
+                    ? "fbs/ and prgs/ are empty."
+                    : string.Join("\n", page.Select(token => SummaryLine((JObject)token))),
                 ["configuredTargetCpu"] = state.Config.TargetCpu,
-                ["definitions"] = definitions
+                ["count"] = definitions.Count,
+                ["returned"] = page.Count,
+                ["truncated"] = definitions.Count > page.Count,
+                ["definitions"] = new JArray(page)
             };
             return Protocol.TextResult(payload);
         }

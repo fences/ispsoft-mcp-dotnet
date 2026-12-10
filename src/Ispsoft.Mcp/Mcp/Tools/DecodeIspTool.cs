@@ -27,7 +27,8 @@ namespace Ispsoft.Mcp.Tools
             var rawPath = ToolArgs.StringArg(args, "path").Trim();
             if (rawPath.Length == 0)
             {
-                return ToolOutcome.Failure("decode_isp needs a path").ToResult();
+                return ToolOutcome.Failure("decode_isp needs a path",
+                    "Pass a .isp/.bak path.", code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             var config = state.Config;
@@ -43,12 +44,14 @@ namespace Ispsoft.Mcp.Tools
             }
             catch (Exception error)
             {
-                return Protocol.ErrorResult("invalid-path", "Cannot resolve path: " + error.Message, rawPath);
+                return Protocol.ErrorResult(ToolErrorCodes.InvalidArgs,
+                    "Cannot resolve path: " + error.Message, rawPath,
+                    "Pass an absolute path, a path under ISPSOFT_WORK_ROOT, or a file:/// URI.");
             }
 
             if (!IsReadable(resolved, config, toolkit))
             {
-                return Protocol.ErrorResult("outside-workspace",
+                return Protocol.ErrorResult(ToolErrorCodes.PathOutsideWorkspace,
                     "The path is outside the allowed workspace",
                     resolved + "\nSet ISPSOFT_ALLOW_OUTSIDE_READS=1 to allow reads outside the workspace.",
                     "decode_isp only reads inside the configured workspace/toolkit roots by default.",
@@ -56,24 +59,29 @@ namespace Ispsoft.Mcp.Tools
             }
             if (Directory.Exists(resolved))
             {
-                return Protocol.ErrorResult("invalid-path", "decode_isp needs a .isp file, not a directory", resolved);
+                return Protocol.ErrorResult(ToolErrorCodes.InvalidArgs,
+                    "decode_isp needs a .isp file, not a directory", resolved);
             }
             if (!File.Exists(resolved))
             {
-                return Protocol.ErrorResult("file-not-found", "Cannot read " + resolved + ": file not found");
+                return Protocol.ErrorResult(ToolErrorCodes.NotFound,
+                    "Cannot read " + resolved + ": file not found", null,
+                    "The path does not point at an existing .isp/.bak file.",
+                    "Check the path, or pass a path under ISPSOFT_WORK_ROOT.");
             }
             try
             {
                 var info = new FileInfo(resolved);
                 if (info.Length > MaxProjectBytes)
                 {
-                    return Protocol.ErrorResult("project-too-large",
+                    return Protocol.ErrorResult(ToolErrorCodes.ProjectTooLarge,
                         "The .isp file is larger than 64 MB; refusing to load it into memory.");
                 }
             }
             catch (Exception error)
             {
-                return Protocol.ErrorResult("invalid-path", "Cannot read " + resolved + ": " + error.Message);
+                return Protocol.ErrorResult(ToolErrorCodes.ToolFailed,
+                    "Cannot read " + resolved + ": " + error.Message);
             }
 
             byte[] bytes;
@@ -83,13 +91,18 @@ namespace Ispsoft.Mcp.Tools
             }
             catch (Exception error)
             {
-                return Protocol.ErrorResult("invalid-path", "Cannot read " + resolved + ": " + error.Message);
+                return Protocol.ErrorResult(ToolErrorCodes.ToolFailed,
+                    "Cannot read " + resolved + ": " + error.Message);
             }
 
             IspProject project;
             try
             {
-                project = IspProjectDecoder.Decode(bytes);
+                var maxUncompressed = config.MaxIspUncompressedBytes <= 0 ||
+                                      config.MaxIspUncompressedBytes > int.MaxValue
+                    ? 0
+                    : (int)config.MaxIspUncompressedBytes;
+                project = IspProjectDecoder.Decode(bytes, maxUncompressed);
             }
             catch (IspDecodeException error)
             {
@@ -134,12 +147,22 @@ namespace Ispsoft.Mcp.Tools
             var limit = LimitArg(args);
             var offset = OffsetArg(args);
 
+            var pousOffset = OffsetArg(args, "pousOffset");
+            var pousLimit = LimitArg(args, "pousLimit", DefaultPousLimit, MaxPousLimit);
             var pous = new JArray();
-            foreach (var pou in project.Pous)
+            var pousEnd = Math.Min(project.Pous.Count, pousOffset + pousLimit);
+            for (var index = pousOffset; index < pousEnd; index++)
             {
-                pous.Add(PouSummaryJson(pou));
+                pous.Add(PouSummaryJson(project.Pous[index]));
             }
             payload["pous"] = pous;
+            payload["pouTotal"] = project.Pous.Count;
+            payload["pousOffset"] = pousOffset;
+            payload["pousReturned"] = pous.Count;
+            payload["pousTruncated"] = pousEnd < project.Pous.Count;
+            payload["pousNextOffset"] = pousEnd < project.Pous.Count
+                ? (JToken)pousEnd
+                : JValue.CreateNull();
 
             if (requestedPou.Length > 0)
             {
@@ -161,7 +184,8 @@ namespace Ispsoft.Mcp.Tools
                         "Call decode_isp without pou to list the project POUs.").ToResult();
                 }
 
-                var source = Slice(selected.Source, offset, limit, out var truncated);
+                var pouText = project.PouSource(selected);
+                var source = Slice(pouText, offset, limit, out var truncated);
                 payload["pou"] = new JObject
                 {
                     ["name"] = selected.Name,
@@ -171,16 +195,23 @@ namespace Ispsoft.Mcp.Tools
                         ? (JToken)selected.Language.Value
                         : JValue.CreateNull(),
                     ["networks"] = selected.NetworkCount,
-                    ["sourceLength"] = selected.Source.Length,
+                    ["sourceLength"] = pouText.Length,
                     ["source"] = source,
-                    ["truncated"] = truncated
+                    ["offset"] = offset,
+                    ["returnedChars"] = source.Length,
+                    ["truncated"] = truncated,
+                    ["nextOffset"] = truncated ? offset + source.Length : (JToken)JValue.CreateNull()
                 };
             }
             else if (ToolArgs.BoolArg(args, "includeText"))
             {
                 var text = Slice(project.SourceText, offset, limit, out var truncated);
                 payload["source"] = text;
+                payload["offset"] = offset;
+                payload["totalChars"] = project.SourceText.Length;
+                payload["returnedChars"] = text.Length;
                 payload["truncated"] = truncated;
+                payload["nextOffset"] = truncated ? offset + text.Length : (JToken)JValue.CreateNull();
             }
 
             return Protocol.TextResult(payload, false);
@@ -233,15 +264,10 @@ namespace Ispsoft.Mcp.Tools
                 "Source: " + project.UncompressedSize.ToString(CultureInfo.InvariantCulture) +
                 " bytes | " + programs.ToString(CultureInfo.InvariantCulture) + " program(s), " +
                 fbs.ToString(CultureInfo.InvariantCulture) + " FB(s)",
-                "POUs:"
+                // The POU inventory is returned once, in the "pous" array. Do not
+                // repeat it here: the old duplicate list doubled the payload.
+                "POUs are listed in the \"pous\" array."
             };
-            foreach (var pou in project.Pous)
-            {
-                lines.Add("  " + pou.Type + " " + pou.Name +
-                          (pou.Language.HasValue ? " lang=" + pou.Language.Value : string.Empty) +
-                          " networks=" + pou.NetworkCount +
-                          " source=" + pou.Source.Length + " chars");
-            }
             return string.Join("\n", lines);
         }
 
@@ -254,7 +280,7 @@ namespace Ispsoft.Mcp.Tools
                 ["typeCode"] = pou.TypeCode,
                 ["language"] = pou.Language.HasValue ? (JToken)pou.Language.Value : JValue.CreateNull(),
                 ["networks"] = pou.NetworkCount,
-                ["sourceLength"] = pou.Source.Length
+                ["sourceLength"] = pou.SourceLength
             };
         }
 
@@ -279,9 +305,17 @@ namespace Ispsoft.Mcp.Tools
             return value != null ? (JToken)value : JValue.CreateNull();
         }
 
+        private const int DefaultPousLimit = 200;
+        private const int MaxPousLimit = 5000;
+
         private static int OffsetArg(JObject args)
         {
-            var value = ToolArgs.NumberArg(args, "offset");
+            return OffsetArg(args, "offset");
+        }
+
+        private static int OffsetArg(JObject args, string key)
+        {
+            var value = ToolArgs.NumberArg(args, key);
             if (!value.HasValue || double.IsNaN(value.Value) || value.Value <= 0)
             {
                 return 0;
@@ -291,13 +325,17 @@ namespace Ispsoft.Mcp.Tools
 
         private static int LimitArg(JObject args)
         {
-            var value = ToolArgs.NumberArg(args, "limit");
+            return LimitArg(args, "limit", DefaultTextLimit, MaxTextLimit);
+        }
+
+        private static int LimitArg(JObject args, string key, int fallback, int max)
+        {
+            var value = ToolArgs.NumberArg(args, key);
             if (!value.HasValue || double.IsNaN(value.Value))
             {
-                return DefaultTextLimit;
+                return fallback;
             }
-            var limit = (int)Math.Min(MaxTextLimit, Math.Max(1, value.Value));
-            return limit;
+            return (int)Math.Min(max, Math.Max(1, value.Value));
         }
 
         private static string Slice(string text, int offset, int limit, out bool truncated)

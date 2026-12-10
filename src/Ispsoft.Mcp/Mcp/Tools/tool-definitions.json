@@ -2,8 +2,14 @@
   {
     "name": "health",
     "title": "Health & readiness",
-    "description": "Report the server, toolkit, runtime, catalog and plan-store status. Call this first after configuration changes.",
-    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "description": "Report the server, toolkit, runtime, catalog and plan-store status. Call this first after configuration changes. detail=\"summary\" (default) keeps the decision fields; detail=\"full\" adds paths, targets and toolkit flags.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "detail": { "type": "string", "enum": ["summary", "full"], "description": "Default summary omits paths and model lists." }
+      },
+      "additionalProperties": false
+    },
     "annotations": { "readOnlyHint": true, "idempotentHint": true }
   },
   {
@@ -16,6 +22,23 @@
         "instruction": { "type": "string", "description": "Optional mnemonic, for example MOV or SFTR." },
         "targetCpu": { "type": "string", "description": "Optional exact model override for this call, for example DVP-SX2." }
       },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "search_catalog",
+    "title": "Search the catalog",
+    "description": "Search instruction mnemonics by substring and return compact matches (name, api, status, family) instead of the whole catalog index. Use it to discover names, then call catalog instruction=NAME for the full entry. Read-only and catalog-driven.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": { "type": "string", "description": "Mnemonic or fragment, for example CMP." },
+        "status": { "type": "string", "enum": ["verified", "documented"], "description": "Optional filter: verified catalog entries or documented-only instructions." },
+        "limit": { "type": "number", "description": "Maximum matches (default 20, max 100)." },
+        "targetCpu": { "type": "string", "description": "Optional exact model override for the family column." }
+      },
+      "required": ["query"],
       "additionalProperties": false
     },
     "annotations": { "readOnlyHint": true, "idempotentHint": true }
@@ -83,6 +106,21 @@
     "annotations": { "readOnlyHint": true, "idempotentHint": true }
   },
   {
+    "name": "search_docs",
+    "title": "Search toolkit docs",
+    "description": "Search the bundled toolkit documents line by line and return the document, section, line number and a short snippet. Use it to locate the right section, then read_doc name=DOC section=\"TITLE\". Read-only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": { "type": "string", "description": "Case-insensitive phrase, for example operand constraint." },
+        "limit": { "type": "number", "description": "Maximum matches (default 20, max 100)." }
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
     "name": "decode_package",
     "title": "Decode ISPSoft package",
     "description": "Decode an existing .FBU/.MPU/.FCU/.CLU and return a summary of POU properties, variables and networks. Set includeText=true to include the decoded source.",
@@ -108,9 +146,28 @@
         "pou": { "type": "string", "description": "Optional POU name; return that POU's source instead of the whole project." },
         "includeText": { "type": "boolean", "description": "Return the decoded project source (default false)." },
         "offset": { "type": "number", "description": "Start character offset for the returned text." },
-        "limit": { "type": "number", "description": "Maximum characters to return (default 200000, max 500000)." }
+        "limit": { "type": "number", "description": "Maximum characters to return (default 200000, max 500000)." },
+        "pousOffset": { "type": "number", "description": "Start index of the POU inventory (default 0)." },
+        "pousLimit": { "type": "number", "description": "Maximum POUs in the inventory (default 200, max 5000); pouTotal/pousTruncated report the rest." }
       },
       "required": ["path"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "idempotentHint": true }
+  },
+  {
+    "name": "analyze_pou",
+    "title": "Analyze a project POU",
+    "description": "Summarize one POU inside an unprotected .isp/.bak project: variables, networks, instructions (SYMB/API_NUM from the source) and devices, without returning the raw text. Use decode_isp first to list POU names. Read-only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string", "description": "Absolute or workspace-relative .isp/.bak path." },
+        "pou": { "type": "string", "description": "POU name (P_Name), case-insensitive." },
+        "networkLimit": { "type": "number", "description": "Maximum networks to summarize (default 100, max 1000)." },
+        "variableLimit": { "type": "number", "description": "Maximum variables to list (default 200, max 2000)." }
+      },
+      "required": ["path", "pou"],
       "additionalProperties": false
     },
     "annotations": { "readOnlyHint": true, "idempotentHint": true }
@@ -119,18 +176,27 @@
     "name": "list_definitions",
     "title": "List POU definitions",
     "description": "List existing POU definitions in the shared work fbs/ and prgs/ folders with kind, name, variable/network counts, byte size and SHA-256. Read-only; definitions may come from earlier sessions and are references, not verified code.",
-    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": { "type": "number", "description": "Maximum definitions to return (default 200, max 1000). count/truncated report the total." }
+      },
+      "additionalProperties": false
+    },
     "annotations": { "readOnlyHint": true, "idempotentHint": true }
   },
   {
     "name": "read_definition",
     "title": "Read POU definition",
-    "description": "Read an existing fbs/<NAME>.json or prgs/<NAME>.json definition with provenance. Read-only; never builds.",
+    "description": "Read an existing fbs/<NAME>.json or prgs/<NAME>.json definition with provenance. detail=\"summary\" returns metadata, counts and network titles without the JSON text; detail=\"full\" (default) returns the serialized definition with offset/maxChars paging. Read-only; never builds.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "name": { "type": "string" },
-        "kind": { "type": "string", "enum": ["fb", "prg"] }
+        "kind": { "type": "string", "enum": ["fb", "prg"] },
+        "detail": { "type": "string", "enum": ["summary", "full"], "description": "summary omits the definition text." },
+        "offset": { "type": "number", "description": "Character offset into the serialized definition (full mode)." },
+        "maxChars": { "type": "number", "description": "Maximum characters to return in full mode (default 200000, max 500000)." }
       },
       "additionalProperties": false
     },
@@ -290,10 +356,13 @@
   {
     "name": "plan_status",
     "title": "Plan status",
-    "description": "Return the status of one planId or list recent plans.",
+    "description": "Return the status of one planId, or the most recent plans (default 5, max 50) with count/truncated.",
     "inputSchema": {
       "type": "object",
-      "properties": { "planId": { "type": "string" } },
+      "properties": {
+        "planId": { "type": "string" },
+        "limit": { "type": "number", "description": "Maximum plans to list (default 5, max 50)." }
+      },
       "additionalProperties": false
     },
     "annotations": { "readOnlyHint": true, "idempotentHint": true }

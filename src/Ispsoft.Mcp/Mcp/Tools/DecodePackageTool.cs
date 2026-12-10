@@ -7,6 +7,7 @@ using Ispsoft.Core.Catalog;
 using Ispsoft.Core.Config;
 using Ispsoft.Core.Ispsoft;
 using Ispsoft.Core.Packaging;
+using Ispsoft.Core.Util;
 using Newtonsoft.Json.Linq;
 
 namespace Ispsoft.Mcp.Tools
@@ -26,7 +27,9 @@ namespace Ispsoft.Mcp.Tools
             var rawPath = ToolArgs.StringArg(args, "path").Trim();
             if (rawPath.Length == 0)
             {
-                return ToolOutcome.Failure("decode_package needs a path").ToResult();
+                return ToolOutcome.Failure("decode_package needs a path",
+                    "Pass a .FBU/.MPU/.FCU/.CLU path.",
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             var includeText = ToolArgs.BoolArg(args, "includeText", false);
@@ -43,7 +46,8 @@ namespace Ispsoft.Mcp.Tools
             }
             catch (Exception error)
             {
-                return ToolOutcome.Failure("Cannot resolve path: " + error.Message, rawPath).ToResult();
+                return ToolOutcome.Failure("Cannot resolve path: " + error.Message, rawPath,
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             if (!IsReadable(resolved, config, toolkit))
@@ -52,17 +56,22 @@ namespace Ispsoft.Mcp.Tools
                     "The path is outside the allowed workspace",
                     resolved + "\nSet ISPSOFT_ALLOW_OUTSIDE_READS=1 to allow reads outside the workspace.",
                     "decode_package only reads inside the configured workspace/toolkit roots.",
-                    "Move the package into the workspace, or enable ISPSOFT_ALLOW_OUTSIDE_READS=1.")
+                    "Move the package into the workspace, or enable ISPSOFT_ALLOW_OUTSIDE_READS=1.",
+                    ToolErrorCodes.PathOutsideWorkspace)
                     .ToResult();
             }
 
             if (Directory.Exists(resolved))
             {
-                return ToolOutcome.Failure("decode_package needs a file path", resolved).ToResult();
+                return ToolOutcome.Failure("decode_package needs a file path", resolved,
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
             if (!File.Exists(resolved))
             {
-                return ToolOutcome.Failure("Cannot read " + resolved + ": file not found").ToResult();
+                return ToolOutcome.Failure("Cannot read " + resolved + ": file not found",
+                    "Check the path and extension; decode_package needs a package file, not a folder.",
+                    hint: "Use an absolute path or a path under ISPSOFT_WORK_ROOT.",
+                    code: ToolErrorCodes.NotFound).ToResult();
             }
 
             try
@@ -71,7 +80,9 @@ namespace Ispsoft.Mcp.Tools
                 if (info.Length > MaxPackageBytes)
                 {
                     return ToolOutcome.Failure(
-                        "Package is larger than 64 MB; refusing to load it into memory").ToResult();
+                        "Package is larger than 64 MB; refusing to load it into memory",
+                        "The package exceeds the input cap.",
+                        code: ToolErrorCodes.ProjectTooLarge).ToResult();
                 }
             }
             catch (Exception error)
@@ -123,9 +134,9 @@ namespace Ispsoft.Mcp.Tools
             }
             catch (Exception error)
             {
+                Log.Error("decode_package failed", error);
                 return ToolOutcome.Failure(
-                    "Tool decode_package failed",
-                    error.Message + "\n" + (error.StackTrace ?? string.Empty)).ToResult();
+                    "Tool decode_package failed", error.Message).ToResult();
             }
         }
 

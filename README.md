@@ -343,18 +343,21 @@ The server never writes the final output path on its own; delivery is limited to
 
 ## Tools
 
-19 tools are exposed: 15 read-only and 4 mutating.
+22 tools are exposed: 18 read-only and 4 mutating.
 
 | Tool | Mutating | Purpose |
 |---|---|---|
 | `health` | no | Server, toolkit, runtime, catalog and plan-store status |
 | `catalog` | no | Instruction catalog lookup |
+| `search_catalog` | no | Compact mnemonic search (name, api, status, family) |
+| `search_docs` | no | Line-level search across the bundled documents |
 | `help` | no | Instruction help and examples |
 | `device_range` | no | Device and operand range lookup |
 | `special_register` | no | Special-register lookup |
 | `read_doc` | no | Read bundled docs, `22-definition-format.md` and the JSON schema |
 | `decode_package` | no | Decode `.FBU` / `.MPU` packages |
-| `decode_isp` | no | Read `.isp` project metadata and POU inventory |
+| `decode_isp` | no | Read `.isp` project metadata and POU inventory (paged, size-bounded) |
+| `analyze_pou` | no | Structural summary of one project POU (variables, networks, instructions, devices) |
 | `list_definitions` | no | List JSON definitions with kind, counts, bytes and SHA-256 |
 | `read_definition` | no | Read one JSON definition |
 | `read_build_output` | no | Read a staged or delivered build output |
@@ -377,8 +380,27 @@ Recent read-only additions:
 - `validate_definition` accepts `emitSource=true` (or `dryRun=true`) and returns
   the generated `.src` text and SHA-256 without writing a package.
 - `validate_source` now runs the same full gate resources as `build_plan`.
-- `list_definitions` returns kind, declared name, counts, byte size and SHA-256.
-- `health` reports `docs` and `definitionSchema`, including missing files.
+- `list_definitions` returns kind, declared name, counts, byte size and SHA-256,
+  with `limit`/`count`/`truncated`.
+- `health` reports `docs` and `definitionSchema`, including missing files;
+  `detail="full"` keeps the diagnostic tail.
+- `search_catalog` and `search_docs` find names and doc sections without dumping
+  the whole index or document.
+- `analyze_pou` summarizes one `.isp` POU (variables, networks, instructions,
+  devices) without returning the raw source.
+- `decode_isp` bounds the inflated stream (`ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES`,
+  `isp-too-large`) and pages the POU inventory.
+- `read_definition` accepts `detail="summary"`, `offset` and `maxChars`.
+- Tools return `_meta.chars`, `truncated`/`nextOffset` where text can be large,
+  and errors never include a stack trace (it goes to stderr).
+- `resources/list` and `resources/read` expose the bundled docs, schema and
+  catalog tables as allowlisted `ispsoft://` resources.
+- Failures are `isError:true` with a canonical `code` (`invalid-args`,
+  `not-found`, `path-outside-workspace`, `project-too-large`), one of
+  `message`/`summary`, and `hint`/`next` when the caller can act. No stack
+  traces are returned; they go to stderr.
+- `build_plan` failures expose `violations`/`warnings` (gate) or `errors`
+  (parse) as real arrays in addition to the legacy `detail` string.
 
 ## Example definition
 
@@ -475,6 +497,7 @@ Use this table to check a value before adding it to a client. The authoritative 
 | `ISPSOFT_REQUEST_TIMEOUT_MS` | milliseconds | `240000` | Build/tool timeout |
 | `ISPSOFT_MAX_ATTACHMENT_KB` | KB | `2000` | Maximum attachment size |
 | `ISPSOFT_MAX_DEFINITION_BYTES` | bytes | `524288` | Maximum definition size |
+| `ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES` | bytes | `67108864` | Maximum inflated `.isp` program data (`isp-too-large`) |
 | `ISPSOFT_PLAN_TTL_MS` | milliseconds | `1800000` | Plan lifetime |
 | `ISPSOFT_APPROVAL_TTL_MS` | milliseconds | `1800000` | Approval lifetime |
 | `ISPSOFT_LOCK_TIMEOUT_MS` | milliseconds | `15000` | Cross-process lock wait |

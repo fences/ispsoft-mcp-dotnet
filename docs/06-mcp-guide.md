@@ -39,7 +39,8 @@ the protocol, and `stderr` carries logs. It:
   delivery);
 - never executes scripts, external processes or network calls.
 
-There are 19 tools: 15 read-only and 4 mutating.
+There are 22 tools: 18 read-only and 4 mutating. Static data is also exposed as
+`ispsoft://` MCP resources.
 
 ```mermaid
 flowchart LR
@@ -146,7 +147,10 @@ Every tool returns an `McpToolResult`:
 
 - `text` is the payload serialized as JSON.
 - `structuredContent` is the same object for client rendering/validation.
-- Tool failures set `isError: true`; they are not protocol errors.
+- `_meta.chars` is the length of `text`, for context budgeting.
+- Tool failures set `isError: true`; they are not protocol errors. Each failure
+  carries `code`, `message` or `summary`, and `hint`/`next` when the caller can
+  act. Stack traces are never returned (they go to stderr).
 
 ### Additive fields
 
@@ -156,6 +160,8 @@ Every tool returns an `McpToolResult`:
 | `hint` | How to fix a failure (for example "pass targetCpu=DVP-ES2") |
 | `next` | The next lifecycle call |
 | `pointer` / `expected` / `allowed` / `suggestion` | Additive detail on `validate_definition` / `prepare_plan` issues |
+| `violations` / `warnings` / `errors` | Structured arrays on `build_plan` failures (also kept in `detail`) |
+| `truncated` / `nextOffset` | Paging state for large text results |
 
 These fields are additive and do not change the `ok`/`code`/`summary`/`detail`
 shape.
@@ -173,21 +179,24 @@ concise Markdown summary or table over raw JSON, and for a CPU question call
 
 | Tool | Parameters | Purpose |
 |---|---|---|
-| `health` | — | Server, mode/approval, target, family, catalog, templates, paths, runtime |
+| `health` | `detail?` | Server, mode/approval, target, templates, catalog and runtime; `full` adds paths and model/toolkit details |
 | `catalog` | `instruction?`, `targetCpu?` | Verified catalog index or one full entry; source of truth for `TYPE/SYMB/API_NUM` |
+| `search_catalog` | `query`, `status?`, `limit?`, `targetCpu?` | Compact mnemonic matches (`name`, `source`, `api`, `status`, `family`) |
 | `help` | `instruction`, `role?` | CHM metadata: data types, ranges, constants, help page |
 | `device_range` | `device`, `targetCpu?` | X/Y/M/S/D/T/C ranges, timer/counter bands, `Kn` span |
 | `special_register` | `query`, `targetCpu?` | Special M/D register with scope/timing and CHM notes |
 | `read_doc` | `name`, `section?`, `offset?`, `limit?` | Toolkit docs, `22-definition-format.md` and `schema/pou-definition.schema.json`; large docs return a table of contents first |
+| `search_docs` | `query`, `limit?` | Line-level document search with doc/section/line/snippet |
 | `decode_package` | `path`, `includeText?` | Decode `.FBU/.MPU/.FCU/.CLU` + POU summary |
-| `decode_isp` | `path`, `pou?`, `includeText?`, `offset?`, `limit?` | Decode an unprotected `.isp`/`.bak` project + POU inventory |
-| `list_definitions` | — | List `fbs/` and `prgs/` with kind, counts, bytes and SHA-256 |
-| `read_definition` | `name?`, `kind?` | Read `fbs|prgs/<NAME>.json` with provenance and SHA-256 |
+| `decode_isp` | `path`, `pou?`, `includeText?`, `offset?`, `limit?`, `pousOffset?`, `pousLimit?` | Decode an unprotected `.isp`/`.bak` project + paged POU inventory |
+| `analyze_pou` | `path`, `pou`, `networkLimit?`, `variableLimit?` | Structural summary of one POU: variables, networks, instructions, devices |
+| `list_definitions` | `limit?` | List `fbs/` and `prgs/` with kind, counts, bytes and SHA-256 |
+| `read_definition` | `name?`, `kind?`, `detail?`, `offset?`, `maxChars?` | Read `fbs|prgs/<NAME>.json` with provenance; `summary` omits the text |
 | `read_build_output` | `name`, `planId?` | Read `<NAME>.src.txt` from staging or the final output |
 | `validate_definition` | `content`, `name?`, `kind?`, `targetCpu?`, `emitSource?`, `dryRun?` | Validate JSON (schema/reserved names/preflight); optionally emit `.src` |
 | `validate_source` | `srcText`, `name?`, `kind?`, `strictFbInterfaces?`, `targetCpu?`, `fbInterfaces?` | The same full catalog/rules gate as a build |
 | `run_regression` | — | In-process encoder + instruction regression |
-| `plan_status` | `planId?` | One plan's status or the recent plan list |
+| `plan_status` | `planId?`, `limit?` | One plan's status or the most recent plans (default 5) |
 
 ### Notes
 
@@ -220,7 +229,18 @@ concise Markdown summary or table over raw JSON, and for a CPU question call
   - detects `Active_CodePage` (for example 1256) and returns UTF-decoded source;
   - `pou=NAME` returns one POU's source; `includeText=true` returns the whole
     project source; `offset`/`limit` page large text (default 200000, max 500000);
-  - 64 MB cap; never writes a file.
+  - `pousOffset`/`pousLimit` page the POU inventory and report `pouTotal`/
+    `pousTruncated`/`pousNextOffset`;
+  - the inflated stream is bounded by `ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES`
+    (default 64 MB) and a larger project fails with `isp-too-large`;
+  - 64 MB file cap; never writes a file.
+- `analyze_pou` returns only structure (variables, networks, instructions with
+  `SYMB`/`API_NUM`, devices) so a large project can be analyzed without the raw
+  source.
+- Large text results carry `_meta.chars`, plus `truncated`/`nextOffset` where the
+  tool pages; tool errors never include a stack trace (it goes to stderr).
+- `resources/list` and `resources/read` expose the docs, schema and catalog
+  tables as allowlisted `ispsoft://` URIs.
 - `run_regression` can take several minutes.
 
 ---
@@ -540,7 +560,7 @@ If the user has an ISPSoft file and wants the model to analyse it:
 ```
 
 ```json
-{ "tool": "decode_package", "arguments": { "path": "D:\\Projects\\Line1\\FB_MOTOR.FBU", "includeText": true } }
+{ "tool": "decode_package", "arguments": { "path": "<workspace>\\Line1\\FB_MOTOR.FBU", "includeText": true } }
 ```
 
 The response includes:
@@ -562,7 +582,7 @@ source stream (not a ZIP). `decode_isp` validates the CRC-32 and size, detects
 the project code page, and returns the project properties plus a POU inventory.
 
 ```json
-{ "tool": "decode_isp", "arguments": { "path": "D:\\Projects\\Line1\\Line1.isp" } }
+{ "tool": "decode_isp", "arguments": { "path": "<workspace>\\Line1\\Line1.isp" } }
 ```
 
 The first call is intentionally lightweight (no source text):
@@ -585,7 +605,7 @@ The first call is intentionally lightweight (no source text):
 Read one POU (recommended for large projects):
 
 ```json
-{ "tool": "decode_isp", "arguments": { "path": "D:\\Projects\\Line1\\Line1.isp", "pou": "FB_JACK" } }
+{ "tool": "decode_isp", "arguments": { "path": "<workspace>\\Line1\\Line1.isp", "pou": "FB_JACK" } }
 ```
 
 The response adds `pou.source` (the full `<POU>...</POU>` block),
@@ -629,9 +649,15 @@ projects are not decrypted.
 | `bad-password` | ZipCrypto/password mismatch | The original ISPSoft file |
 | `crc-mismatch` | Corrupt/truncated data | Re-fetch the file |
 | `build-failed` | Build/gate failed | Read `cause`/`violations` |
+| `invalid-args` | Missing or malformed argument | Fix the argument named in the message |
+| `not-found` | Definition, artifact or file does not exist | Check the name/path or list first |
+| `path-outside-workspace` | Path escapes the configured roots | Move the file or enable outside reads |
+| `project-too-large` | Input exceeds the 64 MB cap | Use a smaller project/file |
+| `isp-too-large` | Inflated `.isp` exceeds the configured limit | Raise `ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES` on a 64-bit host |
 
 Read-only failures usually carry `hint`/`next`; plan failures also carry `cause`
-and `hint`.
+and `hint`. `build_plan` returns `violations`/`warnings` (gate) or `errors`
+(parse) as real arrays in addition to the legacy `detail` string.
 
 ---
 

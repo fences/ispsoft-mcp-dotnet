@@ -1,281 +1,1463 @@
 {
-  "source": "ISP_Instruction_ENG.chm + DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual (2018)",
-  "source_version": "3.20",
-  "note": "Per-operand numeric subranges for direct devices and constant values that the .api table does not capture. Device constraints apply to direct Program operands; constant constraints apply to numeric literals in Program (and future FB-safe instructions). Symbolic variables are not constrained by these entries.",
+  "source": "DELTA_IA-PLC_DVP-ES2-EX2-SS2-SA2-SX2-SE-TP_PM_EN_20181030.pdf (Chapter 3) + ISP_Instruction_ENG.chm",
+  "source_version": "2018-10-30",
+  "note": "Proposed expansion of operand-constraints.json. Every entry below was checked against the 2018 DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual. The file is data-only and is not loaded by the server until it replaces catalog/operand-constraints.json. Device constraints apply to direct Program operands; constant constraints apply to numeric literals. Symbolic variables are not constrained.",
+  "review": {
+    "catalog_instruction_count": 398,
+    "manual_pdf": "DELTA_IA-PLC_DVP-ES2-EX2-SS2-SA2-SX2-SE-TP_PM_EN_20181030.pdf",
+    "manual_pages_reviewed": "Chapter 3.8, PDF pages 144-697",
+    "instructions_with_machine_constraints": 73,
+    "p_variants_inherit_base": true,
+    "manual_instruction_groups_indexed": 233,
+    "instructions_with_notes": 32,
+    "method": "Catalog mnemonics were matched against Chapter 3.8 (233 instruction groups); constraints were added only where the manual states a numeric device/constant range or an explicit allowed set. Rules that the schema cannot express are recorded in operand_notes. Instructions without either have no extra numeric restriction beyond the .api device table, or are P/D variants that inherit their base entry."
+  },
   "constraints": {
     "DCLLM": [
       {
-        "role": "D",
-        "device": "Y",
-        "allowed": [
-          0,
-          2
-        ],
-        "source": "ES2 manual 3-472; ISP_Instruction_ENG.chm#481.html",
-        "note": "DCLLM pulse output D supports only Y0 and Y2."
-      },
-      {
+        "kind": "device",
         "role": "S1",
         "device": "X",
         "allowed": [
           4,
           6
         ],
-        "source": "ES2 manual 3-472",
-        "note": "When S1 is an external input, X4 maps to Y0 and X6 maps to Y2 (interrupt pointers I40x/I60x)."
-      }
-    ],
-    "DICF": [
+        "source": "PDF p.575-576 (3-472..3-473); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "S1 external feedback input X4 (CH0) or X6 (CH1)."
+      },
       {
+        "kind": "device",
+        "role": "S1",
+        "device": "C",
+        "min": 243,
+        "max": 254,
+        "source": "PDF p.575-576 (3-472..3-473); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "S1 may be C243~C254 when a high-speed counter is used as feedback."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": -2147483648,
+        "max": 2147483647,
+        "source": "PDF p.575-576 (3-472..3-473); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "S2 target number of feedbacks is a signed 32-bit value; +/- selects rotation direction."
+      },
+      {
+        "kind": "device",
         "role": "D",
         "device": "Y",
         "allowed": [
           0,
           2
         ],
-        "source": "ES2 manual 3-483; ISP_Instruction_ENG.chm#487.html",
+        "source": "PDF p.575-576 (3-472..3-473); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DCLLM pulse output D supports only Y0 and Y2."
+      }
+    ],
+    "DICF": [
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          2
+        ],
+        "source": "PDF p.586-587 (3-483..3-484); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DICF pulse output D supports only Y0 and Y2."
       }
     ],
     "DICFP": [
       {
+        "kind": "device",
         "role": "D",
         "device": "Y",
         "allowed": [
           0,
           2
         ],
-        "source": "ES2 manual 3-483; ISP_Instruction_ENG.chm#487.html",
-        "note": "DICFP pulse output D supports only Y0 and Y2."
+        "source": "PDF p.586-587 (3-483..3-484); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DICFP P-variant; pulse output D supports only Y0 and Y2."
       }
     ],
     "DPLSV": [
       {
+        "kind": "constant",
+        "role": "S",
+        "min": -100000,
+        "max": 100000,
+        "source": "PDF p.508 (3-405); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "S is the pulse frequency in Hz; -100,000~+100,000. The sign selects the direction."
+      },
+      {
+        "kind": "device",
         "role": "D1",
         "device": "Y",
         "allowed": [
           0,
           2
         ],
-        "source": "ES2 manual 3-405",
+        "source": "PDF p.508 (3-405); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DPLSV pulse output D1 supports only Y0 and Y2."
       },
       {
+        "kind": "device",
         "role": "D2",
         "device": "Y",
         "allowed": [
           1,
           3
         ],
-        "source": "ES2 manual 3-405",
+        "source": "PDF p.508 (3-405); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DPLSV direction output D2 supports only Y1 and Y3."
       }
     ],
     "DVSPO": [
       {
+        "kind": "constant",
+        "role": "S2",
+        "min": -2147483648,
+        "max": 2147483647,
+        "source": "PDF p.582 (3-479); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "S2 target pulse count is signed 32-bit; 0 means continuous output."
+      },
+      {
+        "kind": "device",
         "role": "D",
         "device": "Y",
         "allowed": [
           0,
           2
         ],
-        "source": "ES2 manual 3-479; ISP_Instruction_ENG.chm#480.html",
+        "source": "PDF p.582 (3-479); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DVSPO pulse output D supports only Y0 and Y2."
       }
     ],
     "IST": [
       {
+        "kind": "device",
         "role": "D1",
         "device": "S",
         "min": 20,
         "max": 911,
-        "source": "ES2 programming manual 3-159 (API 60); ISP_Instruction_ENG.chm#476.html",
+        "source": "PDF p.262 (3-159); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "IST auto-mode step points are S20~S911 and D1 must be smaller than D2; S0~S9 are initial-state points and S10~S19 are reserved for zero-return."
       },
       {
+        "kind": "device",
         "role": "D2",
         "device": "S",
         "min": 20,
         "max": 911,
-        "source": "ES2 programming manual 3-159 (API 60); ISP_Instruction_ENG.chm#476.html",
-        "note": "IST auto-mode step points are S20~S911 and D1 must be smaller than D2; S0~S9 are initial-state points and S10~S19 are reserved for zero-return."
+        "source": "PDF p.262 (3-159); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "IST auto-mode step points are S20~S911 and D2 must be larger than D1."
       }
     ],
     "MEMW": [
       {
+        "kind": "device",
         "role": "S",
         "device": "D",
         "min": 2000,
         "max": 9999,
-        "source": "206.html",
+        "source": "PDF p.465 (3-362); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "MEMW source must be in the file-register area D2000~D9999."
+      },
+      {
+        "kind": "constant",
+        "role": "m",
+        "min": 0,
+        "max": 7999,
+        "source": "PDF p.465 (3-362); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "File-register index m is K0~K4999; ES2/EX2 V3.46+ and ES2-E V1.08+ extend it to K0~K7999 (union used here)."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 100,
+        "source": "PDF p.465 (3-362); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEMW writes K1~K100 words per execution."
       }
     ],
     "MEMWP": [
       {
+        "kind": "device",
         "role": "S",
         "device": "D",
         "min": 2000,
         "max": 9999,
-        "source": "206.html",
-        "note": "MEMWP source must be in the file-register area D2000~D9999."
+        "source": "PDF p.465 (3-362); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEMWP P-variant; source must be in the file-register area D2000~D9999."
+      },
+      {
+        "kind": "constant",
+        "role": "m",
+        "min": 0,
+        "max": 7999,
+        "source": "PDF p.465 (3-362); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "File-register index m is K0~K4999; newer firmware extends it to K0~K7999 (union used here)."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 100,
+        "source": "PDF p.465 (3-362); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEMWP writes K1~K100 words per execution."
       }
     ],
     "MEMR": [
       {
+        "kind": "constant",
+        "role": "m",
+        "min": 0,
+        "max": 7999,
+        "source": "PDF p.464 (3-361); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "File-register index m is K0~K4999; ES2/EX2 V3.46+ and ES2-E V1.08+ extend it to K0~K7999 (union used here)."
+      },
+      {
+        "kind": "device",
         "role": "D",
         "device": "D",
         "min": 2000,
         "max": 9999,
-        "source": "205.html",
-        "note": "MEMR destination must be in the file-register area D2000~D9999 (D10 was rejected by ISPSoft on DVP-ES2, 2026-12-08)."
+        "source": "PDF p.464 (3-361); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEMR destination must be in the file-register area D2000~D9999."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 5000,
+        "source": "PDF p.464 (3-361); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEMR reads K1~K5000 words per execution."
       }
     ],
     "MEMRP": [
       {
+        "kind": "constant",
+        "role": "m",
+        "min": 0,
+        "max": 7999,
+        "source": "PDF p.464 (3-361); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "File-register index m is K0~K4999; newer firmware extends it to K0~K7999 (union used here)."
+      },
+      {
+        "kind": "device",
         "role": "D",
         "device": "D",
         "min": 2000,
         "max": 9999,
-        "source": "205.html",
+        "source": "PDF p.464 (3-361); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "MEMRP destination must be in the file-register area D2000~D9999."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 5000,
+        "source": "PDF p.464 (3-361); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEMRP reads K1~K5000 words per execution."
       }
     ],
     "BOUT": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "n",
         "min": 0,
         "max": 15,
-        "source": "ISP_Instruction_ENG.chm#494.html; ES2 manual 3-296",
+        "source": "PDF p.609 (3-506); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "BOUT bit index n is K0~K15 for the 16-bit instruction."
       }
     ],
     "BSET": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "n",
         "min": 0,
         "max": 15,
-        "source": "ISP_Instruction_ENG.chm#495.html; ES2 manual 3-296",
+        "source": "PDF p.610 (3-507); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "BSET bit index n is K0~K15 for the 16-bit instruction."
       }
     ],
     "BRST": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "n",
         "min": 0,
         "max": 15,
-        "source": "ISP_Instruction_ENG.chm#496.html; ES2 manual 3-296",
+        "source": "PDF p.611 (3-508); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "BRST bit index n is K0~K15 for the 16-bit instruction."
       }
     ],
     "DBOUT": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "n",
         "min": 0,
         "max": 31,
-        "source": "ISP_Instruction_ENG.chm#494.html; ES2 manual 3-296",
+        "source": "PDF p.609 (3-506); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DBOUT bit index n is K0~K31 for the 32-bit instruction."
       }
     ],
     "DBSET": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "n",
         "min": 0,
         "max": 31,
-        "source": "ISP_Instruction_ENG.chm#495.html; ES2 manual 3-296",
+        "source": "PDF p.610 (3-507); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DBSET bit index n is K0~K31 for the 32-bit instruction."
       }
     ],
     "DBRST": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "n",
         "min": 0,
         "max": 31,
-        "source": "ISP_Instruction_ENG.chm#496.html; ES2 manual 3-296",
+        "source": "PDF p.611 (3-508); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DBRST bit index n is K0~K31 for the 32-bit instruction."
       }
     ],
     "DELAY": [
       {
-        "role": "S",
         "kind": "constant",
+        "role": "S",
         "min": 1,
         "max": 1000,
-        "source": "ISP_Instruction_ENG.chm#201.html; ES2 manual 3-350 (K1~K1000, 0.1 ms)",
-        "note": "DELAY delay time S is K1~K1000; the time unit is 0.1 ms (or 5 us when M1148 is ON)."
+        "source": "PDF p.453 (3-350); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DELAY delay time S is K1~K1000; the time unit is 0.1 ms (5 us when M1148 is ON)."
       }
     ],
     "DELAYP": [
       {
-        "role": "S",
         "kind": "constant",
+        "role": "S",
         "min": 1,
         "max": 1000,
-        "source": "ISP_Instruction_ENG.chm#201.html; ES2 manual 3-350 (K1~K1000, 0.1 ms)",
+        "source": "PDF p.453 (3-350); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "DELAYP P-variant; same K1~K1000 delay time as DELAY."
       }
     ],
     "FWD": [
       {
-        "role": "S1",
         "kind": "constant",
+        "role": "S1",
         "min": 0,
         "max": 255,
-        "source": "ES2 manual 3-295~3-297 (M1177 OFF: K0~K31; ON: K0~K255)",
-        "note": "Union range for S1. S2 is the VFD operation frequency (VFD-model dependent) and n is mode-dependent; both are documented but not constrained."
+        "source": "PDF p.398-400 (3-295..3-297); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "VFD address S1 is K0~K31 for VFD-A (M1177=OFF) and K0~K255 for other Delta VFDs (M1177=ON); K0~K255 is the union."
       }
     ],
     "REV": [
       {
-        "role": "S1",
         "kind": "constant",
+        "role": "S1",
         "min": 0,
         "max": 255,
-        "source": "ES2 manual 3-295~3-297 (M1177 OFF: K0~K31; ON: K0~K255)",
-        "note": "Union range for S1. S2 is the VFD operation frequency (VFD-model dependent) and n is mode-dependent; both are documented but not constrained."
+        "source": "PDF p.398-400 (3-295..3-297); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "VFD address S1 is K0~K31 for VFD-A (M1177=OFF) and K0~K255 for other Delta VFDs (M1177=ON); K0~K255 is the union."
       }
     ],
     "STOP": [
       {
-        "role": "S1",
         "kind": "constant",
+        "role": "S1",
         "min": 0,
         "max": 255,
-        "source": "ES2 manual 3-295~3-297 (M1177 OFF: K0~K31; ON: K0~K255)",
-        "note": "Union range for S1. S2 is the VFD operation frequency (VFD-model dependent) and n is mode-dependent; both are documented but not constrained."
+        "source": "PDF p.398-400 (3-295..3-297); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "VFD address S1 is K0~K31 for VFD-A (M1177=OFF) and K0~K255 for other Delta VFDs (M1177=ON); K0~K255 is the union."
       }
     ],
     "RDST": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 31,
+        "source": "PDF p.404 (3-301); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "RDST device address is K0~K31 for VFD-A (M1177=OFF)."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
         "allowed": [
           0,
           1,
           2,
           3
         ],
-        "source": "ISP_Instruction_ENG.chm#393.html; ES2 manual 3-301 (K0~K3)",
+        "source": "PDF p.404 (3-301); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "n selects the VFD status: 0 frequency, 1 output frequency, 2 output current, 3 operation command."
       }
     ],
     "RSTEF": [
       {
-        "role": "n",
         "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 31,
+        "source": "PDF p.408 (3-305); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "RSTEF VFD address is K0~K31 for VFD-A (M1177=OFF)."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
         "allowed": [
           1,
           2
         ],
-        "source": "ISP_Instruction_ENG.chm#394.html; ES2 manual 3-305 (K1~K2)",
+        "source": "PDF p.408 (3-305); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
         "note": "n=1 resets the VFD at the assigned address; n=2 resets all connected VFDs."
       }
+    ],
+    "PLSY": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 32767,
+        "source": "PDF p.243-247 (3-140..3-144); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PLSY S1 frequency on ES2/EX2/SA2/SX2/SE is 0~32,767 Hz; SS2 is 0~10,000 Hz and Y1/Y3 are 0~10,000 Hz."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": -32768,
+        "max": 32767,
+        "source": "PDF p.243-247 (3-140..3-144); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PLSY S2 pulse count is signed 16-bit; K0 means continuous output."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.243-247 (3-140..3-144); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PLSY pulse output D may be Y0, Y1, Y2 or Y3; the channel mode is set by D1220/D1221."
+      }
+    ],
+    "DPLSY": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 100000,
+        "source": "PDF p.243-247 (3-140..3-144); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DPLSY S1 frequency on ES2/EX2/SA2/SX2/SE is 0~100,000 Hz; SS2 is 0~10,000 Hz and Y1/Y3 are 0~10,000 Hz."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": -2147483648,
+        "max": 2147483647,
+        "source": "PDF p.243-247 (3-140..3-144); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DPLSY S2 pulse count is signed 32-bit; K0 means continuous output."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.243-247 (3-140..3-144); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DPLSY pulse output D may be Y0, Y1, Y2 or Y3; the channel mode is set by D1220/D1221."
+      }
+    ],
+    "PLSR": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 6,
+        "max": 32767,
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PLSR S1 frequency is 6~32,767 Hz on ES2/EX2/SA2/SX2/SE (SS2 and Y1/Y3 are 6~10,000 Hz); below 6 Hz the PLC outputs 6 Hz."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": -32768,
+        "max": 32767,
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PLSR S2 pulse count is 1~32,767 in Pulse mode and 1~32,767 or -1~-32,768 in Pulse/Dir mode."
+      },
+      {
+        "kind": "constant",
+        "role": "S3",
+        "min": 20,
+        "max": 32767,
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PLSR S3 ramp up/down time is 20~32,767 ms."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PLSR pulse output D may be Y0, Y1, Y2 or Y3; DVP-12SE does not support Y1/Y3."
+      }
+    ],
+    "DPLSR": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 100000,
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DPLSR S1 frequency is 0~100,000 Hz on ES2/EX2/SA2/SX2/SE (SS2 and Y1/Y3 are 6~10,000 Hz)."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": -2147483648,
+        "max": 2147483647,
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DPLSR S2 pulse count is 1~2,147,483,647 or -1~-2,147,483,648 in Pulse/Dir mode."
+      },
+      {
+        "kind": "constant",
+        "role": "S3",
+        "min": 20,
+        "max": 32767,
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DPLSR S3 ramp up/down time is 20~32,767 ms."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.250-254 (3-147..3-151); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DPLSR pulse output D may be Y0, Y1, Y2 or Y3; DVP-12SE does not support Y1/Y3."
+      }
+    ],
+    "PWM": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 32767,
+        "source": "PDF p.248-249 (3-145..3-146); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PWM S1 pulse width: 0~10,000 for Y0/Y2 and 0~32,767 for Y1/Y3; S1 must be <= S2."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": 1,
+        "max": 32767,
+        "source": "PDF p.248-249 (3-145..3-146); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PWM S2 pulse cycle: 1~10,000 for Y0/Y2 and 1~32,767 for Y1/Y3."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.248-249 (3-145..3-146); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "PWM pulse output D may be Y0, Y1, Y2 or Y3."
+      }
+    ],
+    "SPD": [
+      {
+        "kind": "device",
+        "role": "S1",
+        "device": "X",
+        "allowed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "source": "PDF p.241-242 (3-138..3-139); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "SPD S1 external pulse input is X0/X2 (1-phase), X1/X3/X5/X7 (AB-phase pair inputs) or X4/X6 (1-phase), depending on firmware; all are X0~X7."
+      }
+    ],
+    "DZRN": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 100000,
+        "source": "PDF p.502-503 (3-399..3-400); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DZRN S1 zero-return speed maximum is 100 kHz; S2 DOG JOG speed must be lower than S1."
+      },
+      {
+        "kind": "device",
+        "role": "S3",
+        "device": "X",
+        "allowed": [
+          4,
+          6
+        ],
+        "source": "PDF p.502-503 (3-399..3-400); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DZRN DOG input S3 is X4 (CH0) or X6 (CH1)."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          2
+        ],
+        "source": "PDF p.502-503 (3-399..3-400); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DZRN pulse output D is Y0 (S3=X4) or Y2 (S3=X6); direction output is Y1 or Y3 respectively."
+      }
+    ],
+    "DDRVI": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": -2147483648,
+        "max": 2147483647,
+        "source": "PDF p.509-510 (3-406..3-407); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVI S1 relative pulse count is signed 32-bit."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": 6,
+        "max": 100000,
+        "source": "PDF p.509-510 (3-406..3-407); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVI S2 pulse frequency is 6~100,000 Hz."
+      },
+      {
+        "kind": "device",
+        "role": "D1",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.509-510 (3-406..3-407); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVI D1 is Y0/Y2 by default; ES2/EX2 V3.46+ also allows Y1/Y3 with D2=Y4~Y7."
+      },
+      {
+        "kind": "device",
+        "role": "D2",
+        "device": "Y",
+        "allowed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "source": "PDF p.509-510 (3-406..3-407); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVI D2 is Y1/Y3 for D1=Y0/Y2; newer firmware maps D1=Y0~Y3 to D2=Y4~Y7."
+      }
+    ],
+    "DDRVA": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": -2147483648,
+        "max": 2147483647,
+        "source": "PDF p.513-514 (3-410..3-411); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVA S1 absolute target position is signed 32-bit."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "min": 6,
+        "max": 100000,
+        "source": "PDF p.513-514 (3-410..3-411); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVA S2 pulse frequency is 6~100,000 Hz."
+      },
+      {
+        "kind": "device",
+        "role": "D1",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.513-514 (3-410..3-411); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVA D1 is Y0/Y2 by default; ES2/EX2 V3.46+ also allows Y1/Y3 with D2=Y4~Y7."
+      },
+      {
+        "kind": "device",
+        "role": "D2",
+        "device": "Y",
+        "allowed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "source": "PDF p.513-514 (3-410..3-411); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DDRVA D2 is Y1/Y3 for D1=Y0/Y2; newer firmware maps D1=Y0~Y3 to D2=Y4~Y7."
+      }
+    ],
+    "DHSCS": [
+      {
+        "kind": "device",
+        "role": "S2",
+        "device": "C",
+        "min": 232,
+        "max": 254,
+        "source": "PDF p.229-235 (3-126..3-132); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSCS S2 is a high-speed counter C232~C254; SS2/SA2/SE do not support C232."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "I",
+        "allowed": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "source": "PDF p.229-235 (3-126..3-132); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSCS D may be interrupt pointer I010~I080; I010~I040 are group A and I050~I080 are group B."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.229-235 (3-126..3-132); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSCS D may be Y0~Y3 for immediate comparison output."
+      }
+    ],
+    "DHSCR": [
+      {
+        "kind": "device",
+        "role": "S2",
+        "device": "C",
+        "min": 232,
+        "max": 254,
+        "source": "PDF p.236 (3-133); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSCR S2 is a high-speed counter C232~C254; SS2/SA2/SE do not support C232."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "C",
+        "min": 232,
+        "max": 254,
+        "source": "PDF p.236 (3-133); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSCR D may also be a high-speed counter C232~C254 (same set as S2)."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.236 (3-133); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSCR D may be Y0~Y3 for immediate comparison output."
+      }
+    ],
+    "DHSZ": [
+      {
+        "kind": "device",
+        "role": "S",
+        "device": "C",
+        "min": 232,
+        "max": 254,
+        "source": "PDF p.237-239 (3-134..3-136); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSZ S is a high-speed counter C232~C254; SS2/SA2/12SE do not support C232."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "Y",
+        "allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "source": "PDF p.237-239 (3-134..3-136); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DHSZ D may start at Y0~Y3 for immediate comparison output; D occupies 3 consecutive devices."
+      }
+    ],
+    "BMOV": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 512,
+        "source": "PDF p.169 (3-066); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "BMOV length n is 1~512; values beyond the available source devices are ignored."
+      }
+    ],
+    "FMOV": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 512,
+        "source": "PDF p.171 (3-068); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "FMOV length n is 1~512."
+      }
+    ],
+    "DFMOV": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 512,
+        "source": "PDF p.171 (3-068); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DFMOV length n is 1~512."
+      }
+    ],
+    "SFTR": [
+      {
+        "kind": "constant",
+        "role": "n1",
+        "min": 1,
+        "max": 1024,
+        "source": "PDF p.198-199 (3-095..3-096); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 1024."
+      },
+      {
+        "kind": "constant",
+        "role": "n2",
+        "min": 1,
+        "max": 1024,
+        "source": "PDF p.198-199 (3-095..3-096); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 1024."
+      }
+    ],
+    "SFTL": [
+      {
+        "kind": "constant",
+        "role": "n1",
+        "min": 1,
+        "max": 1024,
+        "source": "PDF p.198-199 (3-095..3-096); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 1024."
+      },
+      {
+        "kind": "constant",
+        "role": "n2",
+        "min": 1,
+        "max": 1024,
+        "source": "PDF p.198-199 (3-095..3-096); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 1024."
+      }
+    ],
+    "WSFR": [
+      {
+        "kind": "constant",
+        "role": "n1",
+        "min": 1,
+        "max": 512,
+        "source": "PDF p.200-202 (3-097..3-099); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 512."
+      },
+      {
+        "kind": "constant",
+        "role": "n2",
+        "min": 1,
+        "max": 512,
+        "source": "PDF p.200-202 (3-097..3-099); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 512."
+      }
+    ],
+    "WSFL": [
+      {
+        "kind": "constant",
+        "role": "n1",
+        "min": 1,
+        "max": 512,
+        "source": "PDF p.200-202 (3-097..3-099); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 512."
+      },
+      {
+        "kind": "constant",
+        "role": "n2",
+        "min": 1,
+        "max": 512,
+        "source": "PDF p.200-202 (3-097..3-099); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "Valid range of n1, n2 is 1 <= n2 <= n1 <= 512."
+      }
+    ],
+    "SFWR": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 2,
+        "max": 512,
+        "source": "PDF p.203-204 (3-100..3-101); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "SFWR/SFRD data-stack length n is 2~512."
+      }
+    ],
+    "SFRD": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 2,
+        "max": 512,
+        "source": "PDF p.203-204 (3-100..3-101); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "SFWR/SFRD data-stack length n is 2~512."
+      }
+    ],
+    "DECO": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 8,
+        "source": "PDF p.207-209 (3-104..3-106); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "n is 1~8 when the bit operand is a bit device and 1~4 when it is a word device."
+      }
+    ],
+    "ENCO": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 8,
+        "source": "PDF p.207-209 (3-104..3-106); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "n is 1~8 when the bit operand is a bit device and 1~4 when it is a word device."
+      }
+    ],
+    "MEAN": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 64,
+        "source": "PDF p.213 (3-110); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEAN/DMEAN length n is 1~64."
+      }
+    ],
+    "DMEAN": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 64,
+        "source": "PDF p.213 (3-110); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MEAN/DMEAN length n is 1~64."
+      }
+    ],
+    "ANS": [
+      {
+        "kind": "device",
+        "role": "S",
+        "device": "T",
+        "min": 0,
+        "max": 183,
+        "source": "PDF p.214 (3-111); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "ANS alarm timer S is T0~T183."
+      },
+      {
+        "kind": "constant",
+        "role": "m",
+        "min": 1,
+        "max": 32767,
+        "source": "PDF p.214 (3-111); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "ANS time setting m is K1~K32,767 (unit 100 ms)."
+      },
+      {
+        "kind": "device",
+        "role": "D",
+        "device": "S",
+        "min": 912,
+        "max": 1023,
+        "source": "PDF p.214 (3-111); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "ANS alarm output D is S912~S1023."
+      }
+    ],
+    "ROR": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 16,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "16-bit rotation count n is 1~16."
+      }
+    ],
+    "ROL": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 16,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "16-bit rotation count n is 1~16."
+      }
+    ],
+    "RCR": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 16,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "16-bit rotation count n is 1~16."
+      }
+    ],
+    "RCL": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 16,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "16-bit rotation count n is 1~16."
+      }
+    ],
+    "DROR": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 32,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "32-bit rotation count n is 1~32."
+      }
+    ],
+    "DROL": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 32,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "32-bit rotation count n is 1~32."
+      }
+    ],
+    "DRCR": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 32,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "32-bit rotation count n is 1~32."
+      }
+    ],
+    "DRCL": [
+      {
+        "kind": "constant",
+        "role": "N",
+        "min": 1,
+        "max": 32,
+        "source": "PDF p.194-197 (3-091..3-094); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "32-bit rotation count n is 1~32."
+      }
+    ],
+    "TMR": [
+      {
+        "kind": "device",
+        "role": "Timer",
+        "device": "T",
+        "min": 0,
+        "max": 255,
+        "source": "PDF p.384 (3-281); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "TMR timer number is T0~T255."
+      },
+      {
+        "kind": "constant",
+        "role": "Preset",
+        "min": 0,
+        "max": 32767,
+        "source": "PDF p.384 (3-281); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "TMR set value is K0~K32,767 when a constant is used."
+      },
+      {
+        "kind": "device",
+        "role": "Preset",
+        "device": "D",
+        "min": 0,
+        "max": 9999,
+        "source": "PDF p.384 (3-281); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "TMR set value may be D0~D9,999."
+      }
+    ],
+    "CNT": [
+      {
+        "kind": "device",
+        "role": "Counter",
+        "device": "C",
+        "min": 0,
+        "max": 199,
+        "source": "PDF p.385 (3-282); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "CNT 16-bit counter number is C0~C199."
+      },
+      {
+        "kind": "constant",
+        "role": "Preset",
+        "min": 0,
+        "max": 32767,
+        "source": "PDF p.385 (3-282); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "CNT set value is K0~K32,767 when a constant is used."
+      },
+      {
+        "kind": "device",
+        "role": "Preset",
+        "device": "D",
+        "min": 0,
+        "max": 9999,
+        "source": "PDF p.385 (3-282); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "CNT set value may be D0~D9,999."
+      }
+    ],
+    "FOR": [
+      {
+        "kind": "constant",
+        "role": "S",
+        "min": 1,
+        "max": 32767,
+        "source": "PDF p.159 (3-056); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "FOR loop count N is K1~K32,767; values <=K1 are treated as K1."
+      }
+    ],
+    "TTMR": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 0,
+        "max": 2,
+        "source": "PDF p.274-275 (3-171..3-172); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "TTMR multiplier n is K0~K2."
+      }
+    ],
+    "STMR": [
+      {
+        "kind": "device",
+        "role": "S",
+        "device": "T",
+        "min": 0,
+        "max": 183,
+        "source": "PDF p.276 (3-173); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "STMR timer number S is T0~T183."
+      },
+      {
+        "kind": "constant",
+        "role": "m",
+        "min": 1,
+        "max": 32767,
+        "source": "PDF p.276 (3-173); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "STMR set value m is K1~K32,767 (unit 100 ms)."
+      }
+    ],
+    "DTM": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 256,
+        "source": "PDF p.281 (3-178); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DTM source length n is 1~256."
+      }
+    ],
+    "HEX": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 256,
+        "source": "PDF p.353 (3-250); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "HEX converts n = 1~256 bytes."
+      }
+    ],
+    "HEXP": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 256,
+        "source": "PDF p.353 (3-250); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "HEXP converts n = 1~256 bytes."
+      }
+    ],
+    "MODRD": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 254,
+        "source": "PDF p.389 (3-286); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MODRD device address S1 is K0~K254."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 2,
+        "max": 6,
+        "source": "PDF p.389 (3-286); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MODRD data length n is K1 < n <= K6."
+      }
+    ],
+    "MODWR": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 254,
+        "source": "PDF p.394 (3-291); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MODWR device address S1 is K0~K254."
+      }
+    ],
+    "MODRW": [
+      {
+        "kind": "constant",
+        "role": "S1",
+        "min": 0,
+        "max": 254,
+        "source": "PDF p.466-467 (3-363..3-364); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MODRW device address S1 is K0~K254; K1/K2/K3/K4/K23 cannot address K0."
+      },
+      {
+        "kind": "constant",
+        "role": "S2",
+        "allowed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          23
+        ],
+        "source": "PDF p.466-467 (3-363..3-364); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "S2 is the supported MODBUS function code: K1, K2, K3, K4, K5, K6, K15, K16 or K23."
+      }
+    ],
+    "FROM": [
+      {
+        "kind": "constant",
+        "role": "m1",
+        "allowed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ],
+        "source": "PDF p.319-320 (3-216..3-217); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "m1 is module 0~7 (right side) or 100~108 (left side) on SA2/SE; ES2/EX2 do not support left-side modules."
+      },
+      {
+        "kind": "constant",
+        "role": "m2",
+        "min": 0,
+        "max": 499,
+        "source": "PDF p.319-320 (3-216..3-217); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "m2 CR number is 0~255 on ES2/EX2, 0~48 on SA2/SX2 right-side, and 0~255 on left-side modules; 0~499 is the union."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 6,
+        "source": "PDF p.319-320 (3-216..3-217); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "FROM n is 1~4 (16-bit) or 1~2 (32-bit) on ES2/EX2; SA2/SX2/SE allow up to 256-m2."
+      }
+    ],
+    "DFROM": [
+      {
+        "kind": "constant",
+        "role": "m1",
+        "allowed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ],
+        "source": "PDF p.319-320 (3-216..3-217); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "m1 is module 0~7 (right side) or 100~108 (left side) on SA2/SE; ES2/EX2 do not support left-side modules."
+      },
+      {
+        "kind": "constant",
+        "role": "m2",
+        "min": 0,
+        "max": 499,
+        "source": "PDF p.319-320 (3-216..3-217); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "m2 CR number is 0~255 on ES2/EX2, 0~48 on SA2/SX2 right-side, and 0~255 on left-side modules; 0~499 is the union."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 3,
+        "source": "PDF p.319-320 (3-216..3-217); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DFROM n is 1~2 on ES2/EX2 (1~3 on V3.0+) and up to (256-m2)/2 on SA2/SX2/SE."
+      }
+    ],
+    "TO": [
+      {
+        "kind": "constant",
+        "role": "m1",
+        "min": 0,
+        "max": 107,
+        "source": "PDF p.321-322 (3-218..3-219); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "TO m1 is 0~7 on ES2/EX2/SS2 and 0~107 on SA2/SE/SX2."
+      },
+      {
+        "kind": "constant",
+        "role": "m2",
+        "min": 0,
+        "max": 499,
+        "source": "PDF p.321-322 (3-218..3-219); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "TO m2 is 0~255 on ES2/EX2, 0~48 on SS2, and 0~499 on SA2/SE/SX2."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 4,
+        "source": "PDF p.321-322 (3-218..3-219); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "TO n is 1~4 (16-bit) or 1~2 (32-bit) on ES2/EX2; SS2/SA2/SE use 49-m2 or 499-m2 limits."
+      }
+    ],
+    "DTO": [
+      {
+        "kind": "constant",
+        "role": "m1",
+        "min": 0,
+        "max": 107,
+        "source": "PDF p.321-322 (3-218..3-219); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DTO m1 is 0~7 on ES2/EX2/SS2 and 0~107 on SA2/SE/SX2."
+      },
+      {
+        "kind": "constant",
+        "role": "m2",
+        "min": 0,
+        "max": 499,
+        "source": "PDF p.321-322 (3-218..3-219); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DTO m2 is 0~255 on ES2/EX2, 0~48 on SS2, and 0~499 on SA2/SE/SX2."
+      },
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 1,
+        "max": 2,
+        "source": "PDF p.321-322 (3-218..3-219); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "DTO n is 1~2 on ES2/EX2; SS2/SA2/SE use (49-m2)/2 or (499-m2)/2 limits."
+      }
+    ],
+    "MTR": [
+      {
+        "kind": "constant",
+        "role": "n",
+        "min": 2,
+        "max": 8,
+        "source": "PDF p.226-228 (3-123..3-125); DVP-ES2/EX2/SS2/SA2/SX2/SE Programming Manual (2018-10-30)",
+        "note": "MTR number of arrays n is 2~8; S, D1 and D2 must be multiples of 10 and occupy 8/n consecutive devices."
+      }
     ]
+  },
+  "operand_notes": {
+    "ZRST": "D1 and D2 must have the same data type and D1 <= D2; when D1 > D2 only D2 is reset (PDF p.205, 3-102).",
+    "REF": "D must be a multiple of 10 (X0, Y0, X10, Y10); n <= 8 refreshes only the first 8 points, n > 8 refreshes all MPU I/O points (PDF p.221, 3-118).",
+    "MTR": "S, D1 and D2 must be multiples of 10; S occupies 8 inputs, D1 occupies n outputs, D2 occupies 8*n bits (PDF p.226-228, 3-123..3-125).",
+    "SFTR": "n1/n2 must satisfy 1 <= n2 <= n1 <= 1024 (PDF p.198, 3-095).",
+    "SFTL": "n1/n2 must satisfy 1 <= n2 <= n1 <= 1024 (PDF p.199, 3-096).",
+    "WSFR": "n1/n2 must satisfy 1 <= n2 <= n1 <= 512 and S/D must use the same device category (PDF p.200, 3-097).",
+    "WSFL": "n1/n2 must satisfy 1 <= n2 <= n1 <= 512 and S/D must use the same device category (PDF p.202, 3-099).",
+    "DECO": "n is 1~8 for a bit destination and 1~4 for a word destination (PDF p.207, 3-104).",
+    "ENCO": "n is 1~8 for a bit source and 1~4 for a word source (PDF p.209, 3-106).",
+    "PWM": "S1 must be <= S2; S1=0 or S1>S2 produces no output and S1=S2 holds the output ON (PDF p.248, 3-145).",
+    "DHSZ": "S1 must be <= S2; the comparison result occupies 3 consecutive devices (PDF p.237, 3-134).",
+    "DZRN": "S2 (DOG JOG speed) must be lower than S1; S3=X4 pairs with D=Y0/Y1 and S3=X6 pairs with D=Y2/Y3 (PDF p.502, 3-399).",
+    "DHSCS": "DHSCS and DHSCR together may use at most 6 software comparators; interrupt pointers I010~I040 are group A and I050~I080 are group B (PDF p.229, 3-126).",
+    "DHSCR": "DHSCR shares the 6 software-comparator limit with DHSCS; D may be a high-speed counter C232~C254 (PDF p.236, 3-133).",
+    "DPLSV": "D1=D2 must be the same channel: Y0/Y1 (CH0) or Y2/Y3 (CH1); M1305/M1306 reverse the direction (PDF p.508, 3-405).",
+    "DDRVI": "D1=D2 must be the same channel; ES2/EX2 V3.46+ allows D1=Y0~Y3 with D2=Y4~Y7 (PDF p.509, 3-406).",
+    "DDRVA": "D1=D2 must be the same channel; ES2/EX2 V3.46+ allows D1=Y0~Y3 with D2=Y4~Y7 (PDF p.513, 3-410).",
+    "DCLLM": "S1=X4 pairs with D=Y0; S1=X6 pairs with D=Y2; S1 may instead be a high-speed counter C243~C254 (PDF p.575, 3-472).",
+    "DICF": "DICF must follow DVSPO or DPLSY; D supports only Y0 and Y2 (PDF p.586, 3-483).",
+    "DVSPO": "S1 must be a D register (not a constant); its runtime value is the target frequency and must not exceed 100 kHz. S3 occupies two consecutive 16-bit devices: S3+0 gap frequency (1~32,767 Hz) and S3+1 gap time (1~100 ms; SE 1~40 ms) (PDF p.582, 3-479).",
+    "PLSY": "Only 4 high-speed pulse instructions (PLSY, PWM, PLSR) may execute in the same scan; when M1190~M1193 are ON the Y0~Y3 range becomes 0.01~10 Hz (PDF p.243, 3-140).",
+    "PLSR": "S1/S2/S3 cannot be changed while PLSR is executing; only 4 high-speed pulse instructions may execute in one scan (PDF p.250, 3-147).",
+    "SPD": "S1=X1/X3/X5/X7 uses the paired input X0/X2/X4/X6 as AB phase; using X0/X1/X2/X6/X7 in SPD disables their high-speed counters and external interrupts (PDF p.241, 3-138).",
+    "FROM": "m2 and n limits are model-specific: ES2/EX2 0~255 and n=1~4 (16-bit); SA2/SX2/SE right-side 0~48 and left-side 0~255 with n up to 256-m2 (PDF p.319, 3-216).",
+    "TO": "m1/m2/n limits are model-specific: ES2/EX2 0~7/0~255, SS2 0~7/0~48, SA2/SE/SX2 0~107/0~499 (PDF p.321, 3-218).",
+    "RDST": "RDST cannot be used with rising/falling-edge contacts; S1=K0~K31 and n=K0~K3 when M1177=OFF (PDF p.404, 3-301).",
+    "RSTEF": "S1=K0~K31 and n=K1~K2 when M1177=OFF (PDF p.408, 3-305).",
+    "FWD": "S1 address is K0~K31 for VFD-A (M1177=OFF); M1177=ON extends it to K0~K255 and COM3 (PDF p.398, 3-295).",
+    "REV": "Same VFD address rules as FWD (PDF p.399, 3-296).",
+    "STOP": "Same VFD address rules as FWD (PDF p.399, 3-296).",
+    "DPLSY": "Only 4 high-speed pulse instructions (PLSY, PWM, PLSR) may execute in the same scan (PDF p.243, 3-140).",
+    "DPLSR": "S1/S2/S3 cannot be changed while DPLSR is executing; only 4 high-speed pulse instructions may execute in one scan (PDF p.250, 3-147)."
   }
 }

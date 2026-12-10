@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 namespace Ispsoft.Mcp
 {
     /// <summary>
-    /// MCP JSON-RPC dispatcher. Exposes all 19 tools; mutating calls are
+    /// MCP JSON-RPC dispatcher. Exposes all 22 tools; mutating calls are
     /// serialized inside the process (the transport is already sequential).
     /// </summary>
     public sealed class JsonRpcServer
@@ -35,14 +35,20 @@ namespace Ispsoft.Mcp
         private readonly string _serverName;
         private readonly string _serverVersion;
         private readonly ToolRegistry _tools;
+        private readonly ResourceRegistry _resources;
         private readonly object _mutationGate = new object();
         private readonly StdioTransport _transport;
 
-        public JsonRpcServer(string serverName, string serverVersion, ToolRegistry tools = null)
+        public JsonRpcServer(
+            string serverName,
+            string serverVersion,
+            ToolRegistry tools = null,
+            ResourceRegistry resources = null)
         {
             _serverName = serverName;
             _serverVersion = serverVersion;
             _tools = tools;
+            _resources = resources;
             _transport = new StdioTransport(Dispatch, OnClose);
         }
 
@@ -103,11 +109,22 @@ namespace Ispsoft.Mcp
                 case "tools/call":
                     return CallTool(parameters);
                 case "resources/list":
-                    return new JObject { ["resources"] = new JArray() };
+                    return new JObject
+                    {
+                        ["resources"] = _resources == null ? new JArray() : _resources.List()
+                    };
                 case "resources/read":
-                    throw new RpcException(
-                        JsonRpcErrorCodes.InvalidParams,
-                        "No resources are exposed by this server; use the tools.");
+                    if (_resources == null)
+                    {
+                        throw new RpcException(
+                            JsonRpcErrorCodes.InvalidParams,
+                            "No resources are exposed by this server; use the tools.");
+                    }
+                    var uriToken = parameters?["uri"];
+                    var uri = uriToken != null && uriToken.Type == JTokenType.String
+                        ? uriToken.Value<string>()
+                        : string.Empty;
+                    return _resources.Read(uri);
                 case "logging/setLevel":
                     return new JObject();
                 default:
@@ -150,8 +167,12 @@ namespace Ispsoft.Mcp
             catch (Exception error)
             {
                 // Tool failures are normal results with isError:true, not protocol errors.
+                // The stack trace goes to stderr only: it is machine-local, noisy, and
+                // would be re-read by the model on every failed call.
+                Log.Error("tool " + name + " failed", error);
                 return JToken.FromObject(
-                    Protocol.ErrorResult("tool-error", error.Message, error.StackTrace));
+                    Protocol.ErrorResult("tool-error", error.Message, error.GetType().Name,
+                        "Internal failure; the full stack trace is in the server stderr log."));
             }
         }
 

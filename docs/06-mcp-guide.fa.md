@@ -38,7 +38,8 @@
 - چرخهٔ پلن با `planId`/`planHash`، staging و تحویل دقیقاً دو فایل را حفظ می‌کند.
 - هرگز اسکریپت، فرایند خارجی یا فراخوانی شبکه اجرا نمی‌کند.
 
-۱۹ ابزار دارد: ۱۵ ابزار read-only و ۴ ابزار تغییردهنده.
+۲۲ ابزار دارد: ۱۸ ابزار read-only و ۴ ابزار تغییردهنده. دادهٔ ثابت toolkit هم
+به‌صورت منابع `ispsoft://` در دسترس است.
 
 ```mermaid
 flowchart LR
@@ -145,7 +146,10 @@ Ispsoft.Mcp.exe approve <planId># ساخت فایل تأیید در حالت tok
 
 - `text` همان payload به‌صورت JSON است.
 - `structuredContent` همان شیء برای رندر/اعتبارسنجی کلاینت است.
-- خطاهای ابزار `isError: true` هستند، نه خطای پروتکل.
+- `_meta.chars` طول `text` است برای بودجه‌بندی context.
+- خطاهای ابزار `isError: true` هستند، نه خطای پروتکل. هر خطا `code`، یکی از
+  `message`/`summary`، و در صورت امکان `hint`/`next` دارد. stack trace هرگز
+  برنمی‌گردد (فقط در stderr).
 
 ### فیلدهای افزوده (اختیاری)
 
@@ -155,6 +159,8 @@ Ispsoft.Mcp.exe approve <planId># ساخت فایل تأیید در حالت tok
 | `hint` | راهنمای اصلاح خطا (مثلاً «targetCpu=DVP-ES2 بده») |
 | `next` | فراخوانی بعدی در چرخهٔ پلن |
 | `pointer` / `expected` / `allowed` / `suggestion` | جزئیات افزایشی خطاهای `validate_definition` / `prepare_plan` |
+| `violations` / `warnings` / `errors` | آرایه‌های ساختاریافته در شکست `build_plan` (علاوه بر `detail`) |
+| `truncated` / `nextOffset` | وضعیت صفحه‌بندی نتایج متنی بزرگ |
 
 این فیلدها افزایشی‌اند و شکل `ok`/`code`/`summary`/`detail` را تغییر نمی‌دهند.
 
@@ -171,21 +177,24 @@ JSON خام ترجیح بده، و برای سؤال دربارهٔ CPU از `he
 
 | ابزار | پارامترها | کار |
 |---|---|---|
-| `health` | — | وضعیت سرور، mode/approval، target، خانواده، کاتالوگ، templateها، مسیرها، runtime |
+| `health` | `detail?` | وضعیت سرور، mode/approval، target، templateها، کاتالوگ و runtime؛ `full` مسیرها و جزئیات مدل/toolkit را اضافه می‌کند |
 | `catalog` | `instruction?`، `targetCpu?` | نمایهٔ کاتالوگ تأییدشده یا یک ورودی کامل؛ منبع حقیقت `TYPE/SYMB/API_NUM` |
+| `search_catalog` | `query`، `status?`، `limit?`، `targetCpu?` | تطبیق فشردهٔ mnemonic (`name`، `source`، `api`، `status`، `family`) |
 | `help` | `instruction`، `role?` | متادیتای CHM: نوع داده، محدوده، ثابت‌ها، صفحهٔ راهنما |
 | `device_range` | `device`، `targetCpu?` | محدودهٔ X/Y/M/S/D/T/C، باند تایمر/شمارنده، بازهٔ `Kn` |
 | `special_register` | `query`، `targetCpu?` | رجیستر ویژهٔ M/D با دامنه/زمان‌بندی و یادداشت CHM |
 | `read_doc` | `name`، `section?`، `offset?`، `limit?` | مستندات toolkit، `22-definition-format.md` و `schema/pou-definition.schema.json`؛ فایل بزرگ اول فهرست می‌دهد |
+| `search_docs` | `query`، `limit?` | جست‌وجوی خطی در مستندات با doc/section/line/snippet |
 | `decode_package` | `path`، `includeText?` | رمزگشایی `.FBU/.MPU/.FCU/.CLU` + خلاصهٔ POU |
-| `decode_isp` | `path`، `pou?`، `includeText?`، `offset?`، `limit?` | رمزگشایی پروژهٔ `.isp`/`.bak` محافظت‌نشده + فهرست POU |
-| `list_definitions` | — | لیست `fbs/` و `prgs/` با نوع، تعداد، حجم و SHA-256 |
-| `read_definition` | `name?`، `kind?` | خواندن `fbs|prgs/<NAME>.json` با provenance و SHA-256 |
+| `decode_isp` | `path`، `pou?`، `includeText?`، `offset?`، `limit?`، `pousOffset?`، `pousLimit?` | رمزگشایی پروژهٔ `.isp`/`.bak` محافظت‌نشده + فهرست صفحه‌بندی‌شدهٔ POU |
+| `analyze_pou` | `path`، `pou`، `networkLimit?`، `variableLimit?` | خلاصهٔ ساختاری یک POU: متغیرها، شبکه‌ها، دستورالعمل‌ها، دستگاه‌ها |
+| `list_definitions` | `limit?` | لیست `fbs/` و `prgs/` با نوع، تعداد، حجم و SHA-256 |
+| `read_definition` | `name?`، `kind?`، `detail?`، `offset?`، `maxChars?` | خواندن `fbs|prgs/<NAME>.json` با provenance؛ `summary` متن را حذف می‌کند |
 | `read_build_output` | `name`، `planId?` | خواندن `<NAME>.src.txt` از staging یا خروجی نهایی |
 | `validate_definition` | `content`، `name?`، `kind?`، `targetCpu?`، `emitSource?`، `dryRun?` | اعتبارسنجی JSON (اسکیما/نام رزرو/preflight)؛ تولید اختیاری `.src` |
 | `validate_source` | `srcText`، `name?`، `kind?`، `strictFbInterfaces?`، `targetCpu?`، `fbInterfaces?` | همان گیت کامل کاتالوگ/قواعد ساخت |
 | `run_regression` | — | رگرسیون داخلی encoder + زنجیرهٔ دستورالعمل‌ها |
-| `plan_status` | `planId?` | وضعیت یک پلن یا لیست پلن‌های اخیر |
+| `plan_status` | `planId?`، `limit?` | وضعیت یک پلن یا پلن‌های اخیر (پیش‌فرض ۵) |
 
 ### نکته‌های مهم
 
@@ -216,7 +225,17 @@ JSON خام ترجیح بده، و برای سؤال دربارهٔ CPU از `he
   - `Active_CodePage` را تشخیص می‌دهد (مثلاً ۱۲۵۶) و متن را با همان کدپیج برمی‌گرداند؛
   - `pou=NAME` فقط یک POU را برمی‌گرداند؛ `includeText=true` کل متن پروژه را؛
   - `offset`/`limit` برای صفحه‌بندی متن بزرگ (پیش‌فرض ۲۰۰٬۰۰۰، حداکثر ۵۰۰٬۰۰۰)؛
-  - سقف ۶۴MB؛ هرگز فایل نمی‌نویسد.
+  - `pousOffset`/`pousLimit` فهرست POU را صفحه‌بندی می‌کند و `pouTotal`/
+    `pousTruncated`/`pousNextOffset` را گزارش می‌دهد؛
+  - حجم بازشده با `ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES` (پیش‌فرض ۶۴MB) محدود است و
+    پروژهٔ بزرگ‌تر با خطای `isp-too-large` رد می‌شود؛
+  - سقف ۶۴MB فایل؛ هرگز فایل نمی‌نویسد.
+- `analyze_pou` فقط ساختار (متغیرها، شبکه‌ها، دستورالعمل‌ها با `SYMB`/`API_NUM`،
+  دستگاه‌ها) را برمی‌گرداند تا پروژهٔ بزرگ بدون متن خام قابل تحلیل باشد.
+- نتایج متنی بزرگ `_meta.chars` و در صورت صفحه‌بندی `truncated`/`nextOffset`
+  دارند؛ خطاهای ابزار هرگز stack trace ندارند (فقط به stderr می‌رود).
+- `resources/list` و `resources/read` مستندات، اسکیما و جداول کاتالوگ را با URIهای
+  مجاز `ispsoft://` ارائه می‌دهند.
 - `run_regression` ممکن است چند دقیقه طول بکشد.
 
 ---
@@ -532,7 +551,7 @@ Ispsoft.Mcp.exe approve plan_…
 ```
 
 ```json
-{ "tool": "decode_package", "arguments": { "path": "D:\\Projects\\Line1\\FB_MOTOR.FBU", "includeText": true } }
+{ "tool": "decode_package", "arguments": { "path": "<workspace>\\Line1\\FB_MOTOR.FBU", "includeText": true } }
 ```
 
 پاسخ شامل:
@@ -554,7 +573,7 @@ Ispsoft.Mcp.exe approve plan_…
 ویژگی‌های پروژه به‌همراه فهرست POUها را برمی‌گرداند.
 
 ```json
-{ "tool": "decode_isp", "arguments": { "path": "D:\\Projects\\Line1\\Line1.isp" } }
+{ "tool": "decode_isp", "arguments": { "path": "<workspace>\\Line1\\Line1.isp" } }
 ```
 
 فراخوانی اول سبک است (بدون متن منبع):
@@ -577,7 +596,7 @@ Ispsoft.Mcp.exe approve plan_…
 خواندن یک POU (مناسب پروژه‌های بزرگ):
 
 ```json
-{ "tool": "decode_isp", "arguments": { "path": "D:\\Projects\\Line1\\Line1.isp", "pou": "FB_JACK" } }
+{ "tool": "decode_isp", "arguments": { "path": "<workspace>\\Line1\\Line1.isp", "pou": "FB_JACK" } }
 ```
 
 پاسخ `pou.source` (بلوک کامل `<POU>...</POU>`)، `pou.networks`،
@@ -620,9 +639,15 @@ Ispsoft.Mcp.exe approve plan_…
 | `bad-password` | رمز/ZipCrypto ناسازگار | فایل ISPSoft اصلی |
 | `crc-mismatch` | داده خراب/ناقص | فایل را دوباره بگیر |
 | `build-failed` | ساخت/گیت شکست خورد | `cause`/`violations` را بخوان |
+| `invalid-args` | آرگومان جاافتاده/نامعتبر | آرگومان نام‌برده‌شده را اصلاح کن |
+| `not-found` | تعریف/مصنوع/فایل وجود ندارد | نام/مسیر را بررسی یا اول لیست کن |
+| `path-outside-workspace` | مسیر از ریشه‌های مجاز بیرون است | فایل را جابه‌جا کن یا خواندن بیرونی را فعال کن |
+| `project-too-large` | ورودی از سقف ۶۴MB بزرگ‌تر است | فایل/پروژهٔ کوچک‌تر بده |
+| `isp-too-large` | حجم بازشده از سقف تنظیم‌شده بیشتر است | روی هاست ۶۴بیتی `ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES` را بالا ببر |
 
 خطاهای read-only معمولاً `hint`/`next` دارند؛ خطاهای پلن هم `cause` و
-`hint` می‌دهند.
+`hint` می‌دهند. `build_plan` علاوه بر `detail`، آرایه‌های واقعی
+`violations`/`warnings` (گیت) یا `errors` (parse) را برمی‌گرداند.
 
 ---
 

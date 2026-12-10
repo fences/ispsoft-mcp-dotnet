@@ -41,7 +41,7 @@ namespace Ispsoft.Mcp.Tools
             }
             if (string.IsNullOrWhiteSpace(content))
             {
-                return Protocol.ErrorResult("invalid-arguments", "prepare_plan needs non-empty content");
+                return Protocol.ErrorResult("invalid-args", "prepare_plan needs non-empty content");
             }
             if (Encoding.UTF8.GetByteCount(content) > config.MaxDefinitionBytes)
             {

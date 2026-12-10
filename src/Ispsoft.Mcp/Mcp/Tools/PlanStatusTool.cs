@@ -9,6 +9,8 @@ namespace Ispsoft.Mcp.Tools
     /// <summary>plan_status: one plan or the 50 most recently updated plans.</summary>
     public static class PlanStatusTool
     {
+        private const int DefaultLimit = 5;
+
         public static McpToolResult Handle(RuntimeState state, JObject args)
         {
             var config = state.Config;
@@ -31,11 +33,18 @@ namespace Ispsoft.Mcp.Tools
             }
 
             var plans = PlanStore.List(config);
+            var limit = ToolArgs.NumberArg(args, "limit");
+            var take = limit.HasValue
+                ? (int)Math.Min(50, Math.Max(1, limit.Value))
+                : DefaultLimit;
+            var page = plans.Take(take).ToList();
             return Protocol.TextResult(new JObject
             {
                 ["ok"] = true,
                 ["count"] = plans.Count,
-                ["plans"] = new JArray(plans.Take(50).Select(PlanToolSupport.Summary))
+                ["returned"] = page.Count,
+                ["truncated"] = plans.Count > page.Count,
+                ["plans"] = new JArray(page.Select(PlanToolSupport.Summary))
             });
         }
     }

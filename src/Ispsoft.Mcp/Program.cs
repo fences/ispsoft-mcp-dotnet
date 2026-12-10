@@ -56,7 +56,8 @@ namespace Ispsoft.Mcp
                 }
 
                 var tools = new ToolRegistry(config, state);
-                var server = new JsonRpcServer(config.ServerName, config.ServerVersion, tools);
+                var resources = new ResourceRegistry(state);
+                var server = new JsonRpcServer(config.ServerName, config.ServerVersion, tools, resources);
                 server.Start();
                 return 0;
             }
@@ -122,7 +123,7 @@ namespace Ispsoft.Mcp
         }
 
         /// <summary>
-        /// Informational version from the shared Directory.Build.props (1.1.0).
+        /// Informational version from the shared Directory.Build.props (1.2.0).
         /// Any "+source" metadata is stripped so --version matches the reference.
         /// </summary>
         private static string GetVersion()

@@ -12,6 +12,11 @@ namespace Ispsoft.Mcp.Tools
     {
         public static McpToolResult Handle(RuntimeState state)
         {
+            return Handle(state, new JObject());
+        }
+
+        public static McpToolResult Handle(RuntimeState state, JObject args)
+        {
             var config = state.Config;
             var toolkit = ToolData.CheckToolkit(state);
             var catalog = state.Catalog();
@@ -101,6 +106,33 @@ namespace Ispsoft.Mcp.Tools
             if (!(bool)definitionSchema["available"])
             {
                 warnings.Add("schema/pou-definition.schema.json is missing from the toolkit package");
+            }
+
+            var detailMode = ToolArgs.StringArg(args, "detail").Trim().ToLowerInvariant();
+            if (detailMode.Length > 0 && detailMode != "summary" && detailMode != "full")
+            {
+                return Protocol.ErrorResult("invalid-args",
+                    "detail must be \"summary\" or \"full\"",
+                    null,
+                    "summary is the default and omits paths, the model list and toolkit flags.");
+            }
+            if (detailMode != "full")
+            {
+                // Keep the decision fields (mode, target, templates, catalog counts,
+                // docs availability, warnings) and drop the diagnostic tail that a
+                // CPU/readiness question does not need.
+                payload.Remove("configFile");
+                payload.Remove("targets");
+                payload.Remove("paths");
+                payload.Remove("toolkit");
+                payload["docs"] = new JObject
+                {
+                    ["ok"] = docs["ok"],
+                    ["required"] = docs["required"],
+                    ["missing"] = docs["missing"],
+                    ["missingCount"] = ((JArray)docs["missing"]).Count
+                };
+                payload["detailMode"] = "summary";
             }
 
             return Protocol.TextResult(payload, false);

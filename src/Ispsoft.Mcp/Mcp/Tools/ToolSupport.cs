@@ -12,6 +12,7 @@ namespace Ispsoft.Mcp.Tools
         public const string NotFound = "not-found";
         public const string ToolkitMissing = "toolkit-missing";
         public const string PathOutsideWorkspace = "path-outside-workspace";
+        public const string ProjectTooLarge = "project-too-large";
         public const string ToolFailed = "tool-failed";
     }
 

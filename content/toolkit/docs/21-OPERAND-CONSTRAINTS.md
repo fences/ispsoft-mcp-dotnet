@@ -80,16 +80,23 @@
 
 ## مصرف‌کننده‌ها
 
-- **Gate:** `src/toolkit/operandConstraints.ts` + `gate.ts`. اگر operand
-  مستقیم خارج از `min..max` یا خارج از `allowed` باشد، violation با کد
-  `operand-range` صادر می‌شود. برای literal خارج از range constant، کد
+- **Gate:** `src/Ispsoft.Core/Catalog/OperandConstraints.cs` +
+  `src/Ispsoft.Core/Gate/GateOperandChecks.cs`. اگر operand مستقیم خارج از
+  `min..max` یا خارج از `allowed` باشد، violation با کد `operand-range`
+  صادر می‌شود. برای literal خارج از range constant، کد
   `operand-value-range` صادر می‌شود. پیام شامل منبع CHM/manual است.
-- **`read_catalog`:** برای هر دستور، `operand_constraints` در detail و
-  فهرست `constrained_instructions` در ایندکس برمی‌گردد. مدل باید قبل از
-  استفاده، محدوده را رعایت کند.
-- **MCP:** `catalog` همان detail را برمی‌گرداند و `health` تعداد
-  constraintها را نشان می‌دهد.
+- **`catalog`:** برای هر دستور، `operand_constraints` در detail و فهرست
+  `constrained_instructions` در ایندکس برمی‌گردد. مدل باید قبل از استفاده،
+  محدوده را رعایت کند.
+- **`health`:** تعداد constraintها را نشان می‌دهد.
 - **docs/04:** هر batch که constraint دارد، در بخش خودش ذکر می‌شود.
+
+**سیاست بازه‌های مدل‌محور:** این فایل برای همهٔ CPUها اعمال می‌شود و فیلتر
+target ندارد. مقادیر فعلی از خانوادهٔ **ES2/EX2/SS2/SA2/SX2/SE** (دفترچهٔ 2018)
+گرفته شده‌اند؛ مثلاً preset تایمر/شمارنده `D0~D9999` و فرکانس پالس `100,000`.
+اگر روی مدلی با بازهٔ بزرگ‌تر (مثل EH3/SV2) gate مقداری را رد کرد که در آن مدل
+مجاز است، ورودی را **با شاهد دفترچه** بازتر کنید و همان مورد را در تست ثبت
+کنید؛ مقدار را بدون سند تغییر ندهید.
 
 ## افزودن constraint جدید
 
@@ -97,9 +104,9 @@
    (برای constant) `min`/`max`/`allowed` را استخراج کنید.
 2. entry را در `constraints` اضافه کنید، `kind` را در صورت نیاز تنظیم کنید و
    `source` را دقیق ثبت کنید.
-3. تست `test/operandConstraints.test.ts` را برای یک مورد داخل و یک مورد
-   خارج از محدوده اضافه کنید (device و constant جداگانه).
-4. `extension` و `mcp` را در checkpoint نهایی sync/vendor کنید.
+3. تست `tests/Ispsoft.Tests/OperandConstraintTests.cs` را برای یک مورد داخل و
+   یک مورد خارج از محدوده اضافه کنید (device و constant جداگانه).
+4. `dotnet build -c Release` و `dotnet test -c Release` را اجرا کنید.
 
 ## وضعیت فعلی
 
@@ -151,4 +158,19 @@
   - `RSTEF`: `n ∈ {1,2}` (CHM 394؛ ES2 manual 3-305).
   - gate برای literal خارج از این محدوده‌ها `operand-value-range` می‌دهد؛
     محدودیت‌های device همچنان `operand-range` هستند.
+- **F7 (۲۰۲۶-۱۲-۱۰):** پوشش از ۲۳ به **۷۳ دستور** گسترش یافت (نسخهٔ
+  «proposed» با بازبینی Chapter 3 دفترچهٔ 2018). گروه‌های اضافه‌شده:
+  پالس/موقعیت (`PLSY/DPLSY/PLSR/DPLSR/PWM/SPD/DZRN/DDRVI/DDRVA`)،
+  شمارندهٔ سرعت‌بالا (`DHSCS/DHSCR/DHSZ`)، ارتباطی (`FROM/DFROM/TO/DTO/
+  MODRD/MODWR/MODRW`)، جابه‌جایی/شیفت (`BMOV/FMOV/DFMOV/SFTR/SFTL/WSFR/
+  WSFL/SFWR/SFRD/DECO/ENCO/MEAN/DMEAN`)، چرخش (`ROR/ROL/RCR/RCL/DROR/
+  DROL/DRCR/DRCL`)، حلقه/تایمر (`TMR/CNT/FOR/TTMR/STMR/DTM/HEX/HEXP/MTR`)
+  و `ANS`.
+  - مقادیر مدل‌محور همان ارقام مستندشدهٔ خانوادهٔ ES2 هستند (مثلاً
+    `TMR/CNT` preset تا `D9999` و فرکانس پالس تا `100000`). برای مدل‌های
+    بزرگ‌تر، فقط با شاهد دفترچه و به‌همراه تست بازتر کنید.
+  - فیلد `operand_notes` قواعد بین‌عملوندی (مثل `S1<=S2` یا `n2<=n1`) را
+    **مستند** می‌کند؛ gate آن‌ها را اجرا نمی‌کند و `review` هم فقط متادیتاست.
+  - تست `OperandConstraintTests` بارگذاری ۷۳ ورودی و چند مرز (device و
+    constant) را تضمین می‌کند.
 - بقیهٔ دستورها تا زمانی که CHM/دفترچه استخراج نشود، بدون constraint هستند.

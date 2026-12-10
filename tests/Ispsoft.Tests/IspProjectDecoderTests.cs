@@ -163,6 +163,39 @@ namespace Ispsoft.Tests
         }
 
         [Fact]
+        public void RejectsStreamAboveConfiguredLimit()
+        {
+            var bytes = BuildIsp(DemoSource);
+            var error = Assert.Throws<IspDecodeException>(
+                () => IspProjectDecoder.Decode(bytes, maxUncompressedBytes: 64));
+            Assert.Equal(IspDecodeErrorCode.TooLarge, error.Code);
+            Assert.Contains("limit=64", error.Detail);
+        }
+
+        [Fact]
+        public void RejectsDeclaredSizeAboveLimitBeforeInflating()
+        {
+            var bytes = BuildIsp(DemoSource);
+            U32(bytes, 0x7C, 10 * 1024 * 1024);
+            var error = Assert.Throws<IspDecodeException>(
+                () => IspProjectDecoder.Decode(bytes, maxUncompressedBytes: 1024));
+            Assert.Equal(IspDecodeErrorCode.TooLarge, error.Code);
+        }
+
+        [Fact]
+        public void PouOffsetsSelectTheSameBlockWithoutPerPouCopies()
+        {
+            var project = IspProjectDecoder.Decode(BuildIsp(DemoSource));
+
+            var pou = project.Pous[1];
+            var text = project.PouSource(pou);
+            Assert.StartsWith("<POU>", text);
+            Assert.Contains("P_Name=FB_JACK", text);
+            Assert.Equal(pou.SourceLength, text.Length);
+            Assert.Equal(project.SourceText.Substring(pou.SourceStart, pou.SourceLength), text);
+        }
+
+        [Fact]
         public void RejectsBadCrc()
         {
             var error = Assert.Throws<IspDecodeException>(
@@ -193,12 +226,19 @@ namespace Ispsoft.Tests
             WriteProject(work, "DemoLine.isp", BuildIsp(DemoSource));
             var state = new RuntimeState(TestEnv.CreateConfig(workRoot: work));
 
-            var inventory = (JObject)DecodeIspTool.Handle(state,
-                new JObject { ["path"] = "DemoLine.isp" }).StructuredContent;
+            var inventoryResult = DecodeIspTool.Handle(state,
+                new JObject { ["path"] = "DemoLine.isp" });
+            var inventory = (JObject)inventoryResult.StructuredContent;
             Assert.True((bool)inventory["ok"], inventory.ToString());
             Assert.Equal(2, ((JArray)inventory["pous"]).Count);
             Assert.Equal("ES2", (string)inventory["project"]["plcFamily"]);
             Assert.Null(inventory["source"]);
+            Assert.NotNull(inventoryResult.Meta);
+            Assert.Equal(inventoryResult.Content[0].Text.Length, (int)inventoryResult.Meta["chars"]);
+
+            // The POU inventory is returned once (as "pous"); the text detail must
+            // not repeat every POU line.
+            Assert.DoesNotContain("P_type=", (string)inventory["detail"]);
 
             var one = (JObject)DecodeIspTool.Handle(state,
                 new JObject { ["path"] = "DemoLine.isp", ["pou"] = "fb_jack" }).StructuredContent;
@@ -206,6 +246,9 @@ namespace Ispsoft.Tests
             Assert.Equal("FB_JACK", (string)one["pou"]["name"]);
             Assert.Contains("P_Name=FB_JACK", (string)one["pou"]["source"]);
             Assert.False((bool)one["pou"]["truncated"]);
+            Assert.Equal(0, (int)one["pou"]["offset"]);
+            Assert.Equal(((string)one["pou"]["source"]).Length, (int)one["pou"]["returnedChars"]);
+            Assert.Equal((int)one["pou"]["sourceLength"], (int)one["pou"]["returnedChars"]);
 
             var full = (JObject)DecodeIspTool.Handle(state,
                 new JObject { ["path"] = "DemoLine.isp", ["includeText"] = true, ["limit"] = 50 })
@@ -213,12 +256,88 @@ namespace Ispsoft.Tests
             Assert.Contains("<PROJECT>", (string)full["source"]);
             Assert.Equal(50, ((string)full["source"]).Length);
             Assert.True((bool)full["truncated"]);
+            Assert.Equal(50, (int)full["nextOffset"]);
+            Assert.True((int)full["totalChars"] > 50);
+
+            var paged = (JObject)DecodeIspTool.Handle(state,
+                new JObject { ["path"] = "DemoLine.isp", ["pousLimit"] = 1 }).StructuredContent;
+            Assert.Equal(2, (int)paged["pouTotal"]);
+            Assert.Equal(1, (int)paged["pousReturned"]);
+            Assert.True((bool)paged["pousTruncated"]);
+            Assert.Equal(1, (int)paged["pousNextOffset"]);
+            Assert.Single((JArray)paged["pous"]);
 
             var missing = DecodeIspTool.Handle(state,
                 new JObject { ["path"] = "DemoLine.isp", ["pou"] = "NOPE" });
             Assert.True(missing.IsError);
             var missingPayload = (JObject)missing.StructuredContent;
             Assert.Contains("decode_isp", (string)missingPayload["next"]);
+        }
+
+        [Fact]
+        public void AnalyzePouReturnsStructureWithoutRawSource()
+        {
+            var work = TestEnv.NewTempDir();
+            var source = string.Join("\r\n", new[]
+            {
+                "<PROJECT>",
+                "Prj_Name=AnalyzeDemo",
+                "Prj_DT=ES2",
+                "</PROJECT>",
+                "<POU>",
+                "P_Name=PRG_MAIN",
+                "P_type=0",
+                "P_Lang=1",
+                "<LOCAL_VAR>",
+                "<VAR>",
+                "{",
+                "RUN : BOOL := FALSE {VAR}",
+                "}",
+                "</VAR>",
+                "</LOCAL_VAR>",
+                "<NETWORK_START>",
+                "<PROPERTIES_START>",
+                "NET_ID=1",
+                "<PROPERTIES_END>",
+                "<ROOTLINK_START>",
+                "[LD_NODE]", "TYPE=1", "DEV_NAME=X0", "[END_LD_NODE]",
+                "[LD_NODE]", "TYPE=9", "SYMB=MOV", "DEV_NAME=", "API_NUM=28", "[END_LD_NODE]",
+                "[LD_NODE]", "TYPE=12", "[END_LD_NODE]",
+                "[LD_NODE]", "TYPE=7", "[END_LD_NODE]",
+                "<ROOTLINK_END>",
+                "<OUTLINK_START>",
+                "[LD_NODE]", "TYPE=13", "DEV_NAME=D0", "[END_LD_NODE]",
+                "<OUTLINK_END>",
+                "<NETWORK_END>",
+                "</POU>",
+                string.Empty
+            });
+            WriteProject(work, "Analyze.isp", BuildIsp(source));
+            var state = new RuntimeState(TestEnv.CreateConfig(workRoot: work));
+
+            var result = AnalyzePouTool.Handle(state,
+                new JObject { ["path"] = "Analyze.isp", ["pou"] = "prg_main" });
+            var payload = (JObject)result.StructuredContent;
+            Assert.True((bool)payload["ok"], payload.ToString());
+            Assert.Equal("PRG_MAIN", (string)payload["pou"]["name"]);
+            Assert.Equal(1, (int)payload["pou"]["networks"]);
+            Assert.Null(payload["source"]);
+            Assert.DoesNotContain("NETWORK_START", payload.ToString());
+            var variables = (JArray)payload["variables"];
+            Assert.True(variables.Count > 0, payload.ToString());
+            Assert.Equal("RUN", (string)variables[0]["name"]);
+            var instructions = (JArray)payload["instructions"];
+            Assert.True(instructions.Count > 0, payload.ToString());
+            Assert.Equal("MOV", (string)instructions[0]["symbol"]);
+            Assert.Equal(28, (int)instructions[0]["api"]);
+            var devices = ((JArray)payload["devices"]).Select(token => (string)token).ToList();
+            Assert.Contains("X0", devices);
+            Assert.Contains("D0", devices);
+
+            var missing = AnalyzePouTool.Handle(state,
+                new JObject { ["path"] = "Analyze.isp", ["pou"] = "NOPE" });
+            Assert.True(missing.IsError);
+            Assert.Equal("not-found", (string)((JObject)missing.StructuredContent)["code"]);
         }
 
         [Fact]
@@ -231,7 +350,7 @@ namespace Ispsoft.Tests
 
             var result = DecodeIspTool.Handle(state, new JObject { ["path"] = path });
             Assert.True(result.IsError);
-            Assert.Equal("outside-workspace",
+            Assert.Equal("path-outside-workspace",
                 (string)((JObject)result.StructuredContent)["code"]);
         }
     }

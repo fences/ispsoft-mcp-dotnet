@@ -19,6 +19,7 @@ namespace Ispsoft.Core.Ispsoft
         public const string SizeMismatch = "size-mismatch";
         public const string UnsupportedCodePage = "unsupported-codepage";
         public const string Locked = "isp-locked";
+        public const string TooLarge = "isp-too-large";
     }
 
     public sealed class IspDecodeException : Exception
@@ -52,8 +53,15 @@ namespace Ispsoft.Core.Ispsoft
         /// <summary>Number of NETWORK_START blocks.</summary>
         public int NetworkCount { get; set; }
 
-        /// <summary>Full &lt;POU&gt;...&lt;/POU&gt; block.</summary>
-        public string Source { get; set; }
+        /// <summary>
+        /// Start index of the full &lt;POU&gt;...&lt;/POU&gt; block inside
+        /// <see cref="IspProject.SourceText"/>. Stored instead of a string copy so a
+        /// large project is not duplicated once per POU.
+        /// </summary>
+        public int SourceStart { get; set; }
+
+        /// <summary>Length of the POU block inside <see cref="IspProject.SourceText"/>.</summary>
+        public int SourceLength { get; set; }
     }
 
     /// <summary>
@@ -65,7 +73,11 @@ namespace Ispsoft.Core.Ispsoft
     /// </summary>
     public sealed class IspProject
     {
-        public byte[] SourceBytes { get; set; }
+        /// <summary>
+        /// Decoded source text. The raw inflated bytes are intentionally not kept:
+        /// retaining both copies doubles memory for a large project. Use
+        /// <see cref="Encoding"/>-decoded text and POU ranges instead.
+        /// </summary>
         public string SourceText { get; set; }
         public int CodePage { get; set; }
         public uint PlcType { get; set; }
@@ -78,12 +90,33 @@ namespace Ispsoft.Core.Ispsoft
         public Dictionary<string, string> Properties { get; set; } =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public List<IspPouInfo> Pous { get; set; } = new List<IspPouInfo>();
+
+        /// <summary>Returns the POU block text from the single decoded source string.</summary>
+        public string PouSource(IspPouInfo pou)
+        {
+            if (pou == null || SourceText == null || pou.SourceLength <= 0 || pou.SourceStart < 0)
+            {
+                return string.Empty;
+            }
+            if ((long)pou.SourceStart + pou.SourceLength > SourceText.Length)
+            {
+                return string.Empty;
+            }
+            return SourceText.Substring(pou.SourceStart, pou.SourceLength);
+        }
     }
 
     public static class IspProjectDecoder
     {
         public const int HeaderSize = 0xA4;
         public const int MinimumLength = HeaderSize;
+
+        /// <summary>
+        /// Default ceiling for the inflated program-data stream. The compressed
+        /// file size is capped separately by the tool; this bounds a DEFLATE
+        /// expansion so a corrupt or hostile .isp cannot exhaust memory.
+        /// </summary>
+        public const int DefaultMaxUncompressedBytes = 64 * 1024 * 1024;
 
         private const int ProgramDataSizeOffset = 0x94;
         private const int ProgramDataOffsetOffset = 0x98;
@@ -103,12 +136,12 @@ namespace Ispsoft.Core.Ispsoft
             new Regex(@"^Active_CodePage=(\d+)\r?$",
                 RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
-        public static IspProject DecodeFile(string path)
+        public static IspProject DecodeFile(string path, int maxUncompressedBytes = 0)
         {
-            return Decode(File.ReadAllBytes(path));
+            return Decode(File.ReadAllBytes(path), maxUncompressedBytes);
         }
 
-        public static IspProject Decode(byte[] bytes)
+        public static IspProject Decode(byte[] bytes, int maxUncompressedBytes = 0)
         {
             if (bytes == null || bytes.Length < MinimumLength)
             {
@@ -116,14 +149,22 @@ namespace Ispsoft.Core.Ispsoft
                     "The file is too short to be an ISPSoft .isp container.");
             }
 
+            var maxBytes = maxUncompressedBytes > 0
+                ? maxUncompressedBytes
+                : DefaultMaxUncompressedBytes;
+
             var plcType = ByteView.U32(bytes, PlcTypeOffset);
             var declaredSize = ByteView.U32(bytes, UncompressedSizeOffset);
+            if (declaredSize != 0 && (long)declaredSize > maxBytes)
+            {
+                throw TooLarge(declaredSize, maxBytes);
+            }
             var layout = LocateLayout(bytes);
 
             byte[] source;
             try
             {
-                source = InflateRaw(bytes, layout.DataOffset, layout.DataSize);
+                source = InflateRaw(bytes, layout.DataOffset, layout.DataSize, maxBytes);
             }
             catch (IspDecodeException)
             {
@@ -156,7 +197,6 @@ namespace Ispsoft.Core.Ispsoft
 
             var project = new IspProject
             {
-                SourceBytes = source,
                 SourceText = text,
                 CodePage = codePage,
                 PlcType = plcType,
@@ -229,7 +269,7 @@ namespace Ispsoft.Core.Ispsoft
                 "No supported .isp program-data table or DEFLATE stream was found.");
         }
 
-        private static byte[] InflateRaw(byte[] bytes, int offset, int length)
+        private static byte[] InflateRaw(byte[] bytes, int offset, int length, int maxBytes)
         {
             if (offset < 0 || length < 0 || (long)offset + length > bytes.Length)
             {
@@ -241,9 +281,28 @@ namespace Ispsoft.Core.Ispsoft
             using (var inflater = new DeflateStream(input, CompressionMode.Decompress))
             using (var output = new MemoryStream())
             {
-                inflater.CopyTo(output);
+                var buffer = new byte[81920];
+                long total = 0;
+                int read;
+                while ((read = inflater.Read(buffer, 0, buffer.Length)) > 0)
+                {
+                    total += read;
+                    if (total > maxBytes)
+                    {
+                        throw TooLarge(total, maxBytes);
+                    }
+                    output.Write(buffer, 0, read);
+                }
                 return output.ToArray();
             }
+        }
+
+        private static IspDecodeException TooLarge(long observed, int maxBytes)
+        {
+            return new IspDecodeException(IspDecodeErrorCode.TooLarge,
+                "The .isp program data expands past the configured limit of " +
+                maxBytes + " bytes; raise ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES only on a 64-bit host.",
+                "observed>=" + observed + " limit=" + maxBytes);
         }
 
         private static int DetectCodePage(byte[] source)
@@ -280,7 +339,13 @@ namespace Ispsoft.Core.Ispsoft
         private static void FillProperties(IspProject project, string text)
         {
             var firstPou = text.IndexOf("<POU>", StringComparison.Ordinal);
-            var header = firstPou > 0 ? text.Substring(0, firstPou) : text;
+            // Project properties live in the header. Bound the probe so a project
+            // without a <POU> block never copies the whole source just to scan it.
+            const int headerProbeLimit = 65536;
+            var headerLength = firstPou >= 0
+                ? firstPou
+                : Math.Min(text.Length, headerProbeLimit);
+            var header = text.Substring(0, headerLength);
             foreach (Match match in PropertyLine.Matches(header))
             {
                 var key = match.Groups[1].Value;
@@ -318,7 +383,8 @@ namespace Ispsoft.Core.Ispsoft
                     Type = typeCode == 1 ? "fb" : typeCode == 0 ? "program" : "unknown",
                     Language = ParseInt(LineValue(body, "P_Lang")),
                     NetworkCount = Regex.Matches(body, "<NETWORK_START>").Count,
-                    Source = match.Value
+                    SourceStart = match.Index,
+                    SourceLength = match.Length
                 });
             }
         }

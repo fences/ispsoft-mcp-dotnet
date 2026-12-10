@@ -30,7 +30,8 @@ namespace Ispsoft.Mcp.Tools
                 if (!PlanIdPattern.IsMatch(planId))
                 {
                     return ToolOutcome.Failure("Invalid planId",
-                        "planId must be a path-safe plan identifier.").ToResult();
+                        "planId must be a path-safe plan identifier.",
+                        code: ToolErrorCodes.InvalidArgs).ToResult();
                 }
                 directory = Path.Combine(state.Config.StagingRoot, planId);
                 try
@@ -39,7 +40,8 @@ namespace Ispsoft.Mcp.Tools
                 }
                 catch (Exception error)
                 {
-                    return ToolOutcome.Failure("Invalid plan staging path", error.Message).ToResult();
+                    return ToolOutcome.Failure("Invalid plan staging path", error.Message,
+                        code: ToolErrorCodes.PathOutsideWorkspace).ToResult();
                 }
             }
             else
@@ -51,11 +53,13 @@ namespace Ispsoft.Mcp.Tools
             if (name.Length == 0)
             {
                 return ToolOutcome.Failure("No build output to read",
-                    "Pass a POU name, or build one first.").ToResult();
+                    "Pass a POU name, or build one first.",
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
             if (!NamePattern.IsMatch(name))
             {
-                return ToolOutcome.Failure("Invalid POU name", "Use a POU identifier.").ToResult();
+                return ToolOutcome.Failure("Invalid POU name", "Use a POU identifier.",
+                    code: ToolErrorCodes.InvalidArgs).ToResult();
             }
 
             string file;
@@ -65,10 +69,11 @@ namespace Ispsoft.Mcp.Tools
                     Path.Combine(directory, name + ".src.txt"),
                     directory);
             }
-            catch (Exception error)
-            {
-                return ToolOutcome.Failure("Invalid build output path", error.Message).ToResult();
-            }
+                catch (Exception error)
+                {
+                    return ToolOutcome.Failure("Invalid build output path", error.Message,
+                        code: ToolErrorCodes.PathOutsideWorkspace).ToResult();
+                }
 
             if (!File.Exists(file))
             {
@@ -80,7 +85,8 @@ namespace Ispsoft.Mcp.Tools
                         : "The final output folder has not received that source yet.",
                     planId.Length > 0
                         ? "Call build_plan for this planId, then read again."
-                        : "Run prepare_plan -> build_plan -> deliver_plan, then read the output.").ToResult();
+                        : "Run prepare_plan -> build_plan -> deliver_plan, then read the output.",
+                    ToolErrorCodes.NotFound).ToResult();
             }
 
             string text;

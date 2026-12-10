@@ -44,6 +44,7 @@ namespace Ispsoft.Core.Config
         public long RequestTimeoutMs { get; set; }
         public long MaxAttachmentKB { get; set; }
         public long MaxDefinitionBytes { get; set; }
+        public long MaxIspUncompressedBytes { get; set; }
         public long PlanTtlMs { get; set; }
         public long ApprovalTtlMs { get; set; }
         public long LockTimeoutMs { get; set; }

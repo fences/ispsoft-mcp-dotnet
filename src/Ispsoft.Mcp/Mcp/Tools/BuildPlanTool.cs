@@ -109,7 +109,11 @@ namespace Ispsoft.Mcp.Tools
                     {
                         return Fail(config, plan, "parse-failed",
                             "The JSON definition could not be parsed.",
-                            string.Join("\n", parsed.Errors.Select(issue => "[" + issue.Code + "] " + issue.Message)));
+                            string.Join("\n", parsed.Errors.Select(issue => "[" + issue.Code + "] " + issue.Message)),
+                            new JObject
+                            {
+                                ["errors"] = new JArray(parsed.Errors.Select(issue => issue.ToJson()))
+                            });
                     }
 
                     var verify = BuildPipeline.Verify(parsed.Definition, templateResolution.Template);
@@ -149,7 +153,15 @@ namespace Ispsoft.Mcp.Tools
                             ["warnings"] = new JArray(gate.Warnings)
                         };
                         return Fail(config, plan, "catalog-violation",
-                            "catalog-violation: " + string.Join(", ", codes), detailJson.ToString());
+                            "catalog-violation: " + string.Join(", ", codes), detailJson.ToString(),
+                            new JObject
+                            {
+                                // Structured copy so the model does not have to parse a
+                                // JSON string inside "detail" to fix the violation.
+                                ["violations"] = new JArray(
+                                    gate.Violations.Select(violation => violation.ToJson())),
+                                ["warnings"] = new JArray(gate.Warnings)
+                            });
                     }
 
                     var warnings = new List<string>(templateResolution.Warnings);
@@ -188,12 +200,19 @@ namespace Ispsoft.Mcp.Tools
                 }
                 catch (Exception error)
                 {
-                    return Fail(config, plan, "build-failed", error.Message, error.ToString());
+                    Log.Error("build_plan failed for " + plan.PlanId, error);
+                    return Fail(config, plan, "build-failed", error.Message, error.Message);
                 }
             });
         }
 
-        private static McpToolResult Fail(McpConfig config, PlanRecord plan, string code, string message, string detail)
+        private static McpToolResult Fail(
+            McpConfig config,
+            PlanRecord plan,
+            string code,
+            string message,
+            string detail,
+            JObject extra = null)
         {
             plan.Status = PlanStatus.Failed;
             plan.LastError = message;
@@ -205,7 +224,7 @@ namespace Ispsoft.Mcp.Tools
             {
                 // the original failure is more useful
             }
-            return Protocol.TextResult(new JObject
+            var payload = new JObject
             {
                 ["ok"] = false,
                 ["code"] = "build-failed",
@@ -214,7 +233,15 @@ namespace Ispsoft.Mcp.Tools
                 ["detail"] = detail,
                 ["plan"] = PlanToolSupport.Summary(plan),
                 ["hint"] = "Fix the cause, then call build_plan again; the plan is marked failed until a successful build."
-            }, true);
+            };
+            if (extra != null)
+            {
+                foreach (var property in extra.Properties())
+                {
+                    payload[property.Name] = property.Value;
+                }
+            }
+            return Protocol.TextResult(payload, true);
         }
 
         private sealed class TemplateResolution

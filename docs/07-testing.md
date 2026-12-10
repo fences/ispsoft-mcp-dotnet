@@ -28,7 +28,11 @@ override.
 | Gate | Catalog/rules verdicts and stable issue codes, including negative fixtures; `validate_source` uses the full build gate |
 | Health | `docs` and `definitionSchema` availability are reported |
 | Plans | `prepare_plan` → `build_plan` → `deliver_plan`, hashes, expiry, approvals, overwrite rules |
-| `.isp` reader | Project properties and POU inventory |
+| `.isp` reader | Project properties and POU inventory; bounded inflate (`isp-too-large`); lazy POU slices; `analyze_pou` structure |
+| Discovery | `search_catalog`/`search_docs` filters and limits; MCP resources list/read and path confinement |
+| Error contract | Failures are `isError:true` with `code` + message/summary + hint/next; `not-found`/`invalid-args` codes; `build_plan` exposes structured violations |
+| Operand constraints | The 73-entry table loads; device and constant boundaries match the reviewed ES2-family source exactly |
+| Token budget | `_meta.chars`, `truncated`/`nextOffset`, summary modes (`health`, `read_definition`), list limits, POU paging |
 | Safety | Shipped source does not spawn processes or use the network |
 
 ## Fixtures

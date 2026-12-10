@@ -124,6 +124,14 @@ namespace Ispsoft.Mcp
 
         [JsonProperty("isError")]
         public bool IsError { get; set; }
+
+        /// <summary>
+        /// MCP result metadata (not part of the tool payload). Carries the size of
+        /// the model-visible text so a client can budget context without parsing
+        /// the payload again.
+        /// </summary>
+        [JsonProperty("_meta", NullValueHandling = NullValueHandling.Ignore)]
+        public JObject Meta { get; set; }
     }
 
     /// <summary>One registered MCP tool: its definition, handler and mutation flag.</summary>
@@ -164,7 +172,7 @@ namespace Ispsoft.Mcp
             };
         }
 
-        public static McpToolResult TextResult(object payload, bool isError = false)
+        public static McpToolResult TextResult(object payload, bool isError = false, JObject meta = null)
         {
             string text = payload is string s
                 ? s
@@ -184,6 +192,9 @@ namespace Ispsoft.Mcp
                 structured = new JObject { ["value"] = ToToken(payload) };
             }
 
+            var metaPayload = meta != null ? (JObject)meta.DeepClone() : new JObject();
+            metaPayload["chars"] = text.Length;
+
             return new McpToolResult
             {
                 Content = new List<McpTextContent>
@@ -191,7 +202,8 @@ namespace Ispsoft.Mcp
                     new McpTextContent { Type = "text", Text = text }
                 },
                 StructuredContent = structured,
-                IsError = isError
+                IsError = isError,
+                Meta = metaPayload
             };
         }
 

@@ -22,7 +22,7 @@ namespace Ispsoft.Tests
 
             using (new EnvScope(new Dictionary<string, string> { ["ISPSOFT_DATA_ROOT"] = data }))
             {
-                var config = ConfigLoader.Load(Array.Empty<string>(), package, "1.1.0");
+                var config = ConfigLoader.Load(Array.Empty<string>(), package, "1.2.0");
 
                 Assert.Null(config.ConfigFile);
                 Assert.Equal(Path.GetFullPath(Path.Combine(package, "content", "toolkit")), config.ToolkitRoot);
@@ -45,7 +45,7 @@ namespace Ispsoft.Tests
                 Assert.Equal(15000, config.LockTimeoutMs);
                 Assert.False(config.AllowOutsideReads);
                 Assert.Equal("ispsoft-mcp", config.ServerName);
-                Assert.Equal("1.1.0", config.ServerVersion);
+                Assert.Equal("1.2.0", config.ServerVersion);
 
                 Assert.Contains(config.WorkRoot, config.WorkspaceRoots);
                 Assert.Contains(config.OutputDir, config.WorkspaceRoots);
@@ -69,13 +69,14 @@ namespace Ispsoft.Tests
                 ["ISPSOFT_OUTPUT_DIR"] = "out",
                 ["ISPSOFT_ALLOW_OUTSIDE_READS"] = "1",
                 ["ISPSOFT_REQUEST_TIMEOUT_MS"] = "1000",
+                ["ISPSOFT_MAX_ISP_UNCOMPRESSED_BYTES"] = "4096",
                 ["ISPSOFT_MCP_NAME"] = "custom-name",
                 ["ISPSOFT_MCP_VERSION"] = "9.9.9"
             };
 
             using (new EnvScope(overrides))
             {
-                var config = ConfigLoader.Load(Array.Empty<string>(), package, "1.1.0");
+                var config = ConfigLoader.Load(Array.Empty<string>(), package, "1.2.0");
 
                 Assert.Equal(Path.GetFullPath(Path.Combine(package, "tk")), config.ToolkitRoot);
                 Assert.Equal(Path.GetFullPath(Path.Combine(package, "wr")), config.WorkRoot);
@@ -86,6 +87,7 @@ namespace Ispsoft.Tests
                 Assert.Equal("1.2", config.TargetFirmware);
                 Assert.True(config.AllowOutsideReads);
                 Assert.Equal(1000, config.RequestTimeoutMs);
+                Assert.Equal(4096, config.MaxIspUncompressedBytes);
                 Assert.Equal("custom-name", config.ServerName);
                 Assert.Equal("9.9.9", config.ServerVersion);
             }
@@ -99,14 +101,14 @@ namespace Ispsoft.Tests
             File.WriteAllText(configPath,
                 "{ \"version\": 1, \"toolkitRoot\": \"tk-cfg\", \"workRoot\": \"work-cfg\", " +
                 "\"outputDir\": \"out-cfg\", \"mode\": \"write\", \"targetCpu\": \"DVP-SX2\", " +
-                "\"requestTimeoutMs\": 1234 }");
+                "\"requestTimeoutMs\": 1234, \"maxIspUncompressedBytes\": 8192 }");
 
             using (new EnvScope())
             {
                 var config = ConfigLoader.Load(
                     new[] { "--config", configPath },
                     TestEnv.NewTempDir(),
-                    "1.1.0");
+                    "1.2.0");
 
                 Assert.Equal(Path.GetFullPath(configPath), config.ConfigFile);
                 Assert.Equal(Path.GetFullPath(Path.Combine(configDir, "tk-cfg")), config.ToolkitRoot);
@@ -115,6 +117,7 @@ namespace Ispsoft.Tests
                 Assert.Equal(McpMode.Write, config.Mode);
                 Assert.Equal("DVP-SX2", config.TargetCpu);
                 Assert.Equal(1234, config.RequestTimeoutMs);
+                Assert.Equal(8192, config.MaxIspUncompressedBytes);
             }
         }
 
@@ -130,7 +133,7 @@ namespace Ispsoft.Tests
                 var config = ConfigLoader.Load(
                     new[] { "--config=" + configPath },
                     TestEnv.NewTempDir(),
-                    "1.1.0");
+                    "1.2.0");
                 Assert.Equal(Path.GetFullPath(configPath), config.ConfigFile);
             }
         }
@@ -144,7 +147,7 @@ namespace Ispsoft.Tests
             using (new EnvScope())
             {
                 var error = Assert.Throws<InvalidOperationException>(() =>
-                    ConfigLoader.Load(new[] { "--config", configPath }, TestEnv.NewTempDir(), "1.1.0"));
+                    ConfigLoader.Load(new[] { "--config", configPath }, TestEnv.NewTempDir(), "1.2.0"));
                 Assert.Contains("not valid JSON", error.Message);
             }
         }
@@ -158,7 +161,7 @@ namespace Ispsoft.Tests
             using (new EnvScope())
             {
                 var error = Assert.Throws<InvalidOperationException>(() =>
-                    ConfigLoader.Load(new[] { "--config", configPath }, TestEnv.NewTempDir(), "1.1.0"));
+                    ConfigLoader.Load(new[] { "--config", configPath }, TestEnv.NewTempDir(), "1.2.0"));
                 Assert.Contains("must contain a JSON object", error.Message);
             }
         }

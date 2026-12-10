@@ -91,12 +91,13 @@ namespace Ispsoft.Tests
                 RequestTimeoutMs = 240000,
                 MaxAttachmentKB = 2000,
                 MaxDefinitionBytes = 524288,
+                MaxIspUncompressedBytes = Ispsoft.Core.Ispsoft.IspProjectDecoder.DefaultMaxUncompressedBytes,
                 PlanTtlMs = 1800000,
                 ApprovalTtlMs = 1800000,
                 LockTimeoutMs = 15000,
                 AllowOutsideReads = false,
                 ServerName = "ispsoft-mcp",
-                ServerVersion = "1.1.0",
+                ServerVersion = "1.2.0",
                 WorkspaceRoots = new List<string> { work, output, temp }
             };
         }

@@ -19,7 +19,7 @@ namespace Ispsoft.Mcp.Tools
             var srcText = ToolArgs.StringArg(args, "srcText");
             if (string.IsNullOrWhiteSpace(srcText))
             {
-                return Protocol.ErrorResult("invalid-arguments", "validate_source needs non-empty srcText");
+                return Protocol.ErrorResult("invalid-args", "validate_source needs non-empty srcText");
             }
 
             var interfaces = NormalizeInterfaces(args?["fbInterfaces"] as JArray);

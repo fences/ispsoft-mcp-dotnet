@@ -22,7 +22,7 @@ namespace Ispsoft.Mcp.Tools
             var content = ToolArgs.StringArg(args, "content");
             if (string.IsNullOrWhiteSpace(content))
             {
-                return Protocol.ErrorResult("invalid-arguments",
+                return Protocol.ErrorResult("invalid-args",
                     "validate_definition needs non-empty content");
             }
             if (Encoding.UTF8.GetByteCount(content) > state.Config.MaxDefinitionBytes)
@@ -34,7 +34,7 @@ namespace Ispsoft.Mcp.Tools
             var requestedKind = ToolArgs.StringArg(args, "kind").Trim().ToLowerInvariant();
             if (requestedKind.Length > 0 && requestedKind != "fb" && requestedKind != "prg")
             {
-                return Protocol.ErrorResult("invalid-arguments",
+                return Protocol.ErrorResult("invalid-args",
                     "kind must be \"fb\" or \"prg\"");
             }
 
