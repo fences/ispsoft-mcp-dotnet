@@ -8,6 +8,10 @@ The server is **model-agnostic**: Claude, GPT, DeepSeek and local models all wor
 >
 > [راهنمای کامل فارسی](docs/06-mcp-guide.fa.md) · [English guide](docs/06-mcp-guide.md)
 
+<p align="center">
+  <img src="docs/media/ai-powered-plc-workflow.png" alt="AI-powered PLC programming with the ISPSoft MCP server: natural language, MCP, ISPSoft and a Delta PLC" width="820">
+</p>
+
 ## Why this server
 
 - **Native and self-contained.** .NET Framework 4.8 host with a `netstandard2.0` core. No script runtime, no shell process, no network client, no telemetry.
@@ -392,6 +396,13 @@ Expected output is two POUs: `FB_PUMP.FBU` + `FB_PUMP.src.txt` and
 `PRG_MAIN.MPU` + `PRG_MAIN.src.txt`, with the package hash and `src` text. If an
 instruction is not verified or its behaviour is unclear, the server stops instead
 of guessing.
+
+### Demo recording
+
+This recording runs the two-pump water transfer station example end to end on a
+DVP-SX2. On GitHub the link opens the MP4 in the repository file viewer:
+
+[Watch the demo: two-pump water transfer station on DVP-SX2 (MP4, 14 MB)](docs/media/dvp-sx2-two-pump-demo.mp4)
 
 ## Tools
 
